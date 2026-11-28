@@ -288,13 +288,14 @@ export function Correction({ check }: { check: AnswerCheck }) {
   )
 }
 
-export function Sentence({ text, gap }: { text: GapText; gap: ReactNode }) {
+/** A sentence with its gap; `compact` is the smaller size used in lists (summary, "My mistakes"). */
+export function Sentence({ text, gap, compact = false }: { text: GapText; gap: ReactNode; compact?: boolean }) {
   // Keep punctuation right after the gap on the same line as the gap ("___." never wraps before the dot).
   const [first, ...rest] = text.after
   const punctuation = first?.text.match(/^[.,!?;:…]+/)?.[0] ?? ''
   const after = punctuation ? [{ ...first, text: first.text.slice(punctuation.length) }, ...rest] : text.after
   return (
-    <p lang="pl" className="m-0 text-2xl leading-[2]">
+    <p lang="pl" className={`m-0 ${compact ? 'text-lg leading-relaxed' : 'text-2xl leading-[2]'}`}>
       <RichText spans={text.before} />
       {text.hasGap && (
         <span className="whitespace-nowrap">

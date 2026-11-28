@@ -1,19 +1,16 @@
-import { useQueryClient } from '@tanstack/react-query'
 import { useState } from 'react'
-import { useNavigate, useParams, useSearchParams } from 'react-router'
+import { useParams, useSearchParams } from 'react-router'
 import { ExerciseCard } from '../../features/exercises/ExerciseCard.tsx'
 import { firstOpen } from '../../features/exercises/exercise.ts'
 import { Progress } from '../../features/exercises/Progress.tsx'
 import { SessionNav } from '../../features/exercises/SessionNav.tsx'
 import { SessionSummary } from '../../features/exercises/SessionSummary.tsx'
-import { sessionQueryKey, usePracticeSession } from '../../features/exercises/usePracticeSession.ts'
+import { usePracticeSession } from '../../features/exercises/usePracticeSession.ts'
+import { REPEAT_KEY, useStartRepeat } from '../../features/exercises/useStartRepeat.ts'
 import { format, t } from '../../i18n/index.ts'
 import { ApiError } from '../../shared/api/fetcher.ts'
 import { useGetCourse } from '../../shared/api/generated/lessons/lessons.ts'
-import { discardSession } from '../../shared/storage/db.ts'
 import { PlaceholderPage } from '../PlaceholderPage.tsx'
-
-export const REPEAT_KEY = 'repeat'
 
 /**
  * A practice session: /exercises/:lesson for a lesson, /exercises/repeat?ids=… for chosen exercises.
@@ -25,8 +22,7 @@ export function SessionPage() {
   const key = lesson ? `lesson:${lesson}` : REPEAT_KEY
   const session = usePracticeSession(key, lesson ? { lesson } : { ids: search.get('ids') ?? '' })
   const course = useGetCourse()
-  const navigate = useNavigate()
-  const queryClient = useQueryClient()
+  const startRepeat = useStartRepeat()
 
   // null: follow the first unanswered exercise; a number: an exercise the learner reopened from the list.
   const [selected, setSelected] = useState<number | null>(null)
@@ -61,13 +57,7 @@ export function SessionPage() {
           setAnsweredHere(false)
           void session.restart()
         }}
-        onRepeat={(ids) => {
-          void (async () => {
-            await discardSession(REPEAT_KEY)
-            await queryClient.resetQueries({ queryKey: sessionQueryKey(REPEAT_KEY) })
-            void navigate(`/exercises/repeat?ids=${ids.join(',')}`)
-          })()
-        }}
+        onRepeat={(ids) => void startRepeat(ids)}
       />
     )
   }

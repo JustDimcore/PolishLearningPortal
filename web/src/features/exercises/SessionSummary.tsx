@@ -1,8 +1,8 @@
 import { Link } from 'react-router'
 import { format, t } from '../../i18n/index.ts'
-import type { Exercise, LessonLink } from '../../shared/api/generated/model'
-import type { ExerciseResult, PracticeSession } from '../../shared/storage/db.ts'
-import { Correction, Sentence } from './ExerciseCard.tsx'
+import type { LessonLink } from '../../shared/api/generated/model'
+import type { PracticeSession } from '../../shared/storage/db.ts'
+import { ExerciseDigest } from './ExerciseDigest.tsx'
 import { Progress } from './Progress.tsx'
 import { score } from './exercise.ts'
 
@@ -64,7 +64,7 @@ export function SessionSummary({ session, lessonTitle, nextLesson, onRepeat, onR
                     {format(t.session.taskNumber, { number: index + 1 })}
                   </span>
                   <span className="min-w-0 flex-[1_1_300px]">
-                    <Digest exercise={exercise} result={result!} />
+                    <ExerciseDigest exercise={exercise} check={result!.check} />
                   </span>
                 </li>
               ))}
@@ -110,41 +110,4 @@ export function SessionSummary({ session, lessonTitle, nextLesson, onRepeat, onR
       </div>
     </main>
   )
-}
-
-/** A one-line reminder of the exercise with the correction in place. */
-function Digest({ exercise, result }: { exercise: Exercise; result: ExerciseResult }) {
-  const checks = result.check.answers
-  switch (exercise.type) {
-    case 'fill-gap':
-      return <Sentence text={exercise.sentence} gap={<Correction check={checks[0]} />} />
-    case 'multiple-choice':
-      return exercise.prompt.hasGap ? (
-        <Sentence text={exercise.prompt} gap={<Correction check={checks[0]} />} />
-      ) : (
-        <span className="text-lg">
-          {exercise.instruction}: <Correction check={checks[0]} />
-        </span>
-      )
-    case 'translation':
-      return (
-        <span className="text-lg">
-          <span className="text-[15px] text-muted">{exercise.source}</span> <Correction check={checks[0]} />
-        </span>
-      )
-    case 'declension-table': {
-      const open = exercise.rows.filter((r) => r.given === null)
-      return (
-        <span className="text-lg">
-          <b lang="pl">{exercise.word}</b>:{' '}
-          {open.map((row, i) => (
-            <span key={row.label}>
-              {i > 0 && '; '}
-              <span className="text-[15px] text-muted">{row.label}</span> <Correction check={checks[i]} />
-            </span>
-          ))}
-        </span>
-      )
-    }
-  }
 }

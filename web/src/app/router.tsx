@@ -3,6 +3,7 @@ import { t } from '../i18n/index.ts'
 import { ExercisesPage } from '../pages/exercises/ExercisesPage.tsx'
 import { SessionPage } from '../pages/exercises/SessionPage.tsx'
 import { CheatSheetPage } from '../pages/cheatsheet/CheatSheetPage.tsx'
+import { MistakesPage } from '../pages/mistakes/MistakesPage.tsx'
 import { LessonPage } from '../pages/lessons/LessonPage.tsx'
 import { LessonsPage } from '../pages/lessons/LessonsPage.tsx'
 import { PlaceholderPage } from '../pages/PlaceholderPage.tsx'
@@ -19,7 +20,7 @@ export const router = createBrowserRouter([
       { path: 'exercises/repeat', element: <SessionPage /> },
       { path: 'exercises/:lesson', element: <SessionPage /> },
       { path: 'cheatsheet', element: <CheatSheetPage /> },
-      { path: 'mistakes', element: <PlaceholderPage title={t.nav.mistakes} note={t.placeholder.mistakes} /> },
+      { path: 'mistakes', element: <MistakesPage /> },
       { path: '*', element: <PlaceholderPage title={t.notFound.title} note={t.notFound.note} /> },
     ],
   },
