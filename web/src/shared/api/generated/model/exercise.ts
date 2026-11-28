@@ -7,5 +7,6 @@
 import type { ExerciseDeclensionTableExercise } from './exerciseDeclensionTableExercise';
 import type { ExerciseFillGapExercise } from './exerciseFillGapExercise';
 import type { ExerciseMultipleChoiceExercise } from './exerciseMultipleChoiceExercise';
+import type { ExerciseTranslationExercise } from './exerciseTranslationExercise';
 
-export type Exercise = ExerciseFillGapExercise | ExerciseMultipleChoiceExercise | ExerciseDeclensionTableExercise;
+export type Exercise = ExerciseFillGapExercise | ExerciseMultipleChoiceExercise | ExerciseDeclensionTableExercise | ExerciseTranslationExercise;

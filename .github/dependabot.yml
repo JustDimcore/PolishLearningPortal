@@ -8,12 +8,18 @@ updates:
       opentelemetry:
         patterns: ["OpenTelemetry*"]
       aspnetcore:
-        patterns: ["Microsoft.AspNetCore.*", "Microsoft.Extensions.ApiDescription.Server"]
+        patterns: ["Microsoft.AspNetCore.*", "Microsoft.Extensions.*", "Microsoft.EntityFrameworkCore.*", "Npgsql.*", "dotnet-ef"]
     ignore:
       # Stay on .NET 10 (LTS): 11.x packages require net11.0.
       - dependency-name: "Microsoft.AspNetCore.*"
         update-types: ["version-update:semver-major"]
-      - dependency-name: "Microsoft.Extensions.ApiDescription.Server"
+      - dependency-name: "Microsoft.Extensions.*"
+        update-types: ["version-update:semver-major"]
+      - dependency-name: "Microsoft.EntityFrameworkCore.*"
+        update-types: ["version-update:semver-major"]
+      - dependency-name: "Npgsql.*"
+        update-types: ["version-update:semver-major"]
+      - dependency-name: "dotnet-ef"
         update-types: ["version-update:semver-major"]
 
   - package-ecosystem: npm

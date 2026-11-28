@@ -76,11 +76,18 @@ export const StartSessionResponse = zod.object({
   "lesson": zod.string(),
   "instruction": zod.string(),
   "translation": zod.string().nullable()
+}),zod.object({
+  "type": zod.enum(['translation']),
+  "source": zod.string(),
+  "id": zod.string(),
+  "lesson": zod.string(),
+  "instruction": zod.string(),
+  "translation": zod.string().nullable()
 })]))
 })
 
 /**
- * @summary Check answers deterministically; an empty list means "I don't know"
+ * @summary Check answers; closed formats deterministically, free translations with Claude. An empty list means "I don't know"
  */
 export const CheckAnswerParams = zod.object({
   "id": zod.string()
@@ -102,4 +109,36 @@ export const CheckAnswerResponse = zod.object({
   "marks": zod.array(zod.enum(['bold', 'italic', 'ending']))
 }))
 })
+
+/**
+ * @summary Claude's analysis of a wrong answer
+ */
+export const AnalyzeMistakeParams = zod.object({
+  "id": zod.string()
+})
+
+export const AnalyzeMistakeBody = zod.object({
+  "answers": zod.array(zod.string())
+})
+
+export const AnalyzeMistakeResponse = zod.object({
+  "summary": zod.string(),
+  "explanation": zod.array(zod.object({
+  "text": zod.string(),
+  "marks": zod.array(zod.enum(['bold', 'italic', 'ending']))
+}))
+})
+
+/**
+ * @summary "Explain more": Claude's explanation streamed as server-sent events (text chunks, then 'done' or 'error')
+ */
+export const ExplainExerciseParams = zod.object({
+  "id": zod.string()
+})
+
+export const ExplainExerciseQueryParams = zod.object({
+  "answer": zod.array(zod.string()).optional()
+})
+
+export const ExplainExerciseResponse = zod.unknown()
 

@@ -8,8 +8,8 @@ using PolishApp.Api.Features.Lessons;
 namespace PolishApp.Api.Tests;
 
 /// <summary>Runs against the real content/ directory, so it also proves the shipped lessons are valid.</summary>
-public sealed class LessonsEndpointsTests(WebApplicationFactory<Program> factory)
-    : IClassFixture<WebApplicationFactory<Program>>
+public sealed class LessonsEndpointsTests(ApiFactory factory)
+    : IClassFixture<ApiFactory>
 {
     private static readonly JsonSerializerOptions Json = new(JsonSerializerDefaults.Web);
 

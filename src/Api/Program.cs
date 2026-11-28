@@ -1,5 +1,6 @@
 using PolishApp.Api.Features.AppInfo;
 using PolishApp.Api.Features.CheatSheet;
+using PolishApp.Api.Features.Claude;
 using PolishApp.Api.Features.Exercises;
 using PolishApp.Api.Features.Lessons;
 using PolishApp.Api.Infrastructure;
@@ -24,6 +25,7 @@ try
     builder.Services.AddHealthChecks();
     builder.Services.AddLessons(builder.Configuration);
     builder.Services.AddCheatSheet(builder.Configuration);
+    builder.Services.AddClaude(builder.Configuration);
     builder.Services.AddExercises(builder.Configuration);
 
     var app = builder.Build();
@@ -32,6 +34,8 @@ try
     app.Services.GetRequiredService<LessonCatalog>();
     app.Services.GetRequiredService<CheatSheetStore>();
     app.Services.GetRequiredService<ExerciseBank>();
+    app.Services.GetRequiredService<PromptLibrary>();
+    await app.Services.MigrateClaudeCacheAsync();
 
     app.UseExceptionHandler();
     app.UseStatusCodePages();

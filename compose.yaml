@@ -10,8 +10,30 @@ services:
       - "127.0.0.1:${APP_PORT:-8480}:8080"
     environment:
       OTEL_EXPORTER_OTLP_ENDPOINT: http://aspire-dashboard:18889
+      # Claude answers are cached in Postgres; the schema is migrated on startup.
+      # GSS is off: the runtime image has no Kerberos libraries and the connection is local anyway.
+      ConnectionStrings__Cache: Host=postgres;Database=polish_app;Username=polish_app;Password=${POSTGRES_PASSWORD:-polish_app};GSS Encryption Mode=Disable
     depends_on:
-      - aspire-dashboard
+      postgres:
+        condition: service_healthy
+      aspire-dashboard:
+        condition: service_started
+
+  # Cache of Claude answers only: no user data is stored on the server.
+  postgres:
+    image: postgres:17-alpine
+    environment:
+      POSTGRES_DB: polish_app
+      POSTGRES_USER: polish_app
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:-polish_app}
+    volumes:
+      - postgres-data:/var/lib/postgresql/data
+    # Not published: only the api container talks to it. For local tools, add "127.0.0.1:5432:5432".
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U polish_app -d polish_app"]
+      interval: 5s
+      timeout: 3s
+      retries: 10
 
   # Logs, traces and metrics: http://127.0.0.1:18888
   aspire-dashboard:
@@ -20,3 +42,6 @@ services:
       - "127.0.0.1:18888:18888"
     environment:
       DOTNET_DASHBOARD_UNSECURED_ALLOW_ANONYMOUS: "true"
+
+volumes:
+  postgres-data:

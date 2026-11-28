@@ -23,3 +23,7 @@ dotnet_diagnostic.CA2007.severity = none
 
 [*.md]
 trim_trailing_whitespace = false
+
+# EF Core migrations are generated code.
+[src/Api/**/Migrations/*.cs]
+generated_code = true

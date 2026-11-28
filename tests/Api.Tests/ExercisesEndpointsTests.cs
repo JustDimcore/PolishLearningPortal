@@ -7,8 +7,8 @@ using PolishApp.Api.Features.Exercises;
 namespace PolishApp.Api.Tests;
 
 /// <summary>Runs against the real content/exercises bank.</summary>
-public sealed class ExercisesEndpointsTests(WebApplicationFactory<Program> factory)
-    : IClassFixture<WebApplicationFactory<Program>>
+public sealed class ExercisesEndpointsTests(ApiFactory factory)
+    : IClassFixture<ApiFactory>
 {
     private static readonly JsonSerializerOptions Json = new(JsonSerializerDefaults.Web);
 

@@ -8,15 +8,18 @@ import type {
   GapText,
   ExerciseMultipleChoiceExercise,
 } from '../../shared/api/generated/model'
+import { ApiError } from '../../shared/api/fetcher.ts'
 import type { ExerciseResult } from '../../shared/storage/db.ts'
 import { RichText } from '../content/RichText.tsx'
+import { ClaudeAnalysis } from './ClaudeAnalysis.tsx'
+import { ExplanationStream } from './ExplanationStream.tsx'
 import { gapCount } from './exercise.ts'
 
 type Props = {
   exercise: Exercise
   result: ExerciseResult | undefined
-  /** Sends the answers for checking; an empty list means "I don't know". */
-  onSubmit: (answers: string[]) => Promise<void>
+  /** Sends the answers for checking; an empty list means "I don't know". The signal cancels a slow check. */
+  onSubmit: (answers: string[], signal: AbortSignal) => Promise<void>
   onNext: () => void
   isLast: boolean
 }
@@ -26,17 +29,24 @@ export function ExerciseCard({ exercise, result, onSubmit, onNext, isLast }: Pro
   // The card is keyed by exercise id, so the draft starts empty for every exercise.
   const [draft, setDraft] = useState<string[]>(() => Array.from({ length: gapCount(exercise) }, () => ''))
   const [pending, setPending] = useState(false)
-  const [failed, setFailed] = useState(false)
+  // Why the last check failed: Claude unavailable (translations) or anything else.
+  const [failed, setFailed] = useState<'claude' | 'other' | null>(null)
+  const [explaining, setExplaining] = useState(false)
+  const pendingCheck = useRef<AbortController | null>(null)
   const checked = result?.check
+  const isTranslation = exercise.type === 'translation'
 
   async function submit(answers: string[]) {
+    const controller = new AbortController()
+    pendingCheck.current = controller
     setPending(true)
-    setFailed(false)
+    setFailed(null)
     try {
-      await onSubmit(answers)
-    } catch {
-      setFailed(true)
+      await onSubmit(answers, controller.signal)
+    } catch (error) {
+      if (!controller.signal.aborted) setFailed(error instanceof ApiError && error.status === 503 ? 'claude' : 'other')
     } finally {
+      pendingCheck.current = null
       setPending(false)
     }
   }
@@ -127,6 +137,16 @@ export function ExerciseCard({ exercise, result, onSubmit, onNext, isLast }: Pro
         {exercise.type === 'declension-table' && (
           <Table exercise={exercise} values={draft} onChange={setAnswer} checks={answers} disabled={!!checked || pending} input={inputProps} />
         )}
+        {exercise.type === 'translation' && (
+          <Translation
+            source={exercise.source}
+            value={draft[0]}
+            onChange={(v) => setAnswer(0, v)}
+            check={answers?.[0]}
+            disabled={!!checked || pending}
+            input={inputProps(0)}
+          />
+        )}
         {/* A table shows the translation in its caption. */}
         {exercise.translation && exercise.type !== 'declension-table' && (
           <p className="m-0 text-[15px] text-muted">{exercise.translation}</p>
@@ -152,9 +172,26 @@ export function ExerciseCard({ exercise, result, onSubmit, onNext, isLast }: Pro
             </>
           )}
         </div>
+        {/* A translation's explanation already comes from Claude; closed formats get Claude's analysis of the mistake. */}
+        {checked && !isTranslation && (checked.verdict === 'wrong' || checked.verdict === 'almost') && (
+          <ClaudeAnalysis exerciseId={exercise.id} answers={result.answers} />
+        )}
+        {checked && explaining && <ExplanationStream exerciseId={exercise.id} answers={result.answers} />}
+        {pending && isTranslation && (
+          <p role="status" className="m-0 flex items-center gap-3 text-[15px] text-muted">
+            {t.session.claudeChecking}
+            <button
+              type="button"
+              onClick={() => pendingCheck.current?.abort()}
+              className="cursor-pointer border-0 bg-transparent p-0 font-serif text-[15px] text-ink underline underline-offset-4"
+            >
+              {t.session.cancel}
+            </button>
+          </p>
+        )}
         {failed && (
           <p role="alert" className="m-0 text-vermilion-dark">
-            {t.session.checkError}
+            {failed === 'claude' ? t.session.claudeUnavailable : t.session.checkError}
           </p>
         )}
         {missing && !checked && (
@@ -164,9 +201,16 @@ export function ExerciseCard({ exercise, result, onSubmit, onNext, isLast }: Pro
         )}
         <div className="flex flex-wrap items-center gap-3">
           {checked ? (
-            <button type="submit" autoFocus className={primaryButton}>
-              {isLast ? t.session.finish : t.session.next}
-            </button>
+            <>
+              <button type="submit" autoFocus className={primaryButton}>
+                {isLast ? t.session.finish : t.session.next}
+              </button>
+              {!explaining && (
+                <button type="button" onClick={() => setExplaining(true)} className={tertiaryButton}>
+                  {t.session.explainMore}
+                </button>
+              )}
+            </>
           ) : (
             <>
               {/* A choice is checked as soon as an option is picked. */}
@@ -362,6 +406,46 @@ function FillGap({ exercise, value, onChange, check, disabled, input }: FillGapP
           )
         }
       />
+    </>
+  )
+}
+
+type TranslationProps = {
+  source: string
+  value: string
+  onChange: (value: string) => void
+  check?: AnswerCheck
+  disabled: boolean
+  input: InputProps
+}
+
+/** The Russian sentence, then a full-width line for the Polish translation (or the corrected one after the check). */
+function Translation({ source, value, onChange, check, disabled, input }: TranslationProps) {
+  return (
+    <>
+      <p className="m-0 text-2xl leading-snug">{source}</p>
+      {check ? (
+        <p lang="pl" className="m-0 text-xl leading-relaxed">
+          <Correction check={check} />
+        </p>
+      ) : (
+        <label className="mt-2 block">
+          <span className="sr-only">{t.session.translationLabel}</span>
+          <input
+            {...input}
+            lang="pl"
+            autoFocus
+            enterKeyHint="done"
+            autoComplete="off"
+            spellCheck={false}
+            value={value}
+            disabled={disabled}
+            onChange={(e) => onChange(e.target.value)}
+            placeholder={t.session.translationLabel}
+            className={`${inputClass} w-full text-xl placeholder:text-base placeholder:text-muted`}
+          />
+        </label>
+      )}
     </>
   )
 }

@@ -13,6 +13,7 @@ public sealed record GapText(IReadOnlyList<InlineSpan> Before, bool HasGap, IRea
 [JsonDerivedType(typeof(FillGapExercise), "fill-gap")]
 [JsonDerivedType(typeof(MultipleChoiceExercise), "multiple-choice")]
 [JsonDerivedType(typeof(DeclensionTableExercise), "declension-table")]
+[JsonDerivedType(typeof(TranslationExercise), "translation")]
 public abstract record Exercise(string Id, string Lesson, string Instruction, string? Translation);
 
 /// <summary>Type the form of <see cref="Base"/> that fits the gap.</summary>
@@ -39,6 +40,17 @@ public sealed record DeclensionTableExercise(
     string? Translation,
     string Word,
     IReadOnlyList<DeclensionRow> Rows) : Exercise(Id, Lesson, Instruction, Translation);
+
+/// <summary>
+/// Translate <see cref="Source"/> (Russian) into Polish. An answer matching a reference is accepted at once;
+/// anything else is judged by Claude, so equally correct translations are accepted too.
+/// </summary>
+public sealed record TranslationExercise(string Id, string Lesson, string Instruction, string? Translation, string Source)
+    : Exercise(Id, Lesson, Instruction, Translation);
+
+/// <summary>Claude's analysis of a wrong answer, shown under the verdict.</summary>
+/// <param name="Summary">The gist in a few words, e.g. "right case, wrong ending".</param>
+public sealed record MistakeAnalysisResponse(string Summary, IReadOnlyList<InlineSpan> Explanation);
 
 /// <summary>Exercises of one lesson available for practice.</summary>
 public sealed record ExerciseSet(string Lesson, int Number, string Title, int Count);

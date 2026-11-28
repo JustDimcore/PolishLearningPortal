@@ -37,10 +37,10 @@ export function usePracticeSession(key: string, params: StartSessionParams) {
     },
   })
 
-  async function answer(exercise: Exercise, answers: string[]) {
+  async function answer(exercise: Exercise, answers: string[], signal?: AbortSignal) {
     const session = query.data
     if (!session) return
-    const check = await checkAnswer(exercise.id, { answers })
+    const check = await checkAnswer(exercise.id, { answers }, { signal })
     let updated: PracticeSession = {
       ...session,
       results: { ...session.results, [exercise.id]: { answers, check, at: new Date().toISOString() } },

@@ -146,3 +146,24 @@ exercises:
       - label: Именительный · мн. ч.
         answer: okna
     explanation: "У *okno*, как у большинства слов среднего рода, родительный ед. ч. и именительный мн. ч. совпадают: *okna*."
+
+  - id: dop-16
+    type: translation
+    instruction: Переведите на польский
+    source: У меня нет молока.
+    answers: [Nie mam mleka., Ja nie mam mleka.]
+    explanation: "После *nie mam* — родительный. Средний род: *mleko → mleka*."
+
+  - id: dop-17
+    type: translation
+    instruction: Переведите на польский
+    source: Это подарок для сестры.
+    answers: [To prezent dla siostry., To jest prezent dla siostry.]
+    explanation: "После *dla* — родительный: *siostra → siostry*."
+
+  - id: dop-18
+    type: translation
+    instruction: Переведите на польский
+    source: Я выхожу из дома.
+    answers: [Wychodzę z domu., Ja wychodzę z domu.]
+    explanation: "*z* в значении «откуда» — родительный. *dom* — из слов на -u: *domu*."

@@ -17,3 +17,9 @@ export function score(session: PracticeSession) {
   const answered = results.filter(Boolean).length
   return { correct, wrong: answered - correct, left: session.exercises.length - answered }
 }
+
+/** URL of the server-sent "explain more" stream; one "answer" parameter per given answer. */
+export function explanationUrl(exerciseId: string, answers: string[]) {
+  const query = answers.map((a) => `answer=${encodeURIComponent(a)}`).join('&')
+  return `/api/exercises/${encodeURIComponent(exerciseId)}/explanation${query ? `?${query}` : ''}`
+}

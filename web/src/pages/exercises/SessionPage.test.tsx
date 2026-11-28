@@ -51,7 +51,10 @@ function stubServer() {
       url.startsWith('/api/exercises/session') ? session
       : url === '/api/exercises/e1/check' ? wrong
       : url === '/api/exercises/e2/check' ? right
+      : url === '/api/exercises/e1/analysis' ? { summary: 'Right case, wrong ending', explanation: text('Because -u.') }
+      : url === '/api/exercises/t1/check' ? null
       : { groups: [] }
+    if (body === null) return Promise.resolve(new Response(JSON.stringify({ title: 'Claude is unavailable' }), { status: 503 }))
     return Promise.resolve(new Response(JSON.stringify(body)))
   })
   vi.stubGlobal('fetch', fetchMock)
@@ -170,5 +173,41 @@ describe('SessionPage', () => {
     expect(await screen.findByLabelText(t.session.answerLabel)).toHaveValue('')
     expect(screen.queryByRole('heading', { level: 1, name: t.session.summaryTitle })).not.toBeInTheDocument()
     expect(fetchMock.mock.calls.filter(([url]) => String(url).startsWith('/api/exercises/session'))).toHaveLength(2)
+  })
+
+  it("shows Claude's analysis under a wrong answer", async () => {
+    stubServer()
+    renderSession()
+
+    fireEvent.change(await screen.findByLabelText(t.session.answerLabel), { target: { value: 'sklepa' } })
+    fireEvent.click(screen.getByRole('button', { name: t.session.check }))
+
+    expect(await screen.findByText('Right case, wrong ending')).toBeInTheDocument()
+    expect(screen.getByRole('region', { name: t.session.analysisTitle })).toHaveTextContent('Because -u.')
+  })
+
+  it('keeps the translation and offers a retry when Claude is unavailable', async () => {
+    stubServer()
+    session.exercises.unshift({
+      type: 'translation',
+      id: 't1',
+      lesson: 'dopelniacz',
+      instruction: 'Translate',
+      translation: null,
+      source: 'Source sentence.',
+    })
+    try {
+      renderSession()
+
+      const input = await screen.findByLabelText(t.session.translationLabel)
+      fireEvent.change(input, { target: { value: 'Mleka nie mam' } })
+      fireEvent.click(screen.getByRole('button', { name: t.session.check }))
+
+      expect(await screen.findByText(t.session.claudeUnavailable)).toBeInTheDocument()
+      expect(input).toHaveValue('Mleka nie mam')
+      expect(screen.getByRole('button', { name: t.session.check })).toBeEnabled()
+    } finally {
+      session.exercises.shift()
+    }
   })
 })

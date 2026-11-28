@@ -99,10 +99,10 @@ export function SessionPage() {
             key={exercise.id}
             exercise={exercise}
             result={data.results[exercise.id]}
-            onSubmit={async (answers) => {
+            onSubmit={async (answers, signal) => {
               // Stay on this exercise to show the verdict; "Next" moves on.
               setSelected(current)
-              await session.answer(exercise, answers)
+              await session.answer(exercise, answers, signal)
               setAnsweredHere(true)
             }}
             onNext={next}

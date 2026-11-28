@@ -84,7 +84,8 @@
     "type": {
       "fill-gap": "Пропуск",
       "multiple-choice": "Выбор",
-      "declension-table": "Таблица"
+      "declension-table": "Таблица",
+      "translation": "Перевод"
     },
     "base": "Исходная форма:",
     "answerLabel": "Ваш ответ",
@@ -121,6 +122,18 @@
     "letters": "Польские буквы",
     "insertLetter": "Вставить {letter}",
     "pickHint": "Нажмите на вариант — ответ проверится сразу",
-    "missingAnswer": "Впишите ответ — или нажмите «Не знаю»."
+    "missingAnswer": "Впишите ответ — или нажмите «Не знаю».",
+    "translationLabel": "Перевод на польский",
+    "claudeChecking": "Claude проверяет ответ… обычно 3–6 секунд",
+    "cancel": "Отменить",
+    "claudeUnavailable": "Claude сейчас недоступен. Ответ не потерян: можно повторить проверку или нажать «Не знаю».",
+    "retry": "Повторить",
+    "analysisTitle": "Разбор · Claude",
+    "analysisLoading": "Claude разбирает ошибку…",
+    "analysisError": "Разбор недоступен: Claude не отвечает.",
+    "explainMore": "Объясни подробнее",
+    "explainTitle": "Подробнее · Claude",
+    "explainStop": "Остановить",
+    "explainError": "Не удалось получить объяснение: Claude не отвечает."
   }
 }

@@ -23,11 +23,13 @@ internal sealed class ExerciseBank
 
     private readonly Dictionary<string, Definition> _byId;
     private readonly IReadOnlyList<ExerciseSet> _sets;
+    private readonly LessonCatalog _lessons;
 
-    private ExerciseBank(Dictionary<string, Definition> byId, IReadOnlyList<ExerciseSet> sets)
+    private ExerciseBank(Dictionary<string, Definition> byId, IReadOnlyList<ExerciseSet> sets, LessonCatalog lessons)
     {
         _byId = byId;
         _sets = sets;
+        _lessons = lessons;
     }
 
     public ExerciseSetsResponse Sets => new(_sets);
@@ -80,20 +82,85 @@ internal sealed class ExerciseBank
         return new CheckResponse(verdict, checks, definition.Explanation);
     }
 
+    /// <summary>
+    /// True for exercises with free answers (translation): a non-matching answer may still be right,
+    /// so it goes to Claude instead of being marked wrong.
+    /// </summary>
+    public bool IsOpenEnded(string id) => _byId[id].View is TranslationExercise;
+
+    /// <summary>
+    /// Describes the exercise and the learner's answer for a prompt to Claude. Labels are English; the content
+    /// (Polish sentence, Russian instruction) is passed as is.
+    /// </summary>
+    public string Describe(string id, IReadOnlyList<string> answers)
+    {
+        var definition = _byId[id];
+        var text = new StringBuilder();
+        string Plain(GapText gap) =>
+            MarkdownContentParser.ToPlainText(gap.Before) + (gap.HasGap ? Gap : "") + MarkdownContentParser.ToPlainText(gap.After);
+
+        // Lesson context lets Claude stay within what the learner has covered.
+        if (_lessons.Find(definition.View.Lesson) is { } lesson)
+        {
+            var covered = _lessons.Outline.Groups
+                .SelectMany(g => g.Lessons)
+                .Where(l => l.Number <= lesson.Number)
+                .Select(l => $"{l.Title} ({l.Subtitle})");
+            text.AppendLine($"Lesson: {lesson.Title} ({lesson.Subtitle})");
+            text.AppendLine($"Lessons covered so far: {string.Join("; ", covered)}");
+        }
+
+        text.AppendLine($"Exercise type: {definition.View.GetType().Name.Replace("Exercise", "", StringComparison.Ordinal)}");
+        text.AppendLine($"Instruction: {definition.View.Instruction}");
+        switch (definition.View)
+        {
+            case FillGapExercise e:
+                text.AppendLine($"Sentence: {Plain(e.Sentence)}");
+                text.AppendLine($"Base form: {e.Base}");
+                break;
+            case MultipleChoiceExercise e:
+                text.AppendLine($"Prompt: {Plain(e.Prompt)}");
+                text.AppendLine($"Options: {string.Join(", ", e.Options)}");
+                break;
+            case DeclensionTableExercise e:
+                text.AppendLine($"Word: {e.Word}");
+                text.AppendLine($"Rows to fill: {string.Join("; ", e.Rows.Where(r => r.Given is null).Select(r => r.Label))}");
+                break;
+            case TranslationExercise e:
+                text.AppendLine($"Russian sentence: {e.Source}");
+                break;
+        }
+
+        if (definition.View.Translation is { } translation)
+        {
+            text.AppendLine($"Translation: {translation}");
+        }
+
+        text.AppendLine($"Correct answer(s): {string.Join(" | ", definition.Accepted.Select(a => string.Join(" / ", a)))}");
+        text.AppendLine(answers.Count == 0
+            ? "Learner's answer: (none — the learner chose \"I don't know\")"
+            : $"Learner's answer: {string.Join(" | ", answers)}");
+        text.Append($"Teacher's note: {MarkdownContentParser.ToPlainText(definition.Explanation)}");
+        return text.ToString();
+    }
+
     private static AnswerCheck CheckOne(string given, IReadOnlyList<string> accepted)
     {
-        var canonical = PolishText.Canonical(given);
-        if (accepted.Any(a => PolishText.Canonical(a) == canonical))
+        var canonical = Comparable(given);
+        if (accepted.FirstOrDefault(a => Comparable(a) == canonical) is { } match)
         {
-            return new AnswerCheck(given, accepted.First(a => PolishText.Canonical(a) == canonical), Verdict.Correct);
+            return new AnswerCheck(given, match, Verdict.Correct);
         }
 
         var loose = PolishText.WithoutDiacritics(canonical);
-        var near = accepted.FirstOrDefault(a => PolishText.WithoutDiacritics(PolishText.Canonical(a)) == loose);
+        var near = accepted.FirstOrDefault(a => PolishText.WithoutDiacritics(Comparable(a)) == loose);
         return near is null
             ? new AnswerCheck(given, accepted[0], Verdict.Wrong)
             : new AnswerCheck(given, near, Verdict.Almost);
     }
+
+    /// <summary>Case, extra spaces and a final full stop, question or exclamation mark do not matter.</summary>
+    private static string Comparable(string text) => PolishText.Canonical(text).TrimEnd('.', '!', '?', '…').TrimEnd();
 
     private static List<T> Shuffle<T>(IEnumerable<T> items)
     {
@@ -136,7 +203,7 @@ internal sealed class ExerciseBank
             .Select(x => new ExerciseSet(x.Lesson.Slug, x.Lesson.Number, x.Lesson.Title, x.Count))
             .ToList();
 
-        return new ExerciseBank(byId, sets);
+        return new ExerciseBank(byId, sets, lessons);
     }
 
     /// <summary>Parses one bank file; problems go to <paramref name="errors"/> and the offending exercise is skipped.</summary>
@@ -283,8 +350,27 @@ internal sealed class ExerciseBank
                     explanation);
             }
 
+            case "translation":
+            {
+                if (string.IsNullOrWhiteSpace(e.Source))
+                {
+                    Error("'source' (the Russian sentence) is required");
+                }
+
+                if (e.Answers is not { Count: > 0 } || e.Answers.Any(string.IsNullOrWhiteSpace))
+                {
+                    Error("'answers' needs at least one reference translation");
+                    return null;
+                }
+
+                return new Definition(
+                    new TranslationExercise(e.Id, lesson, instruction, null, e.Source ?? ""),
+                    [e.Answers],
+                    explanation);
+            }
+
             default:
-                Error($"unknown type '{e.Type}'; expected fill-gap, multiple-choice or declension-table");
+                Error($"unknown type '{e.Type}'; expected fill-gap, multiple-choice, declension-table or translation");
                 return null;
         }
     }
@@ -347,6 +433,7 @@ internal sealed class ExerciseBank
         public string? Answer { get; set; }
         public string? Word { get; set; }
         public List<RowEntry>? Rows { get; set; }
+        public string? Source { get; set; }
     }
 
     private sealed class RowEntry

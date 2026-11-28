@@ -116,3 +116,24 @@ exercises:
       - label: Именительный · мн. ч.
         answer: książki
     explanation: "После k во множественном -i, а не -y: *książki*."
+
+  - id: mian-14
+    type: translation
+    instruction: Переведите на польский
+    source: Это кот.
+    answers: [To jest kot., To kot.]
+    explanation: "После *to jest* — именительный падеж, словарная форма: *To jest kot.*"
+
+  - id: mian-15
+    type: translation
+    instruction: Переведите на польский
+    source: Кофе или чай?
+    answers: [Kawa czy herbata?]
+    explanation: "В вопросе с выбором «или» — *czy*: *Kawa czy herbata?* Оба слова стоят в именительном падеже."
+
+  - id: mian-16
+    type: translation
+    instruction: Переведите на польский
+    source: Здесь окна.
+    answers: [Tu są okna., Tutaj są okna.]
+    explanation: "В польском глагол-связка не опускается: *Tu są okna*, а не «Tu okna». Средний род во множественном числе — окончание -a: *okno → okna*."

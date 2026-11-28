@@ -224,7 +224,7 @@
         "tags": [
           "Exercises"
         ],
-        "summary": "Check answers deterministically; an empty list means \"I don't know\"",
+        "summary": "Check answers; closed formats deterministically, free translations with Claude. An empty list means \"I don't know\"",
         "operationId": "CheckAnswer",
         "parameters": [
           {
@@ -253,6 +253,148 @@
               "application/json": {
                 "schema": {
                   "$ref": "#/components/schemas/CheckResponse"
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "Bad Request",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetails"
+                }
+              }
+            }
+          },
+          "404": {
+            "description": "Not Found",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetails"
+                }
+              }
+            }
+          },
+          "503": {
+            "description": "Service Unavailable",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetails"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/exercises/{id}/analysis": {
+      "post": {
+        "tags": [
+          "Exercises"
+        ],
+        "summary": "Claude's analysis of a wrong answer",
+        "operationId": "AnalyzeMistake",
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/CheckRequest"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/MistakeAnalysisResponse"
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "Bad Request",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetails"
+                }
+              }
+            }
+          },
+          "404": {
+            "description": "Not Found",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetails"
+                }
+              }
+            }
+          },
+          "503": {
+            "description": "Service Unavailable",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetails"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/exercises/{id}/explanation": {
+      "get": {
+        "tags": [
+          "Exercises"
+        ],
+        "summary": "\"Explain more\": Claude's explanation streamed as server-sent events (text chunks, then 'done' or 'error')",
+        "operationId": "ExplainExercise",
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "answer",
+            "in": "query",
+            "schema": {
+              "type": "array",
+              "items": {
+                "type": "string"
+              }
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "text/event-stream": {
+                "schema": {
+                  "$ref": "#/components/schemas/SseItemOfstring"
                 }
               }
             }
@@ -717,6 +859,9 @@
           },
           {
             "$ref": "#/components/schemas/ExerciseDeclensionTableExercise"
+          },
+          {
+            "$ref": "#/components/schemas/ExerciseTranslationExercise"
           }
         ],
         "discriminator": {
@@ -724,7 +869,8 @@
           "mapping": {
             "fill-gap": "#/components/schemas/ExerciseFillGapExercise",
             "multiple-choice": "#/components/schemas/ExerciseMultipleChoiceExercise",
-            "declension-table": "#/components/schemas/ExerciseDeclensionTableExercise"
+            "declension-table": "#/components/schemas/ExerciseDeclensionTableExercise",
+            "translation": "#/components/schemas/ExerciseTranslationExercise"
           }
         }
       },
@@ -887,6 +1033,41 @@
             "items": {
               "$ref": "#/components/schemas/ExerciseSet"
             }
+          }
+        }
+      },
+      "ExerciseTranslationExercise": {
+        "required": [
+          "source",
+          "id",
+          "lesson",
+          "instruction",
+          "translation"
+        ],
+        "properties": {
+          "type": {
+            "enum": [
+              "translation"
+            ],
+            "type": "string"
+          },
+          "source": {
+            "type": "string"
+          },
+          "id": {
+            "type": "string"
+          },
+          "lesson": {
+            "type": "string"
+          },
+          "instruction": {
+            "type": "string"
+          },
+          "translation": {
+            "type": [
+              "null",
+              "string"
+            ]
           }
         }
       },
@@ -1130,6 +1311,24 @@
           }
         }
       },
+      "MistakeAnalysisResponse": {
+        "required": [
+          "summary",
+          "explanation"
+        ],
+        "type": "object",
+        "properties": {
+          "summary": {
+            "type": "string"
+          },
+          "explanation": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/InlineSpan"
+            }
+          }
+        }
+      },
       "ProblemDetails": {
         "type": "object",
         "properties": {
@@ -1212,6 +1411,36 @@
             "items": {
               "$ref": "#/components/schemas/Exercise"
             }
+          }
+        }
+      },
+      "SseItemOfstring": {
+        "type": "object",
+        "properties": {
+          "data": {
+            "type": [
+              "null",
+              "string"
+            ]
+          },
+          "eventType": {
+            "type": [
+              "null",
+              "string"
+            ]
+          },
+          "eventId": {
+            "type": [
+              "null",
+              "string"
+            ]
+          },
+          "reconnectionInterval": {
+            "pattern": "^-?(\\d+\\.)?\\d{2}:\\d{2}:\\d{2}(\\.\\d{1,7})?$",
+            "type": [
+              "null",
+              "string"
+            ]
           }
         }
       },

@@ -126,6 +126,12 @@ function Digest({ exercise, result }: { exercise: Exercise; result: ExerciseResu
           {exercise.instruction}: <Correction check={checks[0]} />
         </span>
       )
+    case 'translation':
+      return (
+        <span className="text-lg">
+          <span className="text-[15px] text-muted">{exercise.source}</span> <Correction check={checks[0]} />
+        </span>
+      )
     case 'declension-table': {
       const open = exercise.rows.filter((r) => r.given === null)
       return (

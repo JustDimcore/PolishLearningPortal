@@ -1,4 +1,8 @@
+using System.Net.ServerSentEvents;
+using System.Runtime.CompilerServices;
 using Microsoft.AspNetCore.Http.HttpResults;
+using Microsoft.AspNetCore.Mvc;
+using PolishApp.Api.Features.Claude;
 using PolishApp.Api.Features.Content;
 using PolishApp.Api.Features.Lessons;
 
@@ -9,6 +13,8 @@ internal static class ExercisesEndpoints
     public static IServiceCollection AddExercises(this IServiceCollection services, IConfiguration configuration)
     {
         services.AddSingleton(sp => ExerciseBank.Load(ContentPaths.Root(configuration), sp.GetRequiredService<LessonCatalog>()));
+        services.AddSingleton<ExerciseTutor>();
+        services.AddSingleton<IFakeClaudeAnswers, ExerciseFakeAnswers>();
         return services;
     }
 
@@ -44,28 +50,134 @@ internal static class ExercisesEndpoints
             .ProducesProblem(StatusCodes.Status400BadRequest)
             .ProducesProblem(StatusCodes.Status404NotFound);
 
-        exercises.MapPost("/{id}/check", Results<Ok<CheckResponse>, ProblemHttpResult> (string id, CheckRequest request, ExerciseBank bank) =>
+        exercises.MapPost("/{id}/check", async Task<Results<Ok<CheckResponse>, ProblemHttpResult>> (
+                string id, CheckRequest request, ExerciseBank bank, ExerciseTutor tutor, CancellationToken cancellationToken) =>
             {
-                if (!bank.TryGet(id, out var gaps))
+                if (Validate(bank, id, request.Answers) is { } problem)
                 {
-                    return TypedResults.Problem(statusCode: StatusCodes.Status404NotFound, title: "Exercise not found");
+                    return problem;
                 }
 
-                if (request.Answers.Count != 0 && request.Answers.Count != gaps)
+                var result = bank.Check(id, request.Answers);
+
+                // A free translation that matches no reference may still be right: Claude decides.
+                if (bank.IsOpenEnded(id) && result.Verdict is Verdict.Wrong or Verdict.Almost)
                 {
-                    return TypedResults.Problem(
-                        statusCode: StatusCodes.Status400BadRequest,
-                        title: "Wrong number of answers",
-                        detail: $"This exercise expects {gaps} answer(s), or none to skip it.");
+                    try
+                    {
+                        result = await tutor.JudgeTranslationAsync(id, request.Answers[0], cancellationToken);
+                    }
+                    catch (ClaudeException ex)
+                    {
+                        return ClaudeProblem(ex);
+                    }
                 }
 
-                return TypedResults.Ok(bank.Check(id, request.Answers));
+                return TypedResults.Ok(result);
             })
             .WithName("CheckAnswer")
-            .WithSummary("Check answers deterministically; an empty list means \"I don't know\"")
+            .WithSummary("Check answers; closed formats deterministically, free translations with Claude. An empty list means \"I don't know\"")
+            .ProducesProblem(StatusCodes.Status400BadRequest)
+            .ProducesProblem(StatusCodes.Status404NotFound)
+            .ProducesProblem(StatusCodes.Status503ServiceUnavailable);
+
+        exercises.MapPost("/{id}/analysis", async Task<Results<Ok<MistakeAnalysisResponse>, ProblemHttpResult>> (
+                string id, CheckRequest request, ExerciseBank bank, ExerciseTutor tutor, CancellationToken cancellationToken) =>
+            {
+                if (Validate(bank, id, request.Answers) is { } problem)
+                {
+                    return problem;
+                }
+
+                try
+                {
+                    return TypedResults.Ok(await tutor.AnalyzeAsync(id, request.Answers, cancellationToken));
+                }
+                catch (ClaudeException ex)
+                {
+                    return ClaudeProblem(ex);
+                }
+            })
+            .WithName("AnalyzeMistake")
+            .WithSummary("Claude's analysis of a wrong answer")
+            .ProducesProblem(StatusCodes.Status400BadRequest)
+            .ProducesProblem(StatusCodes.Status404NotFound)
+            .ProducesProblem(StatusCodes.Status503ServiceUnavailable);
+
+        exercises.MapGet("/{id}/explanation", Results<ServerSentEventsResult<string>, ProblemHttpResult> (
+                string id, [FromQuery(Name = "answer")] string[]? answers, ExerciseBank bank, ExerciseTutor tutor, CancellationToken cancellationToken) =>
+            {
+                var given = answers ?? [];
+                if (Validate(bank, id, given) is { } problem)
+                {
+                    return problem;
+                }
+
+                return TypedResults.ServerSentEvents(Stream(tutor.ExplainAsync(id, given, cancellationToken), cancellationToken));
+            })
+            .WithName("ExplainExercise")
+            .WithSummary("\"Explain more\": Claude's explanation streamed as server-sent events (text chunks, then 'done' or 'error')")
             .ProducesProblem(StatusCodes.Status400BadRequest)
             .ProducesProblem(StatusCodes.Status404NotFound);
 
         return routes;
     }
+
+    private static ProblemHttpResult? Validate(ExerciseBank bank, string id, IReadOnlyList<string> answers)
+    {
+        if (!bank.TryGet(id, out var gaps))
+        {
+            return TypedResults.Problem(statusCode: StatusCodes.Status404NotFound, title: "Exercise not found");
+        }
+
+        return answers.Count != 0 && answers.Count != gaps
+            ? TypedResults.Problem(
+                statusCode: StatusCodes.Status400BadRequest,
+                title: "Wrong number of answers",
+                detail: $"This exercise expects {gaps} answer(s), or none to skip it.")
+            : null;
+    }
+
+    private static ProblemHttpResult ClaudeProblem(ClaudeException ex) =>
+        TypedResults.Problem(
+            statusCode: StatusCodes.Status503ServiceUnavailable,
+            title: "Claude is unavailable",
+            detail: ex.Message,
+            extensions: new Dictionary<string, object?> { ["failure"] = ex.Failure.ToString() });
+
+    /// <summary>Text chunks as "chunk" events, then "done"; a failure becomes an "error" event with its kind.</summary>
+    private static async IAsyncEnumerable<SseItem<string>> Stream(IAsyncEnumerable<string> chunks, [EnumeratorCancellation] CancellationToken cancellationToken)
+    {
+        await using var enumerator = chunks.GetAsyncEnumerator(cancellationToken);
+        while (true)
+        {
+            string chunk;
+            try
+            {
+                if (!await enumerator.MoveNextAsync())
+                {
+                    break;
+                }
+
+                chunk = enumerator.Current;
+            }
+            catch (ClaudeException ex)
+            {
+                // A yield cannot sit inside a catch block, so the error event is produced after it.
+                chunk = ErrorMarker + ex.Failure;
+            }
+
+            if (chunk.StartsWith(ErrorMarker, StringComparison.Ordinal))
+            {
+                yield return new SseItem<string>(chunk[ErrorMarker.Length..], "error");
+                yield break;
+            }
+
+            yield return new SseItem<string>(chunk, "chunk");
+        }
+
+        yield return new SseItem<string>("", "done");
+    }
+
+    private const string ErrorMarker = "\u0000error:";
 }

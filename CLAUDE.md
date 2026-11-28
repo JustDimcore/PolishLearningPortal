@@ -13,7 +13,7 @@ This file provides guidance to Claude Code (claude.ai/code) when working with co
 
 ## Статус проекта
 
-Есть каркас (API с health/version/OpenAPI/логами/трассировкой, React-клиент, Docker, compose, CI) и фичи волны 1: **уроки** (Mianownik, Dopełniacz), **шпаргалка** с поиском формы и печатью A4, **задания закрытого типа** (сессия из 10, итог, повтор ошибок, прогресс в IndexedDB с экспортом/импортом). Разбор Claude и страница «Мои ошибки» — следующие шаги. Дизайн согласован в макетах (Artifact «Polish App — направления дизайна», страница «Раунд 4 · Mów po polsku!»). Пометка «план» — то, чего в коде ещё нет; при реализации убирай её.
+Есть каркас (API с health/version/OpenAPI/логами/трассировкой, React-клиент, Docker, compose, CI) и фичи волны 1: **уроки** (Mianownik, Dopełniacz), **шпаргалка** с поиском формы и печатью A4, **задания** (закрытые форматы и перевод; сессия из 10, итог, повтор ошибок, прогресс в IndexedDB с экспортом/импортом), **Claude** (разбор ошибки, проверка перевода, «Объясни подробнее» потоком, кэш ответов в Postgres). Осталось: страница «Мои ошибки», Claude CLI внутри Docker-образа. Дизайн согласован в макетах (Artifact «Polish App — направления дизайна», страница «Раунд 4 · Mów po polsku!»). Пометка «план» — то, чего в коде ещё нет; при реализации убирай её.
 
 ## Команды
 
@@ -25,7 +25,9 @@ npm run dev --prefix web              # клиент на http://127.0.0.1:5173,
 # Бэкенд
 dotnet build                          # заодно перегенерирует web/openapi.json
 dotnet test                           # xUnit v3 на Microsoft.Testing.Platform (см. global.json)
-dotnet test --project tests/Api.Tests -- --filter-method "*Version*"   # один тест
+dotnet test --project tests/Api.Tests -- --filter-method "*Version*"   # один тест (тесты кэша поднимают Postgres через Docker)
+dotnet run --project src/Api -- --Claude:UseFake=true                # без Claude CLI: фейковые ответы
+dotnet tool run dotnet-ef migrations add <Имя> --project src/Api --output-dir Features/Claude/Migrations
 
 # Клиент (из web/)
 npm run lint                          # oxlint
@@ -53,24 +55,25 @@ docker compose up --build             # приложение: http://127.0.0.1:8
 - **Frontend:** React 19 + Vite + TypeScript, Tailwind v4 (токены дизайна в `web/src/index.css` → `@theme`), React Router, TanStack Query, oxlint, Vitest + Testing Library. TS-клиент (хуки TanStack Query) и Zod-схемы генерирует Orval из `web/openapi.json` в `web/src/shared/api/generated/` — руками не правится. Контракт меняется так: правка C# → `dotnet build` → `npm run api:generate` → коммит обоих файлов; CI падает, если они устарели.
 - **Хранилище:**
   - Пользовательское состояние (прогресс, ошибки, результаты сессий, позже — интервальное повторение) — **на клиенте** (IndexedDB), с экспортом/импортом JSON. Сервер пользовательских данных не хранит.
-  - На сервере — только то, что не относится к пользователю: кэш ответов Claude и сгенерированные задания (PostgreSQL + EF Core, план).
-- **Тесты:** xUnit v3 + WebApplicationFactory (есть); Testcontainers, Playwright — план.
+  - На сервере — только то, что не относится к пользователю: кэш ответов Claude (PostgreSQL + EF Core, таблица `claude_cache`, миграции применяются при старте; без строки подключения `ConnectionStrings:Cache` — кэш в памяти). Сгенерированные задания — план.
+- **Тесты:** xUnit v3 + WebApplicationFactory (`ApiFactory` включает фейковый Claude), Testcontainers (настоящий Postgres в Docker для кэша). Playwright — план.
 - **Инфраструктура:**
   - `Dockerfile` — три стадии: node собирает `web/dist` → sdk публикует API, кладя клиент в `wwwroot` → aspnet-рантайм, пользователь `$APP_UID`.
-  - `compose.yaml` — api + Aspire Dashboard; Postgres добавится вместе с первой фичей, которой он нужен.
+  - `compose.yaml` — api + Postgres (кэш Claude, порт наружу не публикуется) + Aspire Dashboard.
   - `.github/workflows/ci.yml` — jobs `api`, `web`, `image`; образ публикуется в GHCR только при push в main.
   - Dependabot — nuget, npm, actions, docker. release-please — план.
 
 ## Архитектура
 
 ```
-content/              уроки, шпаргалка (формат — content/README.md), банк заданий exercises/<урок>.yaml
+content/              уроки, шпаргалка (формат — content/README.md), банк заданий exercises/<урок>.yaml, промпты Claude prompts/*.md
 src/Api/
   Features/AppInfo/   GET /api/version
   Features/Content/   общий разбор Markdown в разделы и блоки, ошибки контента
   Features/Lessons/   урок (front-matter), каталог курса, GET /api/lessons[/{slug}]
   Features/CheatSheet/ шпаргалка, индекс форм по ячейкам таблиц, GET /api/cheatsheet[/search?q=]
-  Features/Exercises/ банк заданий, сессия, детерминированная проверка: GET /api/exercises[/session], POST /api/exercises/{id}/check
+  Features/Exercises/ банк заданий, сессия, проверка (POST /{id}/check), разбор ошибки (POST /{id}/analysis), «подробнее» (GET /{id}/explanation, SSE)
+  Features/Claude/    IClaudeClient: ClaudeCliClient и FakeClaudeClient; промпты, кэш (память или Postgres), health check CLI
   Infrastructure/     логи, трассировка, health (/health/live, /health/ready)
 tests/Api.Tests/      тесты API: парсер, каталог, эндпоинты (на настоящем content/)
 web/src/
@@ -103,7 +106,9 @@ web/src/
 - Запуск в пустом временном каталоге, без инструментов и MCP; `SemaphoreSlim` на число параллельных вызовов, `CancellationToken` с таймаутом, `Process.Kill(entireProcessTree: true)`.
 - **Не задавай `ANTHROPIC_API_KEY`** — иначе CLI перейдёт на оплату по API. `--bare` не использовать (игнорирует OAuth). В Docker — `CLAUDE_CODE_OAUTH_TOKEN` из `claude setup-token` через `.env`.
 - Windows: запускай `claude.exe` по полному пути, а не `claude.cmd`.
-- Health check — `claude --version`.
+- Health check — `claude --version` (статус Degraded, а не Unhealthy: уроки и закрытые задания работают без Claude). Авторизацию он не проверяет: истёкшая сессия видна как 503 на первом запросе. Войти: `claude` → `/login`.
+- Промпты — в `content/prompts/*.md` (проверяет `polish-content-reviewer`), в `{{exercise}}` сервер подставляет описание задания с темой урока и пройденными уроками. Ответы кэшируются по заданию, ответу и версии промпта.
+- Ошибка Claude → 503 ProblemDetails с полем `failure`; в SSE — событие `error`. Фейк: `Claude:UseFake=true` (тесты, CI).
 
 ## Контент
 

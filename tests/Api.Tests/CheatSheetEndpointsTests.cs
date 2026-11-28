@@ -7,8 +7,8 @@ using PolishApp.Api.Features.Content;
 namespace PolishApp.Api.Tests;
 
 /// <summary>Runs against the real content/cheatsheet.md.</summary>
-public sealed class CheatSheetEndpointsTests(WebApplicationFactory<Program> factory)
-    : IClassFixture<WebApplicationFactory<Program>>
+public sealed class CheatSheetEndpointsTests(ApiFactory factory)
+    : IClassFixture<ApiFactory>
 {
     private static readonly JsonSerializerOptions Json = new(JsonSerializerDefaults.Web);
 
