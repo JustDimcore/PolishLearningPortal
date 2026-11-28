@@ -84,6 +84,7 @@ public sealed class ExerciseTutorEndpointsTests : IClassFixture<ApiFactory>, IDi
 
         var body = await _client.GetStringAsync("/api/exercises/dop-01/explanation?answer=sklepa", TestContext.Current.CancellationToken);
 
+        Assert.StartsWith("event: start\n", body, StringComparison.Ordinal);
         Assert.Contains("event: chunk\ndata: One \n", body, StringComparison.Ordinal);
         Assert.Contains("data: three \n", body, StringComparison.Ordinal);
         Assert.EndsWith("event: done\ndata: \n\n", body, StringComparison.Ordinal);

@@ -63,14 +63,21 @@ internal sealed partial class ClaudeCliClient(IOptions<ClaudeOptions> options, I
         await _slots.WaitAsync(cancellationToken);
         try
         {
+            // An idle timeout, not a total one: a long answer that keeps arriving is fine, silence is not.
+            // The total is still capped so a stuck process cannot hold a slot forever.
+            var idle = TimeSpan.FromSeconds(_options.TimeoutSeconds);
             using var timeout = CancellationTokenSource.CreateLinkedTokenSource(cancellationToken);
-            timeout.CancelAfter(TimeSpan.FromSeconds(_options.TimeoutSeconds));
+            timeout.CancelAfter(idle);
+            using var cap = CancellationTokenSource.CreateLinkedTokenSource(timeout.Token);
+            cap.CancelAfter(idle * StreamTotalTimeoutFactor);
             using var run = Start(prompt, ["--output-format", "stream-json", "--verbose", "--include-partial-messages"]);
-            using var kill = timeout.Token.Register(() => run.Kill());
+            using var kill = cap.Token.Register(() => run.Kill());
 
             await run.WriteInputAsync(prompt.User);
-            while (await ReadLineAsync(run, timeout.Token, cancellationToken) is { } line)
+            while (await ReadLineAsync(run, cap.Token, cancellationToken) is { } line)
             {
+                timeout.CancelAfter(idle);
+
                 JsonNode? message;
                 try
                 {
@@ -96,13 +103,16 @@ internal sealed partial class ClaudeCliClient(IOptions<ClaudeOptions> options, I
                 }
             }
 
-            await run.WaitAsync(timeout.Token, cancellationToken);
+            await run.Process.WaitForExitAsync(cap.Token);
         }
         finally
         {
             _slots.Release();
         }
     }
+
+    /// <summary>A stream may run this many idle timeouts in total.</summary>
+    private const int StreamTotalTimeoutFactor = 4;
 
     private async Task<string> RunAsync(ClaudePrompt prompt, string[] arguments, CancellationToken cancellationToken)
     {
@@ -251,8 +261,6 @@ internal sealed partial class ClaudeCliClient(IOptions<ClaudeOptions> options, I
             await Process.StandardInput.WriteAsync(text);
             Process.StandardInput.Close();
         }
-
-        public Task WaitAsync(CancellationToken timeout, CancellationToken caller) => Process.WaitForExitAsync(timeout);
 
         public void Kill()
         {

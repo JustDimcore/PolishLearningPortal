@@ -47,6 +47,8 @@ export function ExplanationStream({ exerciseId, answers }: { exerciseId: string;
         )}
       </div>
       <div aria-live="polite" className="flex flex-col gap-2 text-base leading-relaxed">
+        {/* The CLI takes a while to start; say so until the first words arrive. */}
+        {status === 'streaming' && text === '' && <p className="m-0 text-[15px] text-muted">{t.session.explainWaiting}</p>}
         {paragraphs(text)}
         {status === 'streaming' && <span aria-hidden="true" className="animate-pulse">▍</span>}
       </div>

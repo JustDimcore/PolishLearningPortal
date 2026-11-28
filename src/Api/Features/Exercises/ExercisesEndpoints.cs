@@ -145,9 +145,15 @@ internal static class ExercisesEndpoints
             detail: ex.Message,
             extensions: new Dictionary<string, object?> { ["failure"] = ex.Failure.ToString() });
 
-    /// <summary>Text chunks as "chunk" events, then "done"; a failure becomes an "error" event with its kind.</summary>
+    /// <summary>
+    /// "start" at once (so the response begins before Claude writes anything — the CLI takes seconds to start),
+    /// then text chunks as "chunk" events and "done"; a failure becomes an "error" event with its kind.
+    /// A client that disconnects just ends the stream.
+    /// </summary>
     private static async IAsyncEnumerable<SseItem<string>> Stream(IAsyncEnumerable<string> chunks, [EnumeratorCancellation] CancellationToken cancellationToken)
     {
+        yield return new SseItem<string>("", "start");
+
         await using var enumerator = chunks.GetAsyncEnumerator(cancellationToken);
         while (true)
         {
@@ -165,6 +171,10 @@ internal static class ExercisesEndpoints
             {
                 // A yield cannot sit inside a catch block, so the error event is produced after it.
                 chunk = ErrorMarker + ex.Failure;
+            }
+            catch (OperationCanceledException) when (cancellationToken.IsCancellationRequested)
+            {
+                yield break;
             }
 
             if (chunk.StartsWith(ErrorMarker, StringComparison.Ordinal))
