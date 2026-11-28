@@ -13,7 +13,7 @@ This file provides guidance to Claude Code (claude.ai/code) when working with co
 
 ## Статус проекта
 
-Есть каркас (API с health/version/OpenAPI/логами/трассировкой, React-клиент, Docker, compose, CI) и фичи волны 1: **уроки** (Mianownik, Dopełniacz), **шпаргалка** с поиском формы и печатью A4, **задания** (закрытые форматы и перевод; сессия из 10, итог, повтор ошибок, прогресс в IndexedDB с экспортом/импортом), **Claude** (разбор ошибки, проверка перевода, «Объясни подробнее» потоком, кэш ответов в Postgres). **Мои ошибки** (ошибки по урокам, исправленные отдельно, повтор в один клик). Волна 1 собрана; осталось: Claude CLI внутри Docker-образа. Дизайн согласован в макетах (Artifact «Polish App — направления дизайна», страница «Раунд 4 · Mów po polsku!»). Пометка «план» — то, чего в коде ещё нет; при реализации убирай её.
+Есть каркас (API с health/version/OpenAPI/логами/трассировкой, React-клиент, Docker, compose, CI) и фичи волны 1: **уроки** (Mianownik, Dopełniacz), **шпаргалка** с поиском формы и печатью A4, **задания** (закрытые форматы и перевод; сессия из 10, итог, повтор ошибок, прогресс в IndexedDB с экспортом/импортом), **Claude** (разбор ошибки, проверка перевода, «Объясни подробнее» потоком, кэш ответов в Postgres). **Мои ошибки** (ошибки по урокам, исправленные отдельно, повтор в один клик). Волна 1 собрана, включая Claude CLI внутри Docker-образа. Дизайн согласован в макетах (Artifact «Polish App — направления дизайна», страница «Раунд 4 · Mów po polsku!»). Пометка «план» — то, чего в коде ещё нет; при реализации убирай её.
 
 ## Команды
 
@@ -58,7 +58,7 @@ docker compose up --build             # приложение: http://127.0.0.1:8
   - На сервере — только то, что не относится к пользователю: кэш ответов Claude (PostgreSQL + EF Core, таблица `claude_cache`, миграции применяются при старте; без строки подключения `ConnectionStrings:Cache` — кэш в памяти). Сгенерированные задания — план.
 - **Тесты:** xUnit v3 + WebApplicationFactory (`ApiFactory` включает фейковый Claude), Testcontainers (настоящий Postgres в Docker для кэша). Playwright — план.
 - **Инфраструктура:**
-  - `Dockerfile` — три стадии: node собирает `web/dist` → sdk публикует API, кладя клиент в `wwwroot` → aspnet-рантайм, пользователь `$APP_UID`.
+  - `Dockerfile` — стадии: node собирает `web/dist` → sdk публикует API, кладя клиент в `wwwroot` → официальный установщик ставит Claude Code CLI закреплённой версии (`ARG CLAUDE_CODE_VERSION`) → aspnet-рантайм (Ubuntu), пользователь `$APP_UID`, CLI в `/usr/local/bin/claude`, автообновление выключено. Токена в образе нет.
   - `compose.yaml` — api + Postgres (кэш Claude, порт наружу не публикуется) + Aspire Dashboard.
   - `.github/workflows/ci.yml` — jobs `api`, `web`, `image`; образ публикуется в GHCR только при push в main.
   - Dependabot — nuget, npm, actions, docker. release-please — план.
@@ -104,7 +104,7 @@ web/src/
 
 - Вызов: `claude -p --output-format json --json-schema "<schema>" --system-prompt ... --tools "" --model haiku --no-session-persistence`, промпт — через stdin. Для потока: `--output-format stream-json --verbose --include-partial-messages` → SSE (`TypedResults.ServerSentEvents`). Схемы — из C#-записей через `JsonSchemaExporter`.
 - Запуск в пустом временном каталоге, без инструментов и MCP; `SemaphoreSlim` на число параллельных вызовов, `CancellationToken` с таймаутом, `Process.Kill(entireProcessTree: true)`.
-- **Не задавай `ANTHROPIC_API_KEY`** — иначе CLI перейдёт на оплату по API. `--bare` не использовать (игнорирует OAuth). В Docker — `CLAUDE_CODE_OAUTH_TOKEN` из `claude setup-token` через `.env`.
+- **Не задавай `ANTHROPIC_API_KEY`** — иначе CLI перейдёт на оплату по API. `--bare` не использовать (игнорирует OAuth). В Docker — `CLAUDE_CODE_OAUTH_TOKEN` из `claude setup-token` (токен подписки, ~1 год) в `.env` (шаблон — `.env.example`); compose передаёт его в контейнер. Токен — доступ к подписке: только в `.env`, не в образ, репозиторий или секреты CI.
 - Windows: запускай `claude.exe` по полному пути, а не `claude.cmd`.
 - Health check — `claude --version` (статус Degraded, а не Unhealthy: уроки и закрытые задания работают без Claude). Авторизацию он не проверяет: истёкшая сессия видна как 503 на первом запросе. Войти: `claude` → `/login`.
 - Промпты — в `content/prompts/*.md` (проверяет `polish-content-reviewer`), в `{{exercise}}` сервер подставляет описание задания с темой урока и пройденными уроками. Ответы кэшируются по заданию, ответу и версии промпта.

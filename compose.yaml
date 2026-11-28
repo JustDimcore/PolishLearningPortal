@@ -13,6 +13,9 @@ services:
       # Claude answers are cached in Postgres; the schema is migrated on startup.
       # GSS is off: the runtime image has no Kerberos libraries and the connection is local anyway.
       ConnectionStrings__Cache: Host=postgres;Database=polish_app;Username=polish_app;Password=${POSTGRES_PASSWORD:-polish_app};GSS Encryption Mode=Disable
+      # Subscription token from `claude setup-token`, read from .env (see .env.example). Without it the app
+      # still runs; Claude features answer 503. Never set ANTHROPIC_API_KEY: it switches the CLI to API billing.
+      CLAUDE_CODE_OAUTH_TOKEN: ${CLAUDE_CODE_OAUTH_TOKEN:-}
     depends_on:
       postgres:
         condition: service_healthy
