@@ -36,12 +36,12 @@ const session: SessionResponse = {
 
 const wrong: CheckResponse = {
   verdict: 'wrong',
-  answers: [{ given: 'sklepa', expected: 'sklepu', verdict: 'wrong' }],
+  answers: [{ given: 'sklepa', expected: 'sklepu', verdict: 'wrong', letters: [] }],
   explanation: text('Because.'),
 }
 const right: CheckResponse = {
   verdict: 'correct',
-  answers: [{ given: 'czasu', expected: 'czasu', verdict: 'correct' }],
+  answers: [{ given: 'czasu', expected: 'czasu', verdict: 'correct', letters: [] }],
   explanation: text('Yes.'),
 }
 

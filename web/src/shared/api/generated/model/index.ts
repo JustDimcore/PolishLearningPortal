@@ -50,6 +50,7 @@ export * from './inlineSpan';
 export * from './lessonDetail';
 export * from './lessonGroupPosition';
 export * from './lessonLink';
+export * from './letterSlip';
 export * from './problemDetails';
 export * from './richLine';
 export * from './richRow';

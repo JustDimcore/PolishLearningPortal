@@ -71,7 +71,7 @@ internal sealed class ExerciseTutor(ExerciseBank bank, IClaudeClient claude, ICl
             _ => Verdict.Wrong,
         };
         var expected = string.IsNullOrWhiteSpace(judgement.Corrected) ? answer : judgement.Corrected.Trim();
-        return new CheckResponse(verdict, [new AnswerCheck(answer, verdict == Verdict.Correct ? answer : expected, verdict)], RichText(judgement.Explanation));
+        return new CheckResponse(verdict, [new AnswerCheck(answer, verdict == Verdict.Correct ? answer : expected, verdict, [])], RichText(judgement.Explanation));
     }
 
     private ClaudePrompt Prompt(string name, string id, IReadOnlyList<string> answers) =>

@@ -8,6 +8,9 @@ exercises:
     answers: [koty]
     translation: Это коты.
     explanation: "Мужской род (не о мужчинах), основа на твёрдую согласную — -y: *kot → koty*."
+    mistakes:
+      - answer: "kota"
+        explanation: "*kota* — родительный ед. ч. Здесь нужно множественное число: *koty*."
 
   - id: mian-02
     type: fill-gap
@@ -17,6 +20,9 @@ exercises:
     answers: [kobiety]
     translation: Здесь женщины.
     explanation: "Женский род на -a с твёрдой основой — во множественном -y: *kobieta → kobiety*."
+    mistakes:
+      - answer: "kobieti"
+        explanation: "После t во множественном -y, а не -i: *kobiety*. -i пишется после k и g."
 
   - id: mian-03
     type: fill-gap
@@ -26,6 +32,9 @@ exercises:
     answers: [książki]
     translation: Там книги.
     explanation: "После k и g вместо -y пишется -i: *książka → książki*."
+    mistakes:
+      - answer: "książky"
+        explanation: "После k пишется -i, а не -y: *książki*."
 
   - id: mian-04
     type: fill-gap
@@ -35,6 +44,9 @@ exercises:
     answers: [okna]
     translation: Это окна.
     explanation: "Средний род — во множественном -a: *okno → okna*."
+    mistakes:
+      - answer: "okny"
+        explanation: "Средний род во множественном числе — -a, а не -y: *okna*."
 
   - id: mian-05
     type: fill-gap
@@ -44,6 +56,11 @@ exercises:
     answers: [ulice]
     translation: Здесь улицы.
     explanation: "Основа на c — окончание -e: *ulica → ulice*."
+    mistakes:
+      - answer: "ulicy"
+        explanation: "*ulicy* — родительный ед. ч. Во множественном числе основа на c даёт -e: *ulice*."
+      - answer: "ulici"
+        explanation: "Основа на c во множественном числе получает -e, а не -i: *ulice*."
 
   - id: mian-06
     type: fill-gap
@@ -53,6 +70,11 @@ exercises:
     answers: [morza]
     translation: Это моря.
     explanation: "Средний род на -e — во множественном тоже -a: *morze → morza*."
+    mistakes:
+      - answer: "morzy"
+        explanation: "Средний род во множественном числе — -a: *morza*."
+      - answer: "morze"
+        explanation: "*morze* — единственное число; во множественном *morza*."
 
   - id: mian-07
     type: fill-gap
@@ -62,6 +84,13 @@ exercises:
     answers: [pokoje]
     translation: Здесь комнаты.
     explanation: "Основа на j — окончание -e. И ó переходит в o: *pokój → pokoje*."
+    mistakes:
+      - answer: "pokoji"
+        explanation: "Основа на j во множественном числе — окончание -e: *pokoje*."
+      - answer: "pokój"
+        explanation: "*pokój* — единственное число; во множественном *pokoje* (ó → o)."
+      - answer: "pokoi"
+        explanation: "*pokoi* — другая форма (родительный мн. ч., её разберём позже). Именительный мн. ч. — *pokoje*."
 
   - id: mian-08
     type: multiple-choice
@@ -70,6 +99,11 @@ exercises:
     options: [мужской, женский, средний]
     answer: женский
     explanation: "Слово на -a (если оно не называет мужчину) — женского рода, хотя русское «кофе» — нет."
+    mistakes:
+      - answer: "мужской"
+        explanation: "Русское «кофе» сбивает: польское *kawa* оканчивается на -a и женского рода."
+      - answer: "средний"
+        explanation: "Польское *kawa* оканчивается на -a и женского рода, а не среднего, как «кофе» в русской разговорной речи."
 
   - id: mian-09
     type: multiple-choice
@@ -78,6 +112,9 @@ exercises:
     options: [мужской, женский, средний]
     answer: мужской
     explanation: "Слова на -a, которые называют мужчин, — мужского рода."
+    mistakes:
+      - answer: "женский"
+        explanation: "Окончание -a здесь обманчиво: *mężczyzna* называет мужчину, поэтому слово мужского рода."
 
   - id: mian-10
     type: multiple-choice
@@ -86,6 +123,11 @@ exercises:
     options: [мужской, женский, средний]
     answer: средний
     explanation: "Слова на -ę — среднего рода."
+    mistakes:
+      - answer: "женский"
+        explanation: "Окончание -ę указывает на средний род: *imię*."
+      - answer: "мужской"
+        explanation: "Окончание -ę указывает на средний род: *imię*."
 
   - id: mian-11
     type: multiple-choice
@@ -94,6 +136,11 @@ exercises:
     options: [мужской, женский, средний]
     answer: женский
     explanation: "Женское слово на согласную — его род запоминают вместе со словом."
+    mistakes:
+      - answer: "мужской"
+        explanation: "*noc* оканчивается на согласную, но это женский род — как русское «ночь»."
+      - answer: "средний"
+        explanation: "*noc* — женского рода, как русское «ночь»; род таких слов запоминают со словом."
 
   - id: mian-12
     type: multiple-choice
@@ -103,6 +150,11 @@ exercises:
     answer: Kot
     translation: Кот спит.
     explanation: "Подлежащее стоит в именительном падеже, а *śpi* — глагол в ед. ч.: нужна словарная форма *kot*."
+    mistakes:
+      - answer: "Kota"
+        explanation: "*kota* — родительный падеж; подлежащее стоит в именительном: *kot*."
+      - answer: "Koty"
+        explanation: "*koty* — множественное число, а глагол *śpi* — единственного: нужен *kot*."
 
   - id: mian-13
     type: declension-table
@@ -123,6 +175,10 @@ exercises:
     source: Это кот.
     answers: [To jest kot., To kot.]
     explanation: "После *to jest* — именительный падеж, словарная форма: *To jest kot.*"
+    mistakes:
+      - answer: "To jest kota."
+        corrected: "To jest kot."
+        explanation: "После *to jest* — именительный падеж: *To jest kot.*"
 
   - id: mian-15
     type: translation
@@ -130,10 +186,44 @@ exercises:
     source: Кофе или чай?
     answers: [Kawa czy herbata?]
     explanation: "В вопросе с выбором «или» — *czy*: *Kawa czy herbata?* Оба слова стоят в именительном падеже."
+    mistakes:
+      - answer: "Kawa albo herbata?"
+        verdict: almost
+        corrected: "Kawa czy herbata?"
+        explanation: "Грамматически верно, но в вопросе с выбором «или» говорят *czy*: *Kawa czy herbata?*"
+      - answer: "Kawa lub herbata?"
+        verdict: almost
+        corrected: "Kawa czy herbata?"
+        explanation: "Грамматически верно, но в вопросе с выбором «или» говорят *czy*: *Kawa czy herbata?*"
+      - answer: "Kawę czy herbatę?"
+        verdict: almost
+        corrected: "Kawa czy herbata?"
+        explanation: "Так говорят, когда предлагают («(Хотите) кофе или чай?»): это винительный падеж, его разберём позже. Здесь нужен именительный: *Kawa czy herbata?*"
+      - answer: "Kawy czy herbaty?"
+        verdict: almost
+        corrected: "Kawa czy herbata?"
+        explanation: "Так естественно в предложении угостить (*Napijesz się kawy czy herbaty?*): это родительный. Здесь нужен именительный: *Kawa czy herbata?*"
 
   - id: mian-16
     type: translation
     instruction: Переведите на польский
     source: Здесь окна.
     answers: [Tu są okna., Tutaj są okna.]
-    explanation: "В польском глагол-связка не опускается: *Tu są okna*, а не «Tu okna». Средний род во множественном числе — окончание -a: *okno → okna*."
+    explanation: "После *tu / tam* глагол *są* не опускают: *Tu są okna*, а не «Tu okna». Без связки можно сказать *To kot*, но не *Tu okna*. Средний род во множественном числе — окончание -a: *okno → okna*."
+    mistakes:
+      - answer: "Tu okna."
+        corrected: "Tu są okna."
+        explanation: "После *tu / tam* глагол *są* не опускают: *Tu są okna.* Без связки можно сказать *To kot*, но не *Tu okna*."
+      - answer: "Tu jest okna."
+        corrected: "Tu są okna."
+        explanation: "Множественное число — *są*, а не *jest*: *Tu są okna.*"
+      - answer: "Tu są okny."
+        corrected: "Tu są okna."
+        explanation: "Средний род во множественном числе — -a: *okna*."
+      - answer: "Tu jest okno."
+        corrected: "Tu są okna."
+        explanation: "Это «здесь окно» (ед. ч.). Здесь нужно множественное: *Tu są okna.*"
+      - answer: "Tutaj okna."
+        corrected: "Tutaj są okna."
+        explanation: "После *tu / tutaj* глагол *są* не опускают: *Tutaj są okna.*"
+

@@ -4,10 +4,12 @@
  * Api | v1
  * OpenAPI spec version: 1.0.0
  */
+import type { LetterSlip } from './letterSlip';
 import type { Verdict } from './verdict';
 
 export interface AnswerCheck {
   given: string;
   expected: string;
   verdict: Verdict;
+  letters: LetterSlip[];
 }

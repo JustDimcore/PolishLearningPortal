@@ -73,8 +73,12 @@ public enum Verdict
     [JsonStringEnumMemberName("skipped")] Skipped,
 }
 
+/// <summary>A letter typed without its diacritic, or with another one: ę expected, e given.</summary>
+public sealed record LetterSlip(string Expected, string Given);
+
 /// <param name="Expected">The accepted form to show as the correction.</param>
-public sealed record AnswerCheck(string Given, string Expected, Verdict Verdict);
+/// <param name="Letters">For an "almost" caused by diacritics: which letters were mixed up.</param>
+public sealed record AnswerCheck(string Given, string Expected, Verdict Verdict, IReadOnlyList<LetterSlip> Letters);
 
 /// <param name="Verdict">Overall verdict: correct only when every answer is correct.</param>
 public sealed record CheckResponse(Verdict Verdict, IReadOnlyList<AnswerCheck> Answers, IReadOnlyList<InlineSpan> Explanation);

@@ -35,7 +35,7 @@ const exercise = (id: string, lesson: string): Exercise => ({
 
 const check = (verdict: CheckResponse['verdict']): CheckResponse => ({
   verdict,
-  answers: [{ given: 'given', expected: 'expected', verdict }],
+  answers: [{ given: 'given', expected: 'expected', verdict, letters: [] }],
   explanation: [],
 })
 

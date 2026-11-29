@@ -358,7 +358,8 @@
         "required": [
           "given",
           "expected",
-          "verdict"
+          "verdict",
+          "letters"
         ],
         "type": "object",
         "properties": {
@@ -370,6 +371,12 @@
           },
           "verdict": {
             "$ref": "#/components/schemas/Verdict"
+          },
+          "letters": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/LetterSlip"
+            }
           }
         }
       },
@@ -1236,6 +1243,21 @@
             "type": "string"
           },
           "subtitle": {
+            "type": "string"
+          }
+        }
+      },
+      "LetterSlip": {
+        "required": [
+          "expected",
+          "given"
+        ],
+        "type": "object",
+        "properties": {
+          "expected": {
+            "type": "string"
+          },
+          "given": {
             "type": "string"
           }
         }

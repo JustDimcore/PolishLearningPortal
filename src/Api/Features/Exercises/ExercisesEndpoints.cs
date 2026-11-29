@@ -58,10 +58,11 @@ internal static class ExercisesEndpoints
                     return problem;
                 }
 
-                var result = bank.Check(id, request.Answers);
+                var result = bank.Check(id, request.Answers, out var settled);
 
-                // A free translation that matches no reference may still be right: Claude decides.
-                if (bank.IsOpenEnded(id) && result.Verdict is Verdict.Wrong or Verdict.Almost)
+                // A free translation the bank does not know (no reference, no known mistake, not just diacritics)
+                // may still be right: Claude decides.
+                if (!settled)
                 {
                     try
                     {

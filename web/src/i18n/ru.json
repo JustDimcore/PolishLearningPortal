@@ -128,7 +128,9 @@
     "explainTitle": "Подробнее · Claude",
     "explainStop": "Остановить",
     "explainError": "Не удалось получить объяснение: Claude не отвечает.",
-    "explainWaiting": "Claude пишет объяснение… обычно 15–40 секунд"
+    "explainWaiting": "Claude пишет объяснение… обычно 15–40 секунд",
+    "letterSlips": "Перепутаны буквы:",
+    "letterInsteadOf": "вместо"
   },
   "mistakes": {
     "kicker": "Повторение",

@@ -102,7 +102,11 @@ export const CheckAnswerResponse = zod.object({
   "answers": zod.array(zod.object({
   "given": zod.string(),
   "expected": zod.string(),
-  "verdict": zod.enum(['correct', 'almost', 'wrong', 'skipped'])
+  "verdict": zod.enum(['correct', 'almost', 'wrong', 'skipped']),
+  "letters": zod.array(zod.object({
+  "expected": zod.string(),
+  "given": zod.string()
+}))
 })),
   "explanation": zod.array(zod.object({
   "text": zod.string(),

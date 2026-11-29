@@ -165,6 +165,7 @@ export function ExerciseCard({ exercise, result, onSubmit, onNext, isLast }: Pro
           {checked && (
             <>
               <VerdictLabel verdict={checked.verdict} />
+              <LetterSlips checks={checked.answers} />
               <p className="m-0 text-base leading-relaxed">
                 <RichText spans={checked.explanation} />
               </p>
@@ -251,6 +252,29 @@ function VerdictLabel({ verdict }: { verdict: AnswerCheck['verdict'] }) {
     case 'skipped':
       return <span className={`${badge} bg-surface text-muted`}>{t.session.resultSkipped}</span>
   }
+}
+
+/** For a diacritics slip, the exact letters: "e вместо ę". Shown only when the server found such letters. */
+function LetterSlips({ checks }: { checks: AnswerCheck[] }) {
+  const slips = checks
+    // Results saved before letter hints existed have no "letters".
+    .flatMap((c) => c.letters ?? [])
+    .filter((s, i, all) => all.findIndex((o) => o.expected === s.expected && o.given === s.given) === i)
+  if (slips.length === 0) return null
+  return (
+    <p className="m-0 text-base">
+      {t.session.letterSlips}{' '}
+      {slips.map((slip, i) => (
+        <span key={`${slip.expected}${slip.given}`}>
+          {i > 0 && ', '}
+          <b lang="pl">{slip.given}</b> {t.session.letterInsteadOf}{' '}
+          <b lang="pl" className="text-cobalt">
+            {slip.expected}
+          </b>
+        </span>
+      ))}
+    </p>
+  )
 }
 
 /** The learner's answer and the correction, or the confirmed answer when it was right. */

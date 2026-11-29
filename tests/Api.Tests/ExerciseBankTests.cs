@@ -77,7 +77,7 @@ public sealed class ExerciseBankTests : IDisposable
     [InlineData("sklepa", Verdict.Wrong)]
     public void Checks_a_gap_ignoring_case_and_spaces(string answer, Verdict expected)
     {
-        var result = Load(Bank).Check("gap", [answer]);
+        var result = Load(Bank).Check("gap", [answer], out _);
 
         Assert.Equal(expected, result.Verdict);
         Assert.Equal("sklepu", Assert.Single(result.Answers).Expected);
@@ -89,7 +89,73 @@ public sealed class ExerciseBankTests : IDisposable
     {
         var bank = Load(Bank.Replace("answers: [sklepu]", "answers: [kobietę]", StringComparison.Ordinal));
 
-        Assert.Equal(Verdict.Almost, bank.Check("gap", ["kobiete"]).Verdict);
+        Assert.Equal(Verdict.Almost, bank.Check("gap", ["kobiete"], out _).Verdict);
+    }
+
+    [Fact]
+    public void Diacritic_slips_name_the_mixed_up_letters()
+    {
+        var bank = Load(Bank.Replace("answers: [sklepu]", "answers: [mężczyźnie]", StringComparison.Ordinal));
+
+        var check = Assert.Single(bank.Check("gap", ["mezczyznie"], out var settled).Answers);
+
+        Assert.True(settled);
+        Assert.Equal(Verdict.Almost, check.Verdict);
+        Assert.Equal([new LetterSlip("ę", "e"), new LetterSlip("ż", "z"), new LetterSlip("ź", "z")], check.Letters.ToArray());
+    }
+
+    private const string WithMistakes = """
+        lesson: a
+        exercises:
+          - id: gap
+            type: fill-gap
+            instruction: Fill
+            sentence: Idę do ___.
+            base: sklep
+            answers: [sklepu]
+            explanation: General note.
+            mistakes:
+              - answer: sklepa
+                explanation: "*sklep* takes -u."
+              - answer: sklep
+                explanation: After *do* the genitive.
+          - id: tr
+            type: translation
+            instruction: Translate
+            source: Source.
+            answers: [Nie mam mleka.]
+            explanation: General.
+            mistakes:
+              - answer: Nie mam mleko.
+                verdict: almost
+                corrected: Nie mam mleka.
+                explanation: Genitive after *nie mam*.
+        """;
+
+    [Fact]
+    public void Known_mistakes_get_their_own_explanation_without_claude()
+    {
+        var bank = Load(WithMistakes);
+
+        var gap = bank.Check("gap", ["Sklepa."], out var gapSettled);
+        Assert.Equal((Verdict.Wrong, "sklepu", true), (gap.Verdict, Assert.Single(gap.Answers).Expected, gapSettled));
+        Assert.Contains(gap.Explanation, s => s.Text == "sklep" && s.Marks.Contains(InlineMark.Italic));
+
+        var translation = bank.Check("tr", ["nie mam mleko"], out var trSettled);
+        Assert.Equal((Verdict.Almost, true), (translation.Verdict, trSettled));
+
+        bank.Check("tr", ["Mleka nie mam"], out var unknownSettled);
+        Assert.False(unknownSettled);
+    }
+
+    [Theory]
+    [InlineData("- answer: sklepa", "- answer: Sklepu", "is one of the accepted answers")]
+    [InlineData("verdict: almost", "verdict: maybe", "'verdict' must be wrong or almost")]
+    public void Rejects_invalid_mistakes(string from, string to, string expectedError)
+    {
+        var ex = Assert.Throws<ContentValidationException>(() => Load(WithMistakes.Replace(from, to, StringComparison.Ordinal)));
+
+        Assert.Contains(expectedError, ex.Message, StringComparison.Ordinal);
     }
 
     [Fact]
@@ -97,9 +163,9 @@ public sealed class ExerciseBankTests : IDisposable
     {
         var bank = Load(Bank);
 
-        Assert.Equal(Verdict.Correct, bank.Check("table", ["kobiety", "kobiety"]).Verdict);
+        Assert.Equal(Verdict.Correct, bank.Check("table", ["kobiety", "kobiety"], out _).Verdict);
 
-        var partial = bank.Check("table", ["kobiety", "kobieta"]);
+        var partial = bank.Check("table", ["kobiety", "kobieta"], out _);
         Assert.Equal(Verdict.Wrong, partial.Verdict);
         Assert.Equal([Verdict.Correct, Verdict.Wrong], partial.Answers.Select(a => a.Verdict).ToArray());
     }
@@ -107,7 +173,7 @@ public sealed class ExerciseBankTests : IDisposable
     [Fact]
     public void No_answers_means_skipped_and_reveals_the_answer()
     {
-        var result = Load(Bank).Check("choice", []);
+        var result = Load(Bank).Check("choice", [], out _);
 
         Assert.Equal(Verdict.Skipped, result.Verdict);
         Assert.Equal("two", Assert.Single(result.Answers).Expected);

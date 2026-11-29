@@ -63,30 +63,40 @@ internal sealed class ExerciseBank
         return gaps > 0;
     }
 
-    /// <summary>Checks answers deterministically. Case and extra spaces are ignored; diacritics are not.</summary>
-    public CheckResponse Check(string id, IReadOnlyList<string> answers)
+    /// <summary>
+    /// Checks answers deterministically. Case, extra spaces, commas and a final dot are ignored; diacritics are not.
+    /// Order: an accepted answer; a known mistake from the bank (with its own explanation); the right word with
+    /// wrong diacritics ("almost", naming the letters); otherwise wrong.
+    /// </summary>
+    /// <param name="settled">
+    /// False only when the verdict is a plain "wrong" for an open-ended exercise: the answer is unknown to the bank
+    /// and may still be a correct translation, so Claude should judge it.
+    /// </param>
+    public CheckResponse Check(string id, IReadOnlyList<string> answers, out bool settled)
     {
         var definition = _byId[id];
+        settled = true;
         if (answers.Count == 0)
         {
             return new CheckResponse(
                 Verdict.Skipped,
-                [.. definition.Accepted.Select(a => new AnswerCheck("", a[0], Verdict.Skipped))],
+                [.. definition.Accepted.Select(a => new AnswerCheck("", a[0], Verdict.Skipped, []))],
                 definition.Explanation);
+        }
+
+        // A known mistake is only defined for single-answer exercises.
+        if (answers.Count == 1 && definition.Mistakes.FirstOrDefault(m => m.Key == PolishText.AnswerKey(answers[0])) is { } known)
+        {
+            return new CheckResponse(known.Verdict, [new AnswerCheck(answers[0], known.Corrected, known.Verdict, [])], known.Explanation);
         }
 
         var checks = definition.Accepted.Select((accepted, i) => CheckOne(answers[i], accepted)).ToList();
         var verdict = checks.All(c => c.Verdict == Verdict.Correct) ? Verdict.Correct
             : checks.Any(c => c.Verdict == Verdict.Wrong) ? Verdict.Wrong
             : Verdict.Almost;
+        settled = verdict != Verdict.Wrong || definition.View is not TranslationExercise;
         return new CheckResponse(verdict, checks, definition.Explanation);
     }
-
-    /// <summary>
-    /// True for exercises with free answers (translation): a non-matching answer may still be right,
-    /// so it goes to Claude instead of being marked wrong.
-    /// </summary>
-    public bool IsOpenEnded(string id) => _byId[id].View is TranslationExercise;
 
     /// <summary>
     /// Describes the exercise and the learner's answer for a prompt to Claude. Labels are English; the content
@@ -149,15 +159,25 @@ internal sealed class ExerciseBank
         var canonical = PolishText.AnswerKey(given);
         if (accepted.FirstOrDefault(a => PolishText.AnswerKey(a) == canonical) is { } match)
         {
-            return new AnswerCheck(given, match, Verdict.Correct);
+            return new AnswerCheck(given, match, Verdict.Correct, []);
         }
 
         var loose = PolishText.WithoutDiacritics(canonical);
         var near = accepted.FirstOrDefault(a => PolishText.WithoutDiacritics(PolishText.AnswerKey(a)) == loose);
         return near is null
-            ? new AnswerCheck(given, accepted[0], Verdict.Wrong)
-            : new AnswerCheck(given, near, Verdict.Almost);
+            ? new AnswerCheck(given, accepted[0], Verdict.Wrong, [])
+            : new AnswerCheck(given, near, Verdict.Almost, LetterSlips(canonical, PolishText.AnswerKey(near)));
     }
+
+    /// <summary>
+    /// The letters typed without (or with the wrong) diacritic: "kobiete" for "kobietę" gives ę → e.
+    /// Both keys have the same length here, since stripping diacritics maps letter to letter.
+    /// </summary>
+    internal static IReadOnlyList<LetterSlip> LetterSlips(string given, string expected) =>
+        [.. given.Zip(expected)
+            .Where(pair => pair.First != pair.Second)
+            .Select(pair => new LetterSlip(pair.Second.ToString(), pair.First.ToString()))
+            .Distinct()];
 
     private static List<T> Shuffle<T>(IEnumerable<T> items)
     {
@@ -235,10 +255,84 @@ internal sealed class ExerciseBank
         {
             var errorsBefore = errors.Count;
             var definition = ReadExercise(file, bank.Lesson, entry, errors);
+            if (definition is not null)
+            {
+                definition = definition with { Mistakes = ReadMistakes(file, entry, definition, errors) };
+            }
+
             if (definition is not null && errors.Count == errorsBefore)
             {
                 result.Add(definition);
             }
+        }
+
+        return result;
+    }
+
+    /// <summary>
+    /// Typical wrong answers written with the exercise, so the most common slips are explained at once
+    /// without asking Claude. Only for single-answer exercises.
+    /// </summary>
+    private static List<KnownMistake> ReadMistakes(string file, ExerciseEntry e, Definition definition, List<ContentError> errors)
+    {
+        if (e.Mistakes is not { Count: > 0 })
+        {
+            return [];
+        }
+
+        void Error(string message) => errors.Add(new ContentError(file, 0, $"exercise '{e.Id}': {message}"));
+        if (definition.Accepted.Count != 1)
+        {
+            Error("'mistakes' are only supported for exercises with a single answer");
+            return [];
+        }
+
+        var accepted = definition.Accepted[0];
+        var result = new List<KnownMistake>();
+        foreach (var m in e.Mistakes)
+        {
+            if (string.IsNullOrWhiteSpace(m.Answer) || string.IsNullOrWhiteSpace(m.Explanation))
+            {
+                Error("every mistake needs 'answer' and 'explanation'");
+                continue;
+            }
+
+            var key = PolishText.AnswerKey(m.Answer);
+            if (accepted.Any(a => PolishText.AnswerKey(a) == key))
+            {
+                Error($"mistake '{m.Answer}' is one of the accepted answers");
+                continue;
+            }
+
+            if (result.Any(r => r.Key == key))
+            {
+                Error($"mistake '{m.Answer}' is listed twice");
+                continue;
+            }
+
+            if (definition.View is MultipleChoiceExercise choice && !choice.Options.Contains(m.Answer))
+            {
+                Error($"mistake '{m.Answer}' is not one of the options");
+                continue;
+            }
+
+            var verdict = m.Verdict switch
+            {
+                null or "wrong" => Verdict.Wrong,
+                "almost" => Verdict.Almost,
+                _ => (Verdict?)null,
+            };
+            if (verdict is null)
+            {
+                Error($"mistake '{m.Answer}': 'verdict' must be wrong or almost");
+                continue;
+            }
+
+            result.Add(new KnownMistake(
+                key,
+                verdict.Value,
+                string.IsNullOrWhiteSpace(m.Corrected) ? accepted[0] : m.Corrected,
+                MarkdownContentParser.ParseInline(file, 0, m.Explanation, errors)));
         }
 
         return result;
@@ -407,7 +501,13 @@ internal sealed class ExerciseBank
     }
 
     /// <summary>An exercise with its accepted answers: one list of accepted forms per gap.</summary>
-    internal sealed record Definition(Exercise View, IReadOnlyList<IReadOnlyList<string>> Accepted, IReadOnlyList<InlineSpan> Explanation);
+    internal sealed record Definition(Exercise View, IReadOnlyList<IReadOnlyList<string>> Accepted, IReadOnlyList<InlineSpan> Explanation)
+    {
+        public IReadOnlyList<KnownMistake> Mistakes { get; init; } = [];
+    }
+
+    /// <summary>A typical wrong answer: matched by <see cref="PolishText.AnswerKey"/>, explained by the bank.</summary>
+    internal sealed record KnownMistake(string Key, Verdict Verdict, string Corrected, IReadOnlyList<InlineSpan> Explanation);
 
     private sealed class BankFile
     {
@@ -431,6 +531,15 @@ internal sealed class ExerciseBank
         public string? Word { get; set; }
         public List<RowEntry>? Rows { get; set; }
         public string? Source { get; set; }
+        public List<MistakeEntry>? Mistakes { get; set; }
+    }
+
+    private sealed class MistakeEntry
+    {
+        public string? Answer { get; set; }
+        public string? Verdict { get; set; }
+        public string? Corrected { get; set; }
+        public string? Explanation { get; set; }
     }
 
     private sealed class RowEntry

@@ -85,7 +85,7 @@ public sealed class ExerciseTutorEndpointsTests : IClassFixture<ApiFactory>, IDi
     {
         _factory.Claude.FailWith = ClaudeFailure.Unavailable;
 
-        var response = await Post("/api/exercises/mian-15/check", "Kawa albo herbata?");
+        var response = await Post("/api/exercises/mian-15/check", "Kawa i herbata?");
 
         Assert.Equal(HttpStatusCode.ServiceUnavailable, response.StatusCode);
         Assert.Contains("Unavailable", await response.Content.ReadAsStringAsync(TestContext.Current.CancellationToken), StringComparison.Ordinal);

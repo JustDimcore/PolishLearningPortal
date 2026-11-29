@@ -8,6 +8,11 @@ exercises:
     answers: [sklepu]
     translation: Я иду в магазин.
     explanation: "После *do* — родительный. У неодушевлённых м. р. бывает -u или -a, *sklep* — из слов на -u."
+    mistakes:
+      - answer: "sklepa"
+        explanation: "Падеж верный, ошибка в окончании: у неодушевлённых м. р. бывает -u или -a, *sklep* — из слов на -u: *sklepu*."
+      - answer: "sklep"
+        explanation: "После *do* — родительный, а не именительный: *sklepu*."
 
   - id: dop-02
     type: fill-gap
@@ -17,6 +22,11 @@ exercises:
     answers: [wody]
     translation: Бутылку воды, пожалуйста.
     explanation: "После *butelka* — родительный. Женский род на -a: *woda → wody*."
+    mistakes:
+      - answer: "wodę"
+        explanation: "*wodę* — винительный (его разберём позже). После слова меры *butelka* — родительный: *wody*."
+      - answer: "woda"
+        explanation: "После слов меры — родительный: *wody*, а не именительный."
 
   - id: dop-03
     type: fill-gap
@@ -26,6 +36,11 @@ exercises:
     answers: [czasu]
     translation: У меня нет времени.
     explanation: "После *nie mam* — родительный. *czas* — из слов на -u."
+    mistakes:
+      - answer: "czasa"
+        explanation: "Падеж верный, ошибка в окончании: *czas* — из слов на -u: *czasu*."
+      - answer: "czas"
+        explanation: "После *nie mam* — родительный: *czasu*."
 
   - id: dop-04
     type: fill-gap
@@ -35,6 +50,11 @@ exercises:
     answers: [brata]
     translation: Это машина брата.
     explanation: "Принадлежность — родительный. Одушевлённые мужского рода на согласную — -a: *brat → brata*."
+    mistakes:
+      - answer: "bratu"
+        explanation: "*bratu* — другой падеж (дательный, его разберём позже). Принадлежность — родительный: *brata*."
+      - answer: "brat"
+        explanation: "Принадлежность — родительный, а не именительный: *brata*."
 
   - id: dop-05
     type: fill-gap
@@ -44,6 +64,11 @@ exercises:
     answers: [sera]
     translation: Килограмм сыра, пожалуйста.
     explanation: "После *kilogram* — родительный. *ser* — из слов на -a."
+    mistakes:
+      - answer: "seru"
+        explanation: "Падеж верный, ошибка в окончании: *ser* — из слов на -a: *sera*."
+      - answer: "ser"
+        explanation: "После *kilogram* — родительный: *sera*."
 
   - id: dop-06
     type: fill-gap
@@ -53,6 +78,11 @@ exercises:
     answers: [chleba]
     translation: Хлеба уже нет.
     explanation: "После *nie ma* — родительный. *chleb* — из слов на -a."
+    mistakes:
+      - answer: "chlebu"
+        explanation: "Падеж верный, ошибка в окончании: *chleb* — из слов на -a: *chleba*."
+      - answer: "chleb"
+        explanation: "После *nie ma* — родительный: *chleba*."
 
   - id: dop-07
     type: fill-gap
@@ -62,6 +92,11 @@ exercises:
     answers: [mleka]
     translation: Стакан молока.
     explanation: "Средний род — в родительном -a: *mleko → mleka*."
+    mistakes:
+      - answer: "mleko"
+        explanation: "После *szklanka* — родительный: *mleka*."
+      - answer: "mleku"
+        explanation: "*mleku* — другой падеж. Родительный среднего рода — -a: *mleka*."
 
   - id: dop-08
     type: fill-gap
@@ -71,6 +106,11 @@ exercises:
     answers: [mamy]
     translation: Это подарок для мамы.
     explanation: "После *dla* — родительный. Женский род на -a: *mama → mamy*."
+    mistakes:
+      - answer: "mamę"
+        explanation: "*mamę* — винительный (его разберём позже). После *dla* — родительный: *mamy*."
+      - answer: "mama"
+        explanation: "После *dla* — родительный, а не именительный: *mamy*."
 
   - id: dop-09
     type: fill-gap
@@ -80,6 +120,13 @@ exercises:
     answers: [pracy]
     translation: Я иду на работу.
     explanation: "После *do* — родительный. После c остаётся -y: *praca → pracy*. И «на работу» — *do pracy*, а не «na pracę»."
+    mistakes:
+      - answer: "praci"
+        explanation: "После c остаётся -y: *pracy*."
+      - answer: "pracę"
+        explanation: "*pracę* — винительный (его разберём позже). «На работу» — *do pracy*: после *do* — родительный."
+      - answer: "pracu"
+        explanation: "-u здесь — от русского «работу»; в польском такой формы нет. После *do* — родительный: *pracy*."
 
   - id: dop-10
     type: fill-gap
@@ -89,6 +136,11 @@ exercises:
     answers: [mężczyzny]
     translation: Это куртка для мужчины.
     explanation: "Мужские слова на -a склоняются как женские: *mężczyzna → mężczyzny*."
+    mistakes:
+      - answer: "mężczyzna"
+        explanation: "После *dla* — родительный: *mężczyzny*."
+      - answer: "mężczyźnie"
+        explanation: "*mężczyźnie* — другой падеж. После *dla* — родительный: *mężczyzny*."
 
   - id: dop-11
     type: multiple-choice
@@ -98,6 +150,11 @@ exercises:
     answer: domu
     translation: Я выхожу из дома.
     explanation: "*z* в значении «откуда» — родительный. *dom* — из слов на -u."
+    mistakes:
+      - answer: "doma"
+        explanation: "*doma* — по аналогии с русским «из дома»; в литературном польском такой формы нет. После *z* — родительный: *domu*."
+      - answer: "dom"
+        explanation: "После *z* в значении «откуда» — родительный: *domu*."
 
   - id: dop-12
     type: multiple-choice
@@ -107,6 +164,11 @@ exercises:
     answer: książki
     translation: У меня нет книги.
     explanation: "После k вместо -y пишется -i: *książka → książki*."
+    mistakes:
+      - answer: "książky"
+        explanation: "После k пишется -i, а не -y: *książki*."
+      - answer: "książka"
+        explanation: "После *nie mam* — родительный: *książki*."
 
   - id: dop-13
     type: multiple-choice
@@ -116,6 +178,11 @@ exercises:
     answer: siostry
     translation: Это комната сестры.
     explanation: "Принадлежность — родительный. Женский род на -a: *siostra → siostry*."
+    mistakes:
+      - answer: "siostra"
+        explanation: "Принадлежность — родительный, а не именительный: *siostry*."
+      - answer: "siostru"
+        explanation: "-u здесь — от русского «сестру»; в польском такой формы нет. Родительный ж. р. на -a — -y: *siostry*."
 
   - id: dop-14
     type: declension-table
@@ -153,13 +220,35 @@ exercises:
     source: У меня нет молока.
     answers: [Nie mam mleka., Ja nie mam mleka.]
     explanation: "После *nie mam* — родительный. Средний род: *mleko → mleka*."
+    mistakes:
+      - answer: "Nie mam mleko."
+        corrected: "Nie mam mleka."
+        explanation: "После *nie mam* — родительный: *mleka*."
+      - answer: "U mnie nie ma mleka."
+        verdict: almost
+        corrected: "Nie mam mleka."
+        explanation: "Грамматически верно, но значит скорее «у меня (дома) нет молока». Русское «у меня нет» обычно передают через *nie mam*: *Nie mam mleka.*"
+      - answer: "Ja nie mam mleko."
+        corrected: "Ja nie mam mleka."
+        explanation: "После *nie mam* — родительный: *mleka*."
+      - answer: "Nie ma mleka."
+        verdict: almost
+        corrected: "Nie mam mleka."
+        explanation: "*Nie ma mleka* — «молока нет» (вообще). «У меня нет» — *nie mam*: *Nie mam mleka.*"
 
   - id: dop-17
     type: translation
     instruction: Переведите на польский
     source: Это подарок для сестры.
-    answers: [To prezent dla siostry., To jest prezent dla siostry.]
+    answers: [To prezent dla siostry., To jest prezent dla siostry., To podarunek dla siostry., To jest podarunek dla siostry.]
     explanation: "После *dla* — родительный: *siostra → siostry*."
+    mistakes:
+      - answer: "To prezent dla siostra."
+        corrected: "To prezent dla siostry."
+        explanation: "После *dla* — родительный: *siostry*."
+      - answer: "To jest prezent dla siostra."
+        corrected: "To jest prezent dla siostry."
+        explanation: "После *dla* — родительный: *siostry*."
 
   - id: dop-18
     type: translation
@@ -167,3 +256,17 @@ exercises:
     source: Я выхожу из дома.
     answers: [Wychodzę z domu., Ja wychodzę z domu.]
     explanation: "*z* в значении «откуда» — родительный. *dom* — из слов на -u: *domu*."
+    mistakes:
+      - answer: "Wychodzę z dom."
+        corrected: "Wychodzę z domu."
+        explanation: "После *z* в значении «откуда» — родительный: *domu*."
+      - answer: "Wychodzę z doma."
+        corrected: "Wychodzę z domu."
+        explanation: "*doma* — по аналогии с русским «из дома»; такой формы в литературном польском нет. Родительный от *dom* — *domu*."
+      - answer: "Ja wychodzę z dom."
+        corrected: "Ja wychodzę z domu."
+        explanation: "После *z* в значении «откуда» — родительный: *domu*."
+      - answer: "Ja wychodzę z doma."
+        corrected: "Ja wychodzę z domu."
+        explanation: "*doma* — по аналогии с русским «из дома»; такой формы в литературном польском нет. Родительный от *dom* — *domu*."
+
