@@ -1,4 +1,4 @@
-import { useRef, useState, type FormEvent, type KeyboardEvent, type ReactNode } from 'react'
+import { useEffect, useRef, useState, type FormEvent, type KeyboardEvent, type ReactNode } from 'react'
 import { format, t } from '../../i18n/index.ts'
 import type {
   AnswerCheck,
@@ -33,6 +33,13 @@ export function ExerciseCard({ exercise, result, onSubmit, onNext, isLast }: Pro
   const [explaining, setExplaining] = useState(false)
   const pendingCheck = useRef<AbortController | null>(null)
   const checked = result?.check
+
+  // After the check, "Next" takes the focus so Enter moves on. autoFocus is not enough: React reuses the
+  // "Check" button element for "Next", and the answer field was disabled while checking, leaving focus on <body>.
+  const nextButton = useRef<HTMLButtonElement>(null)
+  useEffect(() => {
+    if (checked) nextButton.current?.focus()
+  }, [checked])
   const isTranslation = exercise.type === 'translation'
 
   async function submit(answers: string[]) {
@@ -198,7 +205,7 @@ export function ExerciseCard({ exercise, result, onSubmit, onNext, isLast }: Pro
         <div className="flex flex-wrap items-center gap-3">
           {checked ? (
             <>
-              <button type="submit" autoFocus className={primaryButton}>
+              <button ref={nextButton} type="submit" className={primaryButton}>
                 {isLast ? t.session.finish : t.session.next}
               </button>
               {!explaining && (

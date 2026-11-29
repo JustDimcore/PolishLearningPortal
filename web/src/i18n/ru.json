@@ -97,7 +97,7 @@
     "checkError": "Не удалось проверить ответ. Попробуйте ещё раз.",
     "resultCorrect": "✓ Верно",
     "resultWrong": "✕ Неверно",
-    "resultAlmost": "≈ Почти: проверьте диакритику",
+    "resultAlmost": "≈ Почти верно",
     "resultSkipped": "Ответ показан",
     "statusCorrect": "верно",
     "statusWrong": "ошибка",

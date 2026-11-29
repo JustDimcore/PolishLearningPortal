@@ -210,4 +210,14 @@ describe('SessionPage', () => {
       session.exercises.shift()
     }
   })
+
+  it('moves the focus to "Next" after the check, so Enter continues', async () => {
+    stubServer()
+    renderSession()
+
+    fireEvent.change(await screen.findByLabelText(t.session.answerLabel), { target: { value: 'sklepa' } })
+    fireEvent.click(screen.getByRole('button', { name: t.session.check }))
+
+    expect(await screen.findByRole('button', { name: t.session.next })).toHaveFocus()
+  })
 })
