@@ -8,6 +8,13 @@ internal static class PolishText
     public static string Canonical(string text) =>
         string.Join(' ', text.Split((char[]?)null, StringSplitOptions.RemoveEmptyEntries)).ToLowerInvariant();
 
+    /// <summary>
+    /// The form under which answers are compared and cached: <see cref="Canonical"/> without commas and without
+    /// a final full stop, question or exclamation mark ("Mleka, nie mam." → "mleka nie mam").
+    /// </summary>
+    public static string AnswerKey(string text) =>
+        Canonical(text.Replace(",", " ", StringComparison.Ordinal)).TrimEnd('.', '!', '?', '…').TrimEnd();
+
     /// <summary>Lower-cases and strips Polish diacritics: "Łąka" → "laka".</summary>
     public static string WithoutDiacritics(string text)
     {

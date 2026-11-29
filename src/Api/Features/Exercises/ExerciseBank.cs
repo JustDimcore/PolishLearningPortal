@@ -146,21 +146,18 @@ internal sealed class ExerciseBank
 
     private static AnswerCheck CheckOne(string given, IReadOnlyList<string> accepted)
     {
-        var canonical = Comparable(given);
-        if (accepted.FirstOrDefault(a => Comparable(a) == canonical) is { } match)
+        var canonical = PolishText.AnswerKey(given);
+        if (accepted.FirstOrDefault(a => PolishText.AnswerKey(a) == canonical) is { } match)
         {
             return new AnswerCheck(given, match, Verdict.Correct);
         }
 
         var loose = PolishText.WithoutDiacritics(canonical);
-        var near = accepted.FirstOrDefault(a => PolishText.WithoutDiacritics(Comparable(a)) == loose);
+        var near = accepted.FirstOrDefault(a => PolishText.WithoutDiacritics(PolishText.AnswerKey(a)) == loose);
         return near is null
             ? new AnswerCheck(given, accepted[0], Verdict.Wrong)
             : new AnswerCheck(given, near, Verdict.Almost);
     }
-
-    /// <summary>Case, extra spaces and a final full stop, question or exclamation mark do not matter.</summary>
-    private static string Comparable(string text) => PolishText.Canonical(text).TrimEnd('.', '!', '?', '…').TrimEnd();
 
     private static List<T> Shuffle<T>(IEnumerable<T> items)
     {

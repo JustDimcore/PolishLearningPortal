@@ -52,6 +52,19 @@ public sealed class ExerciseTutorEndpointsTests : IClassFixture<ApiFactory>, IDi
     }
 
     [Fact]
+    public async Task A_translation_typed_with_another_case_or_final_dot_reuses_the_cached_verdict()
+    {
+        _factory.Claude.Respond(_ => new TranslationJudgement(JudgedVerdict.Correct, "Mleka, nie mam.", "Fine."));
+        var before = _factory.Claude.Prompts.Count;
+
+        await Post("/api/exercises/dop-18/check", "Z domu wychodzę");
+        var again = await (await Post("/api/exercises/dop-18/check", " z domu, wychodzę. ")).Content.ReadFromJsonAsync<CheckResponse>(Json, TestContext.Current.CancellationToken);
+
+        Assert.Equal(before + 1, _factory.Claude.Prompts.Count);
+        Assert.Equal(Verdict.Correct, again!.Verdict);
+    }
+
+    [Fact]
     public async Task Explanation_of_the_same_mistake_is_replayed_from_the_cache()
     {
         _factory.Claude.StreamText = "Cached words";

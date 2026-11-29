@@ -77,7 +77,8 @@ internal sealed class ExerciseTutor(ExerciseBank bank, IClaudeClient claude, ICl
     private ClaudePrompt Prompt(string name, string id, IReadOnlyList<string> answers) =>
         prompts.Render(name, new Dictionary<string, string> { ["exercise"] = bank.Describe(id, answers) });
 
-    private static string[] Normalized(IReadOnlyList<string> answers) => [.. answers.Select(PolishText.Canonical)];
+    /// <summary>Same normalization as matching: the same answer typed with another case or final dot shares the cache entry.</summary>
+    private static string[] Normalized(IReadOnlyList<string> answers) => [.. answers.Select(PolishText.AnswerKey)];
 
     /// <summary>Claude may use *italic* for Polish words; anything else falls back to plain text.</summary>
     private static IReadOnlyList<InlineSpan> RichText(string text)
