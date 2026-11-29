@@ -58,7 +58,7 @@ public sealed class ClaudeTests
     {
         var library = PromptLibrary.Load(Path.Combine(AppContext.BaseDirectory, "content"));
 
-        var prompt = library.Render(PromptLibrary.MistakeAnalysis, new Dictionary<string, string> { ["exercise"] = "EXERCISE" });
+        var prompt = library.Render(PromptLibrary.ExplainMore, new Dictionary<string, string> { ["exercise"] = "EXERCISE" });
 
         Assert.EndsWith("EXERCISE", prompt.User, StringComparison.Ordinal);
         Assert.NotEmpty(prompt.System);
@@ -69,16 +69,16 @@ public sealed class ClaudeTests
     {
         var cache = new InMemoryClaudeCache();
         var calls = 0;
-        Task<MistakeAnalysis> Create(CancellationToken _)
+        Task<TranslationJudgement> Create(CancellationToken _)
         {
             calls++;
-            return Task.FromResult(new MistakeAnalysis("s", "e"));
+            return Task.FromResult(new TranslationJudgement(JudgedVerdict.Correct, "s", "e"));
         }
 
         await cache.GetOrCreateAsync("kind", "k", Create, TestContext.Current.CancellationToken);
         var second = await cache.GetOrCreateAsync("kind", "k", Create, TestContext.Current.CancellationToken);
 
         Assert.Equal(1, calls);
-        Assert.Equal(new MistakeAnalysis("s", "e"), second);
+        Assert.Equal(new TranslationJudgement(JudgedVerdict.Correct, "s", "e"), second);
     }
 }

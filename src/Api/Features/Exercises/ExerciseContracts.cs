@@ -48,10 +48,6 @@ public sealed record DeclensionTableExercise(
 public sealed record TranslationExercise(string Id, string Lesson, string Instruction, string? Translation, string Source)
     : Exercise(Id, Lesson, Instruction, Translation);
 
-/// <summary>Claude's analysis of a wrong answer, shown under the verdict.</summary>
-/// <param name="Summary">The gist in a few words, e.g. "right case, wrong ending".</param>
-public sealed record MistakeAnalysisResponse(string Summary, IReadOnlyList<InlineSpan> Explanation);
-
 /// <summary>Exercises of one lesson available for practice.</summary>
 public sealed record ExerciseSet(string Lesson, int Number, string Title, int Count);
 

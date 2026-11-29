@@ -40,11 +40,11 @@ public sealed class PostgresClaudeCacheTests : IAsyncLifetime
     {
         var token = TestContext.Current.CancellationToken;
 
-        await Cache.SetAsync("analysis", "k1", new MistakeAnalysis("Wrong ending", "*sklepu*"), token);
+        await Cache.SetAsync("analysis", "k1", new CachedExplanation("Wrong ending: *sklepu*"), token);
 
-        Assert.Equal(new MistakeAnalysis("Wrong ending", "*sklepu*"), await Cache.GetAsync<MistakeAnalysis>("analysis", "k1", token));
-        Assert.Null(await Cache.GetAsync<MistakeAnalysis>("analysis", "other", token));
-        Assert.Null(await Cache.GetAsync<MistakeAnalysis>("other-kind", "k1", token));
+        Assert.Equal(new CachedExplanation("Wrong ending: *sklepu*"), await Cache.GetAsync<CachedExplanation>("analysis", "k1", token));
+        Assert.Null(await Cache.GetAsync<CachedExplanation>("analysis", "other", token));
+        Assert.Null(await Cache.GetAsync<CachedExplanation>("other-kind", "k1", token));
     }
 
     [Fact]
@@ -52,10 +52,10 @@ public sealed class PostgresClaudeCacheTests : IAsyncLifetime
     {
         var token = TestContext.Current.CancellationToken;
 
-        await Cache.SetAsync("analysis", "k2", new MistakeAnalysis("first", "a"), token);
-        await Cache.SetAsync("analysis", "k2", new MistakeAnalysis("second", "b"), token);
+        await Cache.SetAsync("analysis", "k2", new CachedExplanation("first"), token);
+        await Cache.SetAsync("analysis", "k2", new CachedExplanation("second"), token);
 
-        Assert.Equal("second", (await Cache.GetAsync<MistakeAnalysis>("analysis", "k2", token))!.Summary);
+        Assert.Equal("second", (await Cache.GetAsync<CachedExplanation>("analysis", "k2", token))!.Text);
     }
 
     [Fact]
@@ -63,10 +63,10 @@ public sealed class PostgresClaudeCacheTests : IAsyncLifetime
     {
         var token = TestContext.Current.CancellationToken;
         var calls = 0;
-        Task<MistakeAnalysis> Ask(CancellationToken _)
+        Task<CachedExplanation> Ask(CancellationToken _)
         {
             calls++;
-            return Task.FromResult(new MistakeAnalysis("s", "e"));
+            return Task.FromResult(new CachedExplanation("text"));
         }
 
         await Cache.GetOrCreateAsync("analysis", "k3", Ask, token);

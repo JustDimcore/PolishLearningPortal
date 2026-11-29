@@ -81,29 +81,6 @@ internal static class ExercisesEndpoints
             .ProducesProblem(StatusCodes.Status404NotFound)
             .ProducesProblem(StatusCodes.Status503ServiceUnavailable);
 
-        exercises.MapPost("/{id}/analysis", async Task<Results<Ok<MistakeAnalysisResponse>, ProblemHttpResult>> (
-                string id, CheckRequest request, ExerciseBank bank, ExerciseTutor tutor, CancellationToken cancellationToken) =>
-            {
-                if (Validate(bank, id, request.Answers) is { } problem)
-                {
-                    return problem;
-                }
-
-                try
-                {
-                    return TypedResults.Ok(await tutor.AnalyzeAsync(id, request.Answers, cancellationToken));
-                }
-                catch (ClaudeException ex)
-                {
-                    return ClaudeProblem(ex);
-                }
-            })
-            .WithName("AnalyzeMistake")
-            .WithSummary("Claude's analysis of a wrong answer")
-            .ProducesProblem(StatusCodes.Status400BadRequest)
-            .ProducesProblem(StatusCodes.Status404NotFound)
-            .ProducesProblem(StatusCodes.Status503ServiceUnavailable);
-
         exercises.MapGet("/{id}/explanation", Results<ServerSentEventsResult<string>, ProblemHttpResult> (
                 string id, [FromQuery(Name = "answer")] string[]? answers, ExerciseBank bank, ExerciseTutor tutor, CancellationToken cancellationToken) =>
             {
@@ -116,7 +93,7 @@ internal static class ExercisesEndpoints
                 return TypedResults.ServerSentEvents(Stream(tutor.ExplainAsync(id, given, cancellationToken), cancellationToken));
             })
             .WithName("ExplainExercise")
-            .WithSummary("\"Explain more\": Claude's explanation streamed as server-sent events (text chunks, then 'done' or 'error')")
+            .WithSummary("\"Explain more\": Claude's explanation streamed as server-sent events ('start', text chunks, then 'done' or 'error'); the same mistake is explained once and replayed from the cache")
             .ProducesProblem(StatusCodes.Status400BadRequest)
             .ProducesProblem(StatusCodes.Status404NotFound);
 

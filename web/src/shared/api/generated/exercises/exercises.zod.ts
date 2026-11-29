@@ -111,26 +111,7 @@ export const CheckAnswerResponse = zod.object({
 })
 
 /**
- * @summary Claude's analysis of a wrong answer
- */
-export const AnalyzeMistakeParams = zod.object({
-  "id": zod.string()
-})
-
-export const AnalyzeMistakeBody = zod.object({
-  "answers": zod.array(zod.string())
-})
-
-export const AnalyzeMistakeResponse = zod.object({
-  "summary": zod.string(),
-  "explanation": zod.array(zod.object({
-  "text": zod.string(),
-  "marks": zod.array(zod.enum(['bold', 'italic', 'ending']))
-}))
-})
-
-/**
- * @summary "Explain more": Claude's explanation streamed as server-sent events (text chunks, then 'done' or 'error')
+ * @summary "Explain more": Claude's explanation streamed as server-sent events ('start', text chunks, then 'done' or 'error'); the same mistake is explained once and replayed from the cache
  */
 export const ExplainExerciseParams = zod.object({
   "id": zod.string()

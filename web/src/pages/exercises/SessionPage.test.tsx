@@ -51,7 +51,6 @@ function stubServer() {
       url.startsWith('/api/exercises/session') ? session
       : url === '/api/exercises/e1/check' ? wrong
       : url === '/api/exercises/e2/check' ? right
-      : url === '/api/exercises/e1/analysis' ? { summary: 'Right case, wrong ending', explanation: text('Because -u.') }
       : url === '/api/exercises/t1/check' ? null
       : { groups: [] }
     if (body === null) return Promise.resolve(new Response(JSON.stringify({ title: 'Claude is unavailable' }), { status: 503 }))
@@ -175,15 +174,16 @@ describe('SessionPage', () => {
     expect(fetchMock.mock.calls.filter(([url]) => String(url).startsWith('/api/exercises/session'))).toHaveLength(2)
   })
 
-  it("shows Claude's analysis under a wrong answer", async () => {
-    stubServer()
+  it('shows only the correct answer for a mistake and asks Claude nothing by itself', async () => {
+    const fetchMock = stubServer()
     renderSession()
 
     fireEvent.change(await screen.findByLabelText(t.session.answerLabel), { target: { value: 'sklepa' } })
     fireEvent.click(screen.getByRole('button', { name: t.session.check }))
 
-    expect(await screen.findByText('Right case, wrong ending')).toBeInTheDocument()
-    expect(screen.getByRole('region', { name: t.session.analysisTitle })).toHaveTextContent('Because -u.')
+    expect(await screen.findByText('sklepu')).toBeInTheDocument()
+    expect(screen.getByRole('button', { name: t.session.explainMore })).toBeInTheDocument()
+    expect(fetchMock.mock.calls.filter(([url]) => String(url).includes('/explanation'))).toHaveLength(0)
   })
 
   it('keeps the translation and offers a retry when Claude is unavailable', async () => {

@@ -11,7 +11,6 @@ import type {
 import { ApiError } from '../../shared/api/fetcher.ts'
 import type { ExerciseResult } from '../../shared/storage/db.ts'
 import { RichText } from '../content/RichText.tsx'
-import { ClaudeAnalysis } from './ClaudeAnalysis.tsx'
 import { ExplanationStream } from './ExplanationStream.tsx'
 import { gapCount } from './exercise.ts'
 
@@ -172,10 +171,6 @@ export function ExerciseCard({ exercise, result, onSubmit, onNext, isLast }: Pro
             </>
           )}
         </div>
-        {/* A translation's explanation already comes from Claude; closed formats get Claude's analysis of the mistake. */}
-        {checked && !isTranslation && (checked.verdict === 'wrong' || checked.verdict === 'almost') && (
-          <ClaudeAnalysis exerciseId={exercise.id} answers={result.answers} />
-        )}
         {checked && explaining && <ExplanationStream exerciseId={exercise.id} answers={result.answers} />}
         {pending && isTranslation && (
           <p role="status" className="m-0 flex items-center gap-3 text-[15px] text-muted">

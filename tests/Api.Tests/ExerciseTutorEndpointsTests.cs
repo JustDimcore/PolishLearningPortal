@@ -52,17 +52,18 @@ public sealed class ExerciseTutorEndpointsTests : IClassFixture<ApiFactory>, IDi
     }
 
     [Fact]
-    public async Task Mistake_analysis_comes_from_claude_and_is_cached()
+    public async Task Explanation_of_the_same_mistake_is_replayed_from_the_cache()
     {
-        _factory.Claude.Respond(_ => new MistakeAnalysis("Right case, wrong ending", "*sklep* takes -u."));
+        _factory.Claude.StreamText = "Cached words";
         var before = _factory.Claude.Prompts.Count;
 
-        var first = await (await Post("/api/exercises/dop-01/analysis", "sklepa")).Content.ReadFromJsonAsync<MistakeAnalysisResponse>(Json, TestContext.Current.CancellationToken);
-        await Post("/api/exercises/dop-01/analysis", " Sklepa ");
+        var first = await _client.GetStringAsync("/api/exercises/dop-07/explanation?answer=mleku", TestContext.Current.CancellationToken);
+        _factory.Claude.StreamText = "Different words";
+        var second = await _client.GetStringAsync("/api/exercises/dop-07/explanation?answer=%20Mleku%20", TestContext.Current.CancellationToken);
 
-        Assert.Equal("Right case, wrong ending", first!.Summary);
         Assert.Equal(before + 1, _factory.Claude.Prompts.Count);
-        Assert.Contains("Correct answer(s): sklepu", _factory.Claude.Prompts[^1].User, StringComparison.Ordinal);
+        Assert.Contains("Cached", first, StringComparison.Ordinal);
+        Assert.Contains("data: Cached words \n", second, StringComparison.Ordinal);
         Assert.Contains("Lessons covered so far: Mianownik", _factory.Claude.Prompts[^1].User, StringComparison.Ordinal);
     }
 
@@ -71,7 +72,7 @@ public sealed class ExerciseTutorEndpointsTests : IClassFixture<ApiFactory>, IDi
     {
         _factory.Claude.FailWith = ClaudeFailure.Unavailable;
 
-        var response = await Post("/api/exercises/dop-02/analysis", "wodu");
+        var response = await Post("/api/exercises/mian-15/check", "Kawa albo herbata?");
 
         Assert.Equal(HttpStatusCode.ServiceUnavailable, response.StatusCode);
         Assert.Contains("Unavailable", await response.Content.ReadAsStringAsync(TestContext.Current.CancellationToken), StringComparison.Ordinal);

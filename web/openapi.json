@@ -290,83 +290,12 @@
         }
       }
     },
-    "/api/exercises/{id}/analysis": {
-      "post": {
-        "tags": [
-          "Exercises"
-        ],
-        "summary": "Claude's analysis of a wrong answer",
-        "operationId": "AnalyzeMistake",
-        "parameters": [
-          {
-            "name": "id",
-            "in": "path",
-            "required": true,
-            "schema": {
-              "type": "string"
-            }
-          }
-        ],
-        "requestBody": {
-          "content": {
-            "application/json": {
-              "schema": {
-                "$ref": "#/components/schemas/CheckRequest"
-              }
-            }
-          },
-          "required": true
-        },
-        "responses": {
-          "200": {
-            "description": "OK",
-            "content": {
-              "application/json": {
-                "schema": {
-                  "$ref": "#/components/schemas/MistakeAnalysisResponse"
-                }
-              }
-            }
-          },
-          "400": {
-            "description": "Bad Request",
-            "content": {
-              "application/problem+json": {
-                "schema": {
-                  "$ref": "#/components/schemas/ProblemDetails"
-                }
-              }
-            }
-          },
-          "404": {
-            "description": "Not Found",
-            "content": {
-              "application/problem+json": {
-                "schema": {
-                  "$ref": "#/components/schemas/ProblemDetails"
-                }
-              }
-            }
-          },
-          "503": {
-            "description": "Service Unavailable",
-            "content": {
-              "application/problem+json": {
-                "schema": {
-                  "$ref": "#/components/schemas/ProblemDetails"
-                }
-              }
-            }
-          }
-        }
-      }
-    },
     "/api/exercises/{id}/explanation": {
       "get": {
         "tags": [
           "Exercises"
         ],
-        "summary": "\"Explain more\": Claude's explanation streamed as server-sent events (text chunks, then 'done' or 'error')",
+        "summary": "\"Explain more\": Claude's explanation streamed as server-sent events ('start', text chunks, then 'done' or 'error'); the same mistake is explained once and replayed from the cache",
         "operationId": "ExplainExercise",
         "parameters": [
           {
@@ -1308,24 +1237,6 @@
           },
           "subtitle": {
             "type": "string"
-          }
-        }
-      },
-      "MistakeAnalysisResponse": {
-        "required": [
-          "summary",
-          "explanation"
-        ],
-        "type": "object",
-        "properties": {
-          "summary": {
-            "type": "string"
-          },
-          "explanation": {
-            "type": "array",
-            "items": {
-              "$ref": "#/components/schemas/InlineSpan"
-            }
           }
         }
       },

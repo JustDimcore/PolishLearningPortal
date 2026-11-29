@@ -1,12 +1,10 @@
 using System.Runtime.CompilerServices;
+using System.Text;
 using System.Text.Json.Serialization;
 using PolishApp.Api.Features.Claude;
 using PolishApp.Api.Features.Content;
 
 namespace PolishApp.Api.Features.Exercises;
-
-/// <summary>What Claude returns for a mistake (the JSON schema is derived from this record).</summary>
-public sealed record MistakeAnalysis(string Summary, string Explanation);
 
 [JsonConverter(typeof(JsonStringEnumConverter<JudgedVerdict>))]
 public enum JudgedVerdict
@@ -19,25 +17,42 @@ public enum JudgedVerdict
 /// <summary>What Claude returns when checking a translation.</summary>
 public sealed record TranslationJudgement(JudgedVerdict Verdict, string Corrected, string Explanation);
 
+/// <summary>A finished "explain more" text, kept in the cache.</summary>
+public sealed record CachedExplanation(string Text);
+
 /// <summary>
-/// The parts of exercise checking that need Claude: analysing a mistake, explaining in more detail (streamed),
-/// and judging free translations. Answers are cached by exercise, answer and prompt version.
+/// The parts of exercise checking that need Claude: explaining on request (streamed) and judging free translations.
+/// A wrong answer in a closed format just shows the correct one; Claude is asked only when the learner wants more.
+/// Answers are cached by exercise, normalized answer and prompt version, so the same mistake is explained once
+/// for everyone and later requests replay the stored text.
 /// </summary>
 internal sealed class ExerciseTutor(ExerciseBank bank, IClaudeClient claude, IClaudeCache cache, PromptLibrary prompts)
 {
-    public async Task<MistakeAnalysisResponse> AnalyzeAsync(string id, IReadOnlyList<string> answers, CancellationToken cancellationToken)
+    public async IAsyncEnumerable<string> ExplainAsync(
+        string id,
+        IReadOnlyList<string> answers,
+        [EnumeratorCancellation] CancellationToken cancellationToken)
     {
-        var key = ClaudeCacheExtensions.Key([prompts.Version(PromptLibrary.MistakeAnalysis), id, .. Normalized(answers)]);
-        var analysis = await cache.GetOrCreateAsync(
-            PromptLibrary.MistakeAnalysis,
-            key,
-            ct => claude.CompleteAsync<MistakeAnalysis>(Prompt(PromptLibrary.MistakeAnalysis, id, answers), ct),
-            cancellationToken);
-        return new MistakeAnalysisResponse(analysis.Summary.Trim(), RichText(analysis.Explanation));
-    }
+        var key = ClaudeCacheExtensions.Key([prompts.Version(PromptLibrary.ExplainMore), id, .. Normalized(answers)]);
+        if (await cache.GetAsync<CachedExplanation>(PromptLibrary.ExplainMore, key, cancellationToken) is { } cached)
+        {
+            yield return cached.Text;
+            yield break;
+        }
 
-    public IAsyncEnumerable<string> ExplainAsync(string id, IReadOnlyList<string> answers, CancellationToken cancellationToken) =>
-        claude.StreamAsync(Prompt(PromptLibrary.ExplainMore, id, answers), cancellationToken);
+        // Stored only after Claude finished: a failed or abandoned stream throws before reaching the cache.
+        var text = new StringBuilder();
+        await foreach (var chunk in claude.StreamAsync(Prompt(PromptLibrary.ExplainMore, id, answers), cancellationToken))
+        {
+            text.Append(chunk);
+            yield return chunk;
+        }
+
+        if (text.Length > 0)
+        {
+            await cache.SetAsync(PromptLibrary.ExplainMore, key, new CachedExplanation(text.ToString()), cancellationToken);
+        }
+    }
 
     /// <summary>Judges a translation that matched no reference. The verdict replaces the deterministic one.</summary>
     public async Task<CheckResponse> JudgeTranslationAsync(string id, string answer, CancellationToken cancellationToken)
@@ -76,9 +91,6 @@ internal sealed class ExerciseTutor(ExerciseBank bank, IClaudeClient claude, ICl
 /// <summary>Canned answers for Claude:UseFake=true (CI, machines without the CLI).</summary>
 internal sealed class ExerciseFakeAnswers : IFakeClaudeAnswers
 {
-    public void Register(FakeClaudeClient fake)
-    {
-        fake.Respond(_ => new MistakeAnalysis("Fake analysis", "This is a *fake* analysis of the mistake."));
+    public void Register(FakeClaudeClient fake) =>
         fake.Respond(_ => new TranslationJudgement(JudgedVerdict.Wrong, "Fake correction.", "This is a *fake* check."));
-    }
 }

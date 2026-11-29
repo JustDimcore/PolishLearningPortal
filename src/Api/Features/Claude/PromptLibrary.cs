@@ -12,11 +12,10 @@ namespace PolishApp.Api.Features.Claude;
 /// </summary>
 internal sealed partial class PromptLibrary
 {
-    public const string MistakeAnalysis = "mistake-analysis";
     public const string ExplainMore = "explain-more";
     public const string TranslationCheck = "translation-check";
 
-    private static readonly string[] Required = [MistakeAnalysis, ExplainMore, TranslationCheck];
+    private static readonly string[] Required = [ExplainMore, TranslationCheck];
 
     private static readonly IDeserializer Yaml = new DeserializerBuilder()
         .WithNamingConvention(CamelCaseNamingConvention.Instance)

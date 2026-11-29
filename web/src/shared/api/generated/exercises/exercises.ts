@@ -28,7 +28,6 @@ import type {
   CheckResponse,
   ExerciseSetsResponse,
   ExplainExerciseParams,
-  MistakeAnalysisResponse,
   ProblemDetails,
   SessionResponse,
   SseItemOfstring,
@@ -357,78 +356,6 @@ export const useCheckAnswer = <TError = ErrorType<ProblemDetails>,
       > => {
       return useMutation(getCheckAnswerMutationOptions(options), queryClient);
     }
-    export const getAnalyzeMistakeUrl = (id: string,) => {
-
-
-
-
-  return `/api/exercises/${id}/analysis`
-}
-
-/**
- * @summary Claude's analysis of a wrong answer
- */
-export const analyzeMistake = async (id: string,
-    checkRequest: CheckRequest, options?: Parameters<typeof apiFetch>[1]): Promise<MistakeAnalysisResponse> => {
-
-  return apiFetch<MistakeAnalysisResponse>(getAnalyzeMistakeUrl(id),
-  {
-    ...options,
-    method: 'POST',
-    headers: getHeaders({ 'Content-Type': 'application/json' }, options?.headers),
-    body: JSON.stringify(checkRequest)
-  }
-);}
-
-
-
-
-
-export const getAnalyzeMistakeMutationKey = () => ['analyzeMistake'] as const;
-
-export const getAnalyzeMistakeMutationOptions = <TError = ErrorType<ProblemDetails>,
-    TContext = unknown>(options?: { mutation?:UseMutationOptions<Awaited<ReturnType<typeof analyzeMistake>>, TError,AnalyzeMistakeMutationVariables, TContext>, request?: SecondParameter<typeof apiFetch>}
-): UseMutationOptions<Awaited<ReturnType<typeof analyzeMistake>>, TError,AnalyzeMistakeMutationVariables, TContext> => {
-
-const mutationKey = getAnalyzeMistakeMutationKey();
-const {mutation: mutationOptions, request: requestOptions} = options ?
-      options.mutation && 'mutationKey' in options.mutation && options.mutation.mutationKey ?
-      options
-      : {...options, mutation: {...options.mutation, mutationKey}}
-      : {mutation: { mutationKey, }, request: undefined};
-
-
-
-
-      const mutationFn: MutationFunction<Awaited<ReturnType<typeof analyzeMistake>>, AnalyzeMistakeMutationVariables> = (props) => {
-          const {id,data} = props ?? {};
-
-          return  analyzeMistake(id,data,requestOptions)
-        }
-
-
-
-
-
-
-  return  { mutationFn, ...mutationOptions }}
-
-    export type AnalyzeMistakeMutationResult = NonNullable<Awaited<ReturnType<typeof analyzeMistake>>>
-    export type AnalyzeMistakeMutationBody = CheckRequest
-    export type AnalyzeMistakeMutationError = ErrorType<ProblemDetails>
-    export type AnalyzeMistakeMutationVariables = {id: string;data: CheckRequest}
-
-    /** @summary Claude's analysis of a wrong answer */
-export const useAnalyzeMistake = <TError = ErrorType<ProblemDetails>,
-    TContext = unknown>(options?: { mutation?:UseMutationOptions<Awaited<ReturnType<typeof analyzeMistake>>, TError,AnalyzeMistakeMutationVariables, TContext>, request?: SecondParameter<typeof apiFetch>}
- , queryClient?: QueryClient): UseMutationResult<
-        Awaited<ReturnType<typeof analyzeMistake>>,
-        TError,
-        AnalyzeMistakeMutationVariables,
-        TContext
-      > => {
-      return useMutation(getAnalyzeMistakeMutationOptions(options), queryClient);
-    }
     export const getExplainExerciseUrl = (id: string,
     params?: ExplainExerciseParams,) => {
   const normalizedParams = new URLSearchParams();
@@ -452,7 +379,7 @@ export const useAnalyzeMistake = <TError = ErrorType<ProblemDetails>,
 }
 
 /**
- * @summary "Explain more": Claude's explanation streamed as server-sent events (text chunks, then 'done' or 'error')
+ * @summary "Explain more": Claude's explanation streamed as server-sent events ('start', text chunks, then 'done' or 'error'); the same mistake is explained once and replayed from the cache
  */
 export const explainExercise = async (id: string,
     params?: ExplainExerciseParams, options?: Parameters<typeof apiFetch>[1]): Promise<SseItemOfstring> => {
@@ -501,7 +428,7 @@ export type ExplainExerciseQueryResult = NonNullable<Awaited<ReturnType<typeof e
 export type ExplainExerciseQueryError = ErrorType<ProblemDetails>
 
 
-/** @summary "Explain more": Claude's explanation streamed as server-sent events (text chunks, then 'done' or 'error') */
+/** @summary "Explain more": Claude's explanation streamed as server-sent events ('start', text chunks, then 'done' or 'error'); the same mistake is explained once and replayed from the cache */
 export function useExplainExercise<TData = Awaited<ReturnType<typeof explainExercise>>, TError = ErrorType<ProblemDetails>>(
  id: string,
     params: undefined |  ExplainExerciseParams, options: { query:Partial<UseQueryOptions<Awaited<ReturnType<typeof explainExercise>>, TError, TData>> & Pick<
@@ -513,7 +440,7 @@ export function useExplainExercise<TData = Awaited<ReturnType<typeof explainExer
       >, request?: SecondParameter<typeof apiFetch>}
  , queryClient?: QueryClient
   ):  DefinedUseQueryResult<TData, TError> & { queryKey: DataTag<QueryKey, TData, TError> }
-/** @summary "Explain more": Claude's explanation streamed as server-sent events (text chunks, then 'done' or 'error') */
+/** @summary "Explain more": Claude's explanation streamed as server-sent events ('start', text chunks, then 'done' or 'error'); the same mistake is explained once and replayed from the cache */
 export function useExplainExercise<TData = Awaited<ReturnType<typeof explainExercise>>, TError = ErrorType<ProblemDetails>>(
  id: string,
     params?: ExplainExerciseParams, options?: { query?:Partial<UseQueryOptions<Awaited<ReturnType<typeof explainExercise>>, TError, TData>> & Pick<
@@ -525,13 +452,13 @@ export function useExplainExercise<TData = Awaited<ReturnType<typeof explainExer
       >, request?: SecondParameter<typeof apiFetch>}
  , queryClient?: QueryClient
   ):  UseQueryResult<TData, TError> & { queryKey: DataTag<QueryKey, TData, TError> }
-/** @summary "Explain more": Claude's explanation streamed as server-sent events (text chunks, then 'done' or 'error') */
+/** @summary "Explain more": Claude's explanation streamed as server-sent events ('start', text chunks, then 'done' or 'error'); the same mistake is explained once and replayed from the cache */
 export function useExplainExercise<TData = Awaited<ReturnType<typeof explainExercise>>, TError = ErrorType<ProblemDetails>>(
  id: string,
     params?: ExplainExerciseParams, options?: { query?:Partial<UseQueryOptions<Awaited<ReturnType<typeof explainExercise>>, TError, TData>>, request?: SecondParameter<typeof apiFetch>}
  , queryClient?: QueryClient
   ):  UseQueryResult<TData, TError> & { queryKey: DataTag<QueryKey, TData, TError> }
-/** @summary "Explain more": Claude's explanation streamed as server-sent events (text chunks, then 'done' or 'error') */
+/** @summary "Explain more": Claude's explanation streamed as server-sent events ('start', text chunks, then 'done' or 'error'); the same mistake is explained once and replayed from the cache */
 export function useExplainExercise<TData = Awaited<ReturnType<typeof explainExercise>>, TError = ErrorType<ProblemDetails>>(
  id: string,
     params?: ExplainExerciseParams, options?: { query?:Partial<UseQueryOptions<Awaited<ReturnType<typeof explainExercise>>, TError, TData>>, request?: SecondParameter<typeof apiFetch>}
