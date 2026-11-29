@@ -130,7 +130,10 @@
     "explainError": "Не удалось получить объяснение: Claude не отвечает.",
     "explainWaiting": "Claude пишет объяснение… обычно 15–40 секунд",
     "letterSlips": "Перепутаны буквы:",
-    "letterInsteadOf": "вместо"
+    "letterInsteadOf": "вместо",
+    "nothingToRepeatTitle": "Повторять нечего",
+    "nothingToRepeatNote": "Все эти ошибки уже исправлены. Новые появятся в «Моих ошибках», если они будут.",
+    "toMistakes": "К моим ошибкам"
   },
   "mistakes": {
     "kicker": "Повторение",

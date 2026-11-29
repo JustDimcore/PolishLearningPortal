@@ -4,7 +4,7 @@ import { fireEvent, screen, waitFor } from '@testing-library/react'
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest'
 import { format, t } from '../../i18n/index.ts'
 import type { CheckResponse, SessionResponse } from '../../shared/api/generated/model'
-import { resetConnection } from '../../shared/storage/db.ts'
+import { finishSession, resetConnection } from '../../shared/storage/db.ts'
 import { renderRoutes } from '../../test/render.tsx'
 import { SessionPage } from './SessionPage.tsx'
 
@@ -219,5 +219,43 @@ describe('SessionPage', () => {
     fireEvent.click(screen.getByRole('button', { name: t.session.check }))
 
     expect(await screen.findByRole('button', { name: t.session.next })).toHaveFocus()
+  })
+
+  describe('repeating mistakes', () => {
+    async function recordMistakes(results: Record<string, CheckResponse>) {
+      await finishSession({
+        key: 'lesson:dopelniacz',
+        lesson: 'dopelniacz',
+        exercises: session.exercises,
+        results: Object.fromEntries(Object.entries(results).map(([id, check]) => [id, { answers: ['x'], check, at: '2026-11-20' }])),
+        startedAt: '2026-11-20',
+      })
+    }
+
+    const renderRepeat = () =>
+      renderRoutes([{ path: '/exercises/repeat', element: <SessionPage /> }], '/exercises/repeat?ids=e1,e2')
+
+    it('leaves out mistakes that were answered correctly since', async () => {
+      const fetchMock = stubServer()
+      await recordMistakes({ e1: wrong, e2: wrong })
+      await recordMistakes({ e2: right })
+
+      renderRepeat()
+      await screen.findByRole('heading', { level: 1 })
+
+      const started = fetchMock.mock.calls.map(([url]) => String(url)).find((url) => url.startsWith('/api/exercises/session'))
+      expect(started).toBe('/api/exercises/session?ids=e1')
+    })
+
+    it('says there is nothing to repeat when every mistake is resolved', async () => {
+      const fetchMock = stubServer()
+      await recordMistakes({ e1: wrong })
+      await recordMistakes({ e1: { ...right, answers: [{ ...right.answers[0], given: 'sklepu', expected: 'sklepu' }] } })
+
+      renderRepeat()
+
+      expect(await screen.findByRole('heading', { level: 1, name: t.session.nothingToRepeatTitle })).toBeInTheDocument()
+      expect(fetchMock.mock.calls.some(([url]) => String(url).startsWith('/api/exercises/session'))).toBe(false)
+    })
   })
 })

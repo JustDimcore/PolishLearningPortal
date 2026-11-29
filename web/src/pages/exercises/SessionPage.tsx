@@ -5,7 +5,7 @@ import { firstOpen } from '../../features/exercises/exercise.ts'
 import { Progress } from '../../features/exercises/Progress.tsx'
 import { SessionNav } from '../../features/exercises/SessionNav.tsx'
 import { SessionSummary } from '../../features/exercises/SessionSummary.tsx'
-import { usePracticeSession } from '../../features/exercises/usePracticeSession.ts'
+import { NothingToRepeat, usePracticeSession } from '../../features/exercises/usePracticeSession.ts'
 import { REPEAT_KEY, useStartRepeat } from '../../features/exercises/useStartRepeat.ts'
 import { format, t } from '../../i18n/index.ts'
 import { ApiError } from '../../shared/api/fetcher.ts'
@@ -30,6 +30,9 @@ export function SessionPage() {
   const [showSummary, setShowSummary] = useState(false)
   const [answeredHere, setAnsweredHere] = useState(false)
 
+  if (session.error instanceof NothingToRepeat) {
+    return <PlaceholderPage title={t.session.nothingToRepeatTitle} note={t.session.nothingToRepeatNote} />
+  }
   if (session.error instanceof ApiError && session.error.status < 500) {
     return <PlaceholderPage title={t.session.notFound} note="" />
   }

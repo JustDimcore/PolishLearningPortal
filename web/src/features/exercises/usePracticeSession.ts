@@ -1,9 +1,33 @@
 import { useQuery, useQueryClient } from '@tanstack/react-query'
 import { checkAnswer, startSession } from '../../shared/api/generated/exercises/exercises.ts'
 import type { Exercise, StartSessionParams } from '../../shared/api/generated/model'
-import { discardSession, finishSession, getSession, saveSession, type PracticeSession } from '../../shared/storage/db.ts'
+import {
+  discardSession,
+  finishSession,
+  getSession,
+  listMistakes,
+  saveSession,
+  type PracticeSession,
+} from '../../shared/storage/db.ts'
 
 export const sessionQueryKey = (key: string) => ['local', 'session', key] as const
+
+/** Thrown when a repeat session is asked for mistakes that have all been corrected meanwhile. */
+export class NothingToRepeat extends Error {
+  constructor() {
+    super('All requested mistakes are already resolved')
+    this.name = 'NothingToRepeat'
+  }
+}
+
+/**
+ * Keeps only exercises whose mistake is still open: once answered correctly, a mistake leaves the repeat
+ * rotation, so "repeat" never cycles through the same, already fixed exercises.
+ */
+async function openMistakeIds(ids: string) {
+  const open = new Set((await listMistakes()).filter((m) => !m.resolved).map((m) => m.exerciseId))
+  return ids.split(',').filter((id) => open.has(id))
+}
 
 /**
  * The session stored under `key`, started on the server when there is none yet, so a reload resumes it.
@@ -24,7 +48,13 @@ export function usePracticeSession(key: string, params: StartSessionParams) {
       // A finished session is history: coming back starts over. (Older data kept finished sessions here.)
       if (stored && !stored.finishedAt) return stored
       if (stored) await discardSession(key)
-      const started = await startSession(params, { signal })
+      let request = params
+      if (params.ids !== undefined) {
+        const ids = await openMistakeIds(params.ids)
+        if (ids.length === 0) throw new NothingToRepeat()
+        request = { ids: ids.join(',') }
+      }
+      const started = await startSession(request, { signal })
       const session: PracticeSession = {
         key,
         lesson: started.lesson ?? null,

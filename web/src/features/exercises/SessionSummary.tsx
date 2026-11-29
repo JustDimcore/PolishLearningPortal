@@ -87,15 +87,26 @@ export function SessionSummary({ session, lessonTitle, nextLesson, onRepeat, onR
           <Link to={`/lessons/${nextLesson.slug}`} className={primary}>
             {format(t.session.nextLesson, { title: nextLesson.title })}
           </Link>
-        ) : (
+        ) : session.lesson ? (
           <button type="button" onClick={onRestart} className={primary}>
             {t.session.newSession}
           </button>
+        ) : (
+          <Link to="/mistakes" className={primary}>
+            {t.session.toMistakes}
+          </Link>
         )}
-        {(mistakes.length > 0 || nextLesson) && (
+        {/* A lesson session can be practised again; a repeat session has nothing to restart:
+            the mistakes answered correctly are resolved and the rest are offered above. */}
+        {session.lesson && (mistakes.length > 0 || nextLesson) && (
           <button type="button" onClick={onRestart} className={quiet}>
             {t.session.newSession}
           </button>
+        )}
+        {!session.lesson && mistakes.length > 0 && (
+          <Link to="/mistakes" className={quiet}>
+            {t.session.toMistakes}
+          </Link>
         )}
         {mistakes.length > 0 && nextLesson && (
           <Link to={`/lessons/${nextLesson.slug}`} className={quiet}>
