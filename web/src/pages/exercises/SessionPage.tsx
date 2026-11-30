@@ -2,7 +2,6 @@ import { useState } from 'react'
 import { useParams, useSearchParams } from 'react-router'
 import { ExerciseCard } from '../../features/exercises/ExerciseCard.tsx'
 import { firstOpen } from '../../features/exercises/exercise.ts'
-import { Progress } from '../../features/exercises/Progress.tsx'
 import { SessionNav } from '../../features/exercises/SessionNav.tsx'
 import { SessionSummary } from '../../features/exercises/SessionSummary.tsx'
 import { NothingToRepeat, usePracticeSession } from '../../features/exercises/usePracticeSession.ts'
@@ -51,17 +50,20 @@ export function SessionPage() {
 
   if (data.finishedAt && selected === null && (showSummary || !answeredHere)) {
     return (
-      <SessionSummary
-        session={data}
-        lessonTitle={lessonTitle}
-        nextLesson={lessonIndex >= 0 ? (lessons[lessonIndex + 1] ?? null) : undefined}
-        onRestart={() => {
-          setShowSummary(false)
-          setAnsweredHere(false)
-          void session.restart()
-        }}
-        onRepeat={(ids) => void startRepeat(ids)}
-      />
+      <div className="mx-auto flex max-w-[1440px] flex-col md:flex-row">
+        <SessionNav session={data} current={-1} onSelect={(i) => setSelected(i)} />
+        <SessionSummary
+          session={data}
+          lessonTitle={lessonTitle}
+          nextLesson={lessonIndex >= 0 ? (lessons[lessonIndex + 1] ?? null) : undefined}
+          onRestart={() => {
+            setShowSummary(false)
+            setAnsweredHere(false)
+            void session.restart()
+          }}
+          onRepeat={(ids) => void startRepeat(ids)}
+        />
+      </div>
     )
   }
 
@@ -79,14 +81,11 @@ export function SessionPage() {
     <div className="mx-auto flex max-w-[1440px] flex-col md:flex-row">
       <SessionNav session={data} current={current} onSelect={(i) => setSelected(i === firstOpen(data) ? null : i)} />
       <main className="min-w-0 md:flex-[999_1_640px]">
-        <div className="mx-auto flex max-w-[880px] flex-col gap-6 px-4 pt-8 pb-18 md:px-10">
-          <div className="flex flex-col gap-3">
-            <div className="kicker">
-              {lessonTitle
-                ? format(t.session.kicker, { lesson: lessonTitle, number: current + 1, total: data.exercises.length })
-                : format(t.session.kickerRepeat, { number: current + 1, total: data.exercises.length })}
-            </div>
-            <Progress session={data} />
+        <div className="mx-auto flex max-w-[880px] flex-col gap-8 px-4 pt-8 pb-18 md:px-10">
+          <div className="kicker">
+            {lessonTitle
+              ? format(t.session.kicker, { lesson: lessonTitle, number: current + 1, total: data.exercises.length })
+              : format(t.session.kickerRepeat, { number: current + 1, total: data.exercises.length })}
           </div>
           <ExerciseCard
             key={exercise.id}

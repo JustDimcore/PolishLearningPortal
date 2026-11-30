@@ -30,9 +30,9 @@ export function ExplanationStream({ exerciseId, answers }: { exerciseId: string;
   }, [exerciseId])
 
   return (
-    <section aria-label={t.session.explainTitle} className="flex flex-col gap-2 border-l-2 border-ink pl-3">
+    <section aria-label={t.session.explainTitle} className="flex flex-col gap-2">
       <div className="flex items-center gap-3">
-        <span className="font-display text-xs tracking-[0.08em] text-muted uppercase">{t.session.explainTitle}</span>
+        <span className="kicker">{t.session.explainTitle}</span>
         {status === 'streaming' && (
           <button
             type="button"

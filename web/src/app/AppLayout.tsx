@@ -1,6 +1,6 @@
 import { useQueryClient } from '@tanstack/react-query'
 import { useEffect, useRef } from 'react'
-import { NavLink, Outlet, ScrollRestoration } from 'react-router'
+import { Link, NavLink, Outlet, ScrollRestoration } from 'react-router'
 import { t } from '../i18n/index.ts'
 import { useGetVersion } from '../shared/api/generated/app-info/app-info.ts'
 
@@ -30,17 +30,21 @@ export function AppLayout() {
 
   return (
     <div className="flex min-h-screen flex-col">
-      <header data-print="hide" className="flex flex-wrap items-center justify-between gap-4 border-b-2 border-ink px-4 py-2 md:px-10">
-        <div className="flex items-center gap-2.5 font-display text-3xl leading-none font-bold tracking-tight uppercase">
-          Mów po polsku!
-        </div>
-        <nav aria-label={t.nav.label} className="flex flex-wrap gap-x-5 font-display text-base tracking-wide uppercase md:gap-x-7">
+      <header data-print="hide" className="flex flex-wrap items-center justify-between gap-4 px-4 pt-5 pb-2 md:px-10 md:pt-7">
+        {/* The app name is Polish ("I already speak"); the first word in vermilion, as in the mockups. */}
+        <Link to="/lessons" lang="pl" className="font-display text-[32px] leading-none font-black tracking-[-0.02em] no-underline">
+          <span className="text-vermilion">Już</span>Mówię
+        </Link>
+        <nav
+          aria-label={t.nav.label}
+          className="flex flex-wrap gap-x-5 font-display text-base font-medium tracking-[0.03em] uppercase md:gap-x-8"
+        >
           {sections.map((s) => (
             <NavLink
               key={s.to}
               to={s.to}
               className={({ isActive }) =>
-                `inline-block border-b-2 pt-3 pb-2.5 no-underline ${isActive ? 'border-vermilion' : 'border-transparent'}`
+                `inline-block pt-3 pb-2.5 no-underline ${isActive ? 'bg-[image:var(--pen-line-red)] bg-[length:100%_5px] bg-bottom bg-no-repeat' : ''}`
               }
             >
               {s.label}
@@ -58,7 +62,7 @@ export function AppLayout() {
         <div
           role="alert"
           data-print="hide"
-          className="sticky bottom-0 border-t-2 border-ink bg-vermilion-dark px-4 py-3 text-[15px] text-paper md:px-10"
+          className="sticky bottom-0 bg-vermilion-dark px-4 py-3 text-[15px] text-paper md:px-10"
         >
           {t.apiStatus.unavailable}
         </div>

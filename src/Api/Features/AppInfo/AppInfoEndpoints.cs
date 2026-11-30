@@ -20,7 +20,7 @@ internal static class AppInfoEndpoints
             .GetCustomAttribute<AssemblyInformationalVersionAttribute>()?
             .InformationalVersion ?? "unknown";
 
-        return new VersionResponse("Mów po polsku!", version);
+        return new VersionResponse("JużMówię", version);
     }
 }
 

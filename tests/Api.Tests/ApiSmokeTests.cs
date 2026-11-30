@@ -26,7 +26,7 @@ public sealed class ApiSmokeTests(ApiFactory factory)
         var body = await _client.GetFromJsonAsync<VersionDto>("/api/version", TestContext.Current.CancellationToken);
 
         Assert.NotNull(body);
-        Assert.Equal("Mów po polsku!", body.Name);
+        Assert.Equal("JużMówię", body.Name);
         Assert.False(string.IsNullOrWhiteSpace(body.Version));
     }
 

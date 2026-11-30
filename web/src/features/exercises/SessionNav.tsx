@@ -9,6 +9,15 @@ type Props = {
   onSelect: (index: number) => void
 }
 
+// One muted mark per outcome: the list is a map of the session, not a second verdict, so no red here.
+const mark = { correct: '✓', almost: '≈', skipped: '–', wrong: '✕' } as const
+const status = {
+  correct: t.session.statusCorrect,
+  almost: t.session.statusAlmost,
+  skipped: t.session.statusSkipped,
+  wrong: t.session.statusWrong,
+} as const
+
 /** Left column of a session: exit link and the list of exercises with their results. */
 export function SessionNav({ session, current, onSelect }: Props) {
   const [open, setOpen] = useState(false)
@@ -20,11 +29,11 @@ export function SessionNav({ session, current, onSelect }: Props) {
   return (
     <nav
       aria-label={t.session.navLabel}
-      className="flex flex-wrap items-center gap-2.5 border-b-[1.5px] border-ink px-4 py-3 md:max-w-[280px] md:flex-[1_1_240px] md:flex-col md:flex-nowrap md:items-stretch md:gap-6 md:border-r-[1.5px] md:border-b-0 md:pt-8 md:pr-6 md:pb-10 md:pl-10"
+      className="pen-edge-b flex flex-wrap items-center gap-2.5 px-4 py-3 md:pen-edge-r md:max-w-[280px] md:flex-[1_1_240px] md:flex-col md:flex-nowrap md:items-stretch md:gap-6 md:pt-8 md:pr-6 md:pb-10 md:pl-10"
     >
       <Link
         to={back.to}
-        className="flex h-11 flex-[1_1_140px] items-center border-[1.5px] border-ink px-3 font-display text-sm tracking-[0.06em] whitespace-nowrap uppercase no-underline md:flex-none md:px-3.5 md:text-[15px]"
+        className="kicker flex h-11 flex-[1_1_140px] items-center whitespace-nowrap no-underline md:flex-none"
       >
         {back.label}
       </Link>
@@ -33,13 +42,13 @@ export function SessionNav({ session, current, onSelect }: Props) {
         aria-expanded={open}
         aria-controls={listId}
         onClick={() => setOpen((v) => !v)}
-        className="flex h-11 flex-[1_1_140px] cursor-pointer items-center justify-between gap-2 border-[1.5px] border-ink bg-paper px-3 font-display text-sm tracking-[0.06em] whitespace-nowrap text-ink uppercase md:hidden"
+        className="btn-pen flex-[1_1_140px] justify-between px-4 md:hidden"
       >
-        {t.session.listToggle}
+        {current >= 0 ? format(t.session.listToggleCurrent, { number: current + 1, total: session.exercises.length }) : t.session.listToggle}
         <span aria-hidden="true">{open ? '▴' : '▾'}</span>
       </button>
       <div id={listId} className={`${open ? 'flex' : 'hidden'} w-full flex-col md:flex`}>
-        <div className="mb-1.5 border-b-[1.5px] border-ink pb-2 font-display text-sm tracking-[0.08em] text-muted uppercase">
+        <div className="kicker mb-1.5">
           {format(t.session.listTitle, { count: session.exercises.length })}
         </div>
         {session.exercises.map((exercise, index) => {
@@ -51,12 +60,10 @@ export function SessionNav({ session, current, onSelect }: Props) {
               <span className="flex-1">{t.session.type[exercise.type]}</span>
               {result && (
                 <>
-                  <span aria-hidden="true" className={result.check.verdict === 'correct' ? '' : 'text-vermilion-dark'}>
-                    {result.check.verdict === 'correct' ? '✓' : '✕'}
+                  <span aria-hidden="true" className="w-4 text-center text-muted">
+                    {mark[result.check.verdict]}
                   </span>
-                  <span className="sr-only">
-                    {result.check.verdict === 'correct' ? t.session.statusCorrect : t.session.statusWrong}
-                  </span>
+                  <span className="sr-only">{status[result.check.verdict]}</span>
                 </>
               )}
             </>
@@ -73,7 +80,7 @@ export function SessionNav({ session, current, onSelect }: Props) {
                 setOpen(false)
               }}
               className={`${base} cursor-pointer border-0 font-serif ${
-                isCurrent ? '-mx-2.5 bg-ink px-2.5 font-semibold text-paper' : 'bg-transparent text-ink'
+                isCurrent ? 'tape -mx-3 px-3 font-semibold text-ink' : 'bg-transparent text-ink'
               }`}
             >
               {content}

@@ -28,7 +28,7 @@ describe('AppLayout', () => {
   it('highlights the active section and shows no API notice while the server is reachable', async () => {
     vi.stubGlobal(
       'fetch',
-      vi.fn().mockResolvedValue(new Response(JSON.stringify({ name: 'Mów po polsku!', version: '1.0.0' }))),
+      vi.fn().mockResolvedValue(new Response(JSON.stringify({ name: 'JużMówię', version: '1.0.0' }))),
     )
 
     renderAt('/cheatsheet')
@@ -54,7 +54,7 @@ describe('AppLayout', () => {
       vi.fn((url: string) =>
         Promise.resolve(
           up && url === '/api/version'
-            ? new Response(JSON.stringify({ name: 'Mów po polsku!', version: '1.0.0' }))
+            ? new Response(JSON.stringify({ name: 'JużMówię', version: '1.0.0' }))
             : new Response('', { status: 502 }),
         ),
       ),

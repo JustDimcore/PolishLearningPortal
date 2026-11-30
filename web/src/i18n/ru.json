@@ -21,7 +21,6 @@
     "contentsToggle": "Содержание · {number} / {total}",
     "position": "{group} · урок {position} из {count}",
     "plan": "План урока",
-    "planTitle": "В этом уроке · ~{minutes} мин",
     "neighbours": "Соседние уроки",
     "previous": "← Предыдущий урок · {number}",
     "next": "Следующий урок · {number} →",
@@ -32,7 +31,8 @@
     "notFoundNote": "Такого урока нет в курсе.",
     "practiceTitle": "Практика",
     "practiceNote": "{count} заданий по этому уроку: пропуски, выбор формы, таблицы. Ответы проверяются сразу.",
-    "practiceStart": "Начать задания →"
+    "practiceStart": "Начать задания →",
+    "minutes": "~{minutes} мин"
   },
   "cheatsheet": {
     "sideLabel": "Таблицы",
@@ -65,7 +65,7 @@
     "export": "Сохранить в файл",
     "import": "Загрузить из файла",
     "importDone": "Данные загружены.",
-    "importError": "Не удалось загрузить: это не файл данных «Mów po polsku!».",
+    "importError": "Не удалось загрузить: это не файл данных «JużMówię».",
     "importConfirm": "Текущий прогресс в этом браузере будет заменён данными из файла. Продолжить?"
   },
   "session": {
@@ -74,9 +74,8 @@
     "backToList": "← К заданиям",
     "listToggle": "Все задания",
     "listTitle": "Задания · {count}",
-    "kicker": "Практика · {lesson} · задание {number} из {total}",
-    "kickerRepeat": "Повторение ошибок · задание {number} из {total}",
-    "progress": "Прогресс: {correct} верно, {wrong} с ошибкой, {left} впереди",
+    "kicker": "Практика · {lesson}",
+    "kickerRepeat": "Повторение ошибок",
     "type": {
       "fill-gap": "Пропуск",
       "multiple-choice": "Выбор",
@@ -117,7 +116,6 @@
     "startError": "Не удалось начать сессию. Проверьте, что API запущен.",
     "letters": "Польские буквы",
     "insertLetter": "Вставить {letter}",
-    "pickHint": "Нажмите на вариант — ответ проверится сразу",
     "missingAnswer": "Впишите ответ — или нажмите «Не знаю».",
     "translationLabel": "Перевод на польский",
     "claudeChecking": "Claude проверяет ответ… обычно 3–6 секунд",
@@ -133,7 +131,10 @@
     "letterInsteadOf": "вместо",
     "nothingToRepeatTitle": "Повторять нечего",
     "nothingToRepeatNote": "Все эти ошибки уже исправлены. Новые появятся в «Моих ошибках», если они будут.",
-    "toMistakes": "К моим ошибкам"
+    "toMistakes": "К моим ошибкам",
+    "statusAlmost": "почти верно",
+    "statusSkipped": "ответ показан",
+    "listToggleCurrent": "Задание {number} / {total}"
   },
   "mistakes": {
     "kicker": "Повторение",

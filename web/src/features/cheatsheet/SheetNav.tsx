@@ -22,19 +22,19 @@ export function SheetNav({ sections }: { sections: readonly ContentSection[] }) 
     <nav
       aria-label={t.cheatsheet.sideLabel}
       data-print="hide"
-      className="border-b-[1.5px] border-ink px-4 py-3 md:max-w-[280px] md:flex-[1_1_240px] md:border-r-[1.5px] md:border-b-0 md:pt-8 md:pr-6 md:pb-10 md:pl-10"
+      className="pen-edge-b px-4 py-3 md:pen-edge-r md:max-w-[280px] md:flex-[1_1_240px] md:pt-8 md:pr-6 md:pb-10 md:pl-10"
     >
-      {/* The column border spans the page; its content stays in view while the sheet scrolls. */}
+      {/* The column divider spans the page; its content stays in view while the sheet scrolls. */}
       <div className="flex flex-col gap-3 md:sticky md:top-8 md:max-h-[calc(100vh-4rem)] md:gap-6 md:overflow-y-auto">
       <label className="block">
-        <span className="sr-only">{t.cheatsheet.searchLabel}</span>
+        <span className="kicker mb-1 block text-ink">{t.cheatsheet.searchLabel}</span>
         <input
           type="search"
           value={query}
           onChange={(e) => setQuery(e.target.value)}
           placeholder={t.cheatsheet.searchPlaceholder}
           lang="pl"
-          className="h-11 w-full border-[1.5px] border-ink bg-card px-3 font-serif text-base placeholder:text-muted"
+          className="h-11 w-full border-0 bg-[image:var(--pen-line-bold)] bg-[length:100%_6px] bg-bottom bg-no-repeat px-1 font-serif text-lg placeholder:text-base placeholder:text-muted focus:bg-[image:var(--pen-line-cobalt)] focus-visible:outline-none"
         />
       </label>
 
@@ -47,13 +47,13 @@ export function SheetNav({ sections }: { sections: readonly ContentSection[] }) 
             aria-expanded={open}
             aria-controls={listId}
             onClick={() => setOpen((v) => !v)}
-            className="flex h-11 cursor-pointer items-center justify-between border-[1.5px] border-ink bg-paper px-3 font-display text-sm tracking-[0.06em] text-ink uppercase md:hidden"
+            className="btn-pen justify-between px-4 md:hidden"
           >
             {t.cheatsheet.tocToggle}
             <span aria-hidden="true">{open ? '▴' : '▾'}</span>
           </button>
           <div id={listId} className={`${open ? 'flex' : 'hidden'} flex-col md:flex`}>
-            <div className="mb-1.5 border-b-[1.5px] border-ink pb-2 font-display text-sm tracking-[0.08em] text-muted uppercase">
+            <div className="kicker mb-1.5">
               {t.cheatsheet.toc}
             </div>
             {sections.map((s) => (
@@ -71,7 +71,7 @@ export function SheetNav({ sections }: { sections: readonly ContentSection[] }) 
           <button
             type="button"
             onClick={() => window.print()}
-            className="hidden h-[42px] cursor-pointer border-[1.5px] border-ink bg-paper px-4 font-display text-sm tracking-[0.06em] text-ink uppercase md:block"
+            className="btn-quiet hidden self-start md:inline-flex"
           >
             {t.cheatsheet.print}
           </button>
@@ -80,6 +80,17 @@ export function SheetNav({ sections }: { sections: readonly ContentSection[] }) 
       </div>
     </nav>
   )
+}
+
+/** Consecutive hits of one section, in the order the server returned them. */
+function groupBySection(hits: readonly FormHit[]) {
+  const groups: { sectionId: string; sectionNumber: number; sectionTitle: string; hits: FormHit[] }[] = []
+  for (const hit of hits) {
+    const last = groups.at(-1)
+    if (last?.sectionId === hit.sectionId) last.hits.push(hit)
+    else groups.push({ sectionId: hit.sectionId, sectionNumber: hit.sectionNumber, sectionTitle: hit.sectionTitle, hits: [hit] })
+  }
+  return groups
 }
 
 type ResultsProps = {
@@ -98,26 +109,28 @@ function SearchResults({ hits, exact, pending, failed }: ResultsProps) {
 
   return (
     <div className="flex flex-col gap-2" aria-busy={pending}>
-      <div role="status" className="font-display text-sm tracking-[0.08em] text-muted uppercase">
+      <div role="status" className="kicker">
         {status}
       </div>
       {hits?.length === 0 && <p className="m-0 text-[15px] leading-normal text-muted">{t.cheatsheet.notFoundNote}</p>}
-      {hits?.map((hit) => (
-        <a
-          key={`${hit.sectionId}-${hit.block}-${hit.row}-${hit.column}-${hit.form}`}
-          href={`#${cellId(hit.sectionId, hit.block, hit.row, hit.column)}`}
-          className="flex flex-col gap-0.5 border-b border-hairline py-2 no-underline"
-        >
-          <span className="kicker">
-            {sectionNumber(hit.sectionNumber)} · {hit.sectionTitle}
+      {groupBySection(hits ?? []).map((group) => (
+        <div key={group.sectionId} className="flex flex-col">
+          <span className="kicker mt-2 mb-0.5">
+            {sectionNumber(group.sectionNumber)} · {group.sectionTitle}
           </span>
-          <span className="text-base">
-            <mark lang="pl" className="bg-vermilion/15 px-0.5 text-ink">
-              {hit.form}
-            </mark>{' '}
-            — {[hit.rowLabel, hit.columnLabel].filter(Boolean).join(', ')}
-          </span>
-        </a>
+          {group.hits.map((hit) => (
+            <a
+              key={`${hit.block}-${hit.row}-${hit.column}-${hit.form}`}
+              href={`#${cellId(hit.sectionId, hit.block, hit.row, hit.column)}`}
+              className="py-1.5 text-base no-underline"
+            >
+              <b lang="pl" className="font-semibold">
+                {hit.form}
+              </b>{' '}
+              <span className="text-[15px] text-muted">— {[hit.rowLabel, hit.columnLabel].filter(Boolean).join(', ')}</span>
+            </a>
+          ))}
+        </div>
       ))}
     </div>
   )
