@@ -1,0 +1,317 @@
+lesson: biernik
+exercises:
+  - id: bier-01
+    type: fill-gap
+    instruction: Вставьте слово в нужной форме
+    sentence: Rano piję ___.
+    base: kawa
+    answers: [kawę]
+    translation: Утром я пью кофе.
+    explanation: "После *piję* — винительный. Женский род на -a: *kawa → kawę*."
+    mistakes:
+      - answer: "kawu"
+        explanation: "Окончание -у — из русского («пью воду»). В польском у женских слов на -a винительный — -ę: *kawę*."
+      - answer: "kawa"
+        explanation: "Русское «кофе» не склоняется, а польское *kawa* склоняется: после *piję* — винительный *kawę*."
+      - answer: "kawy"
+        explanation: "*kawy* — родительный, он нужен после *nie* (*Nie piję kawy*). Без отрицания — винительный: *kawę*."
+
+  - id: bier-02
+    type: fill-gap
+    instruction: Вставьте слово в нужной форме
+    sentence: Kupuję ___.
+    base: bilet
+    answers: [bilet]
+    translation: Я покупаю билет.
+    explanation: "После *kupuję* — винительный. У неодушевлённых м. р. он обычно совпадает с именительным: *bilet*."
+    mistakes:
+      - answer: "bileta"
+        explanation: "-a в винительном получают одушевлённые (*Widzę kota*) и немногие неодушевлённые, которые запоминают со словом. *bilet* не из них: *Kupuję bilet*."
+      - answer: "biletu"
+        explanation: "-u — окончание родительного, а здесь нет ни *nie*, ни предлога, который его требует. Нужен винительный: *bilet*."
+
+  - id: bier-03
+    type: fill-gap
+    instruction: Вставьте слово в нужной форме
+    sentence: Otwieram ___.
+    base: okno
+    answers: [okno]
+    translation: Я открываю окно.
+    explanation: "Средний род: винительный совпадает с именительным, *okno*."
+    mistakes:
+      - answer: "okna"
+        explanation: "*okna* — мн. ч. («открываю окна») или родительный ед. ч. Здесь одно окно, а у среднего рода винительный ед. ч. совпадает с именительным: *okno*."
+
+  - id: bier-04
+    type: fill-gap
+    instruction: Вставьте слово в нужной форме
+    sentence: Dziękuję za ___.
+    base: pomoc
+    answers: [pomoc]
+    translation: Спасибо за помощь.
+    explanation: "После *za* («за что») — винительный. *pomoc* — женское слово на согласную, как *noc* (и как русское «помощь»): винительный совпадает с именительным."
+    mistakes:
+      - answer: "pomocę"
+        explanation: "-ę получают женские слова на -a. У женских слов на согласную винительный совпадает с именительным: *pomoc*."
+      - answer: "pomocy"
+        explanation: "*pomocy* — родительный. После *za* в значении «за что» — винительный: *pomoc*."
+
+  - id: bier-05
+    type: fill-gap
+    instruction: Вставьте слово в нужной форме
+    sentence: Idziemy na ___.
+    base: plaża
+    answers: [plażę]
+    translation: Мы идём на пляж.
+    explanation: "*na* в значении «куда» требует винительного. Женский род на -a: *plaża → plażę*."
+    mistakes:
+      - answer: "plaża"
+        explanation: "Русское «на пляж» звучит как именительный, потому что «пляж» — м. р. А польское *plaża* — женского рода на -a, и после *na* («куда») у него винительный: *plażę*."
+      - answer: "plaży"
+        explanation: "*plaży* — родительный, как после *do*. После *na* в значении «куда» — винительный: *plażę*."
+      - answer: "plażu"
+        explanation: "Окончание -у — из русского. У женских слов на -a винительный — -ę: *plażę*."
+
+  - id: bier-06
+    type: fill-gap
+    instruction: Вставьте слово в нужной форме
+    sentence: Poproszę ___.
+    base: szarlotka
+    answers: [szarlotkę]
+    translation: Яблочный пирог, пожалуйста.
+    explanation: "В меню *szarlotka* — в именительном, а после *poproszę* — винительный: *szarlotkę*."
+    mistakes:
+      - answer: "szarlotka"
+        explanation: "Так слово записано в меню. После *poproszę* оно переходит в винительный: *szarlotkę*."
+      - answer: "szarlotku"
+        explanation: "Окончание -у — из русского. У женских слов на -a винительный — -ę: *szarlotkę*."
+      - answer: "szarlotki"
+        verdict: almost
+        explanation: "*szarlotki* — родительный, «немного пирога»: так иногда говорят. Но порцию в кафе заказывают в винительном: *Poproszę szarlotkę*."
+
+  - id: bier-07
+    type: fill-gap
+    instruction: Вставьте слово в нужной форме
+    sentence: Lubię ___.
+    base: ptak
+    answers: [ptaki]
+    translation: Я люблю птиц.
+    explanation: "Во мн. ч. винительный совпадает с именительным (кроме слов о мужчинах): *ptak → ptaki*, после k — -i."
+    mistakes:
+      - answer: "ptaków"
+        explanation: "*ptaków* — родительный мн. ч. (его разберём позже), как русское «птиц». В польском винительный мн. ч. совпадает с именительным: *ptaki*."
+      - answer: "ptaky"
+        explanation: "Форма мн. ч. выбрана верно, но после k пишется -i: *ptaki*."
+      - answer: "ptaka"
+        explanation: "*ptaka* — винительный ед. ч. («птицу»). Здесь мн. ч., а оно в винительном как именительный: *ptaki*."
+
+  - id: bier-08
+    type: fill-gap
+    instruction: Вставьте слово в нужной форме
+    sentence: Nie lubię ___.
+    base: herbata
+    answers: [herbaty]
+    translation: Я не люблю чай.
+    explanation: "После *nie* дополнение переходит из винительного в родительный: *herbata → herbaty*."
+    mistakes:
+      - answer: "herbatę"
+        explanation: "*herbatę* — винительный, он был бы без отрицания: *Lubię herbatę*. После *nie* — родительный: *herbaty*."
+      - answer: "herbata"
+        explanation: "После *nie lubię* — родительный, а не именительный: *herbaty*."
+
+  - id: bier-09
+    type: fill-gap
+    instruction: Вставьте слово в нужной форме
+    sentence: Mam córkę, ale nie mam ___.
+    base: syn
+    answers: [syna]
+    translation: У меня есть дочь, но нет сына.
+    explanation: "После *nie* — родительный. У одушевлённых м. р. он совпадает с винительным: *Mam syna — Nie mam syna*."
+    mistakes:
+      - answer: "syn"
+        explanation: "*syn* — одушевлённый м. р.: и в винительном, и в родительном у него -a. После *nie mam* — *syna*."
+
+  - id: bier-10
+    type: fill-gap
+    instruction: Вставьте слово в нужной форме
+    sentence: Wołam ___.
+    base: kelner
+    answers: [kelnera]
+    translation: Я зову официанта.
+    explanation: "*kelner* — человек, одушевлённый м. р.: винительный совпадает с родительным, -a: *kelnera*."
+    mistakes:
+      - answer: "kelner"
+        explanation: "Форма как в именительном — у неодушевлённых (*Kupuję bilet*). *kelner* — человек, у одушевлённых м. р. винительный на -a: *kelnera*."
+
+  - id: bier-11
+    type: multiple-choice
+    instruction: Выберите правильную форму
+    prompt: Widzę ___.
+    options: [mężczyzna, mężczyzny, mężczyznę]
+    answer: mężczyznę
+    translation: Я вижу мужчину.
+    explanation: "В ед. ч. мужские слова на -a меняются как женские: *mężczyzna → mężczyznę*."
+    mistakes:
+      - answer: "mężczyzna"
+        explanation: "Это именительный. Мужские слова на -a в винительном меняются как женские: *mężczyznę*."
+      - answer: "mężczyzny"
+        explanation: "*mężczyzny* — родительный. «Винительный как родительный» — правило для одушевлённых м. р. на согласную, а слова на -a меняются как женские: *mężczyznę*."
+
+  - id: bier-12
+    type: multiple-choice
+    instruction: Выберите правильную форму
+    prompt: Wieczorem idę na ___.
+    options: [koncertu, koncert, koncerta]
+    answer: koncert
+    translation: Вечером я иду на концерт.
+    explanation: "*na* в значении «куда» — винительный. *koncert* — неодушевлённый м. р., винительный совпадает с именительным."
+    mistakes:
+      - answer: "koncertu"
+        explanation: "-u — окончание родительного, как в *do sklepu*. После *na* («куда») — винительный: *koncert*."
+      - answer: "koncerta"
+        explanation: "-a в винительном получают одушевлённые (*kota*) и немногие неодушевлённые, которые запоминают со словом. *koncert* не из них: *Idę na koncert*."
+
+  - id: bier-13
+    type: multiple-choice
+    instruction: Выберите правильную форму
+    prompt: Nie widzę ___.
+    options: [sklepu, sklep, sklepa]
+    answer: sklepu
+    translation: Я не вижу магазин.
+    explanation: "После *nie* — родительный. У неодушевлённых м. р. он отличается от винительного: *Widzę sklep — Nie widzę sklepu*."
+    mistakes:
+      - answer: "sklep"
+        explanation: "По-русски можно «не вижу магазин», а в польском после *nie* — только родительный: *Nie widzę sklepu*. *sklep* был бы без отрицания: *Widzę sklep*."
+      - answer: "sklepa"
+        explanation: "Падеж верный, ошибка в окончании: у неодушевлённых м. р. бывает -u или -a, *sklep* — из слов на -u: *sklepu*."
+
+  - id: bier-14
+    type: multiple-choice
+    instruction: Выберите правильную форму
+    prompt: To nie jest ___.
+    options: [wodę, wody, woda]
+    answer: woda
+    translation: Это не вода.
+    explanation: "После *to jest* — именительный, и с *nie* он не меняется: *To nie jest woda*. Отрицание меняет только винительный."
+    mistakes:
+      - answer: "wody"
+        explanation: "*nie* переводит в родительный только винительный. После *to (nie) jest* — именительный: *woda*."
+      - answer: "wodę"
+        explanation: "*wodę* — винительный, он нужен после глаголов вроде *piję*. После *to (nie) jest* — именительный: *woda*."
+
+  - id: bier-15
+    type: multiple-choice
+    instruction: Выберите правильную форму
+    prompt: Słucham ___.
+    options: [muzykę, muzyki, muzyka]
+    answer: muzyki
+    translation: Я слушаю музыку.
+    explanation: "*słucham* — из глаголов, после которых родительный, хотя в русском «слушаю что?». Такие глаголы запоминают вместе с падежом: *muzyki*."
+    mistakes:
+      - answer: "muzykę"
+        explanation: "Перенос с русского «слушаю музыку». После *słucham* — родительный: *muzyki*."
+      - answer: "muzyka"
+        explanation: "Это именительный. После *słucham* — родительный: *muzyki*."
+
+  - id: bier-16
+    type: declension-table
+    instruction: Заполните таблицу
+    word: kot
+    translation: кот
+    rows:
+      - label: Именительный · ед. ч.
+        answer: kot
+        given: true
+      - label: Родительный · ед. ч.
+        answer: kota
+        given: true
+      - label: Винительный · ед. ч.
+        answer: kota
+      - label: Именительный · мн. ч.
+        answer: koty
+        given: true
+      - label: Винительный · мн. ч.
+        answer: koty
+    explanation: "У одушевлённых м. р. винительный ед. ч. совпадает с родительным (*kota*), а винительный мн. ч. — с именительным (*koty*), не как в русском «котов»."
+
+  - id: bier-17
+    type: declension-table
+    instruction: Заполните таблицу
+    word: książka
+    translation: книга
+    rows:
+      - label: Именительный · ед. ч.
+        answer: książka
+        given: true
+      - label: Родительный · ед. ч.
+        answer: książki
+      - label: Винительный · ед. ч.
+        answer: książkę
+      - label: Именительный · мн. ч.
+        answer: książki
+        given: true
+      - label: Винительный · мн. ч.
+        answer: książki
+    explanation: "Женский род: винительный ед. ч. — -ę (*książkę*). Родительный ед. ч. (после k — -i) и винительный мн. ч. (= именительному) выглядят одинаково: *książki*."
+
+  - id: bier-18
+    type: translation
+    instruction: Переведите на польский
+    source: Я не пью кофе.
+    answers: [Nie piję kawy., Ja nie piję kawy., Kawy nie piję.]
+    explanation: "После *nie* дополнение переходит из винительного в родительный: *kawa → kawy*."
+    mistakes:
+      - answer: "Nie piję kawę."
+        corrected: "Nie piję kawy."
+        explanation: "*kawę* — винительный, он был бы без отрицания. После *nie* — родительный: *kawy*."
+      - answer: "Ja nie piję kawę."
+        corrected: "Ja nie piję kawy."
+        explanation: "*kawę* — винительный, он был бы без отрицания. После *nie* — родительный: *kawy*."
+      - answer: "Nie piję kawa."
+        corrected: "Nie piję kawy."
+        explanation: "Русское «кофе» не склоняется, а польское *kawa* склоняется. После *nie piję* — родительный: *kawy*."
+
+  - id: bier-19
+    type: translation
+    instruction: Переведите на польский
+    source: У меня есть брат и сестра.
+    answers: [Mam brata i siostrę., Ja mam brata i siostrę., Mam siostrę i brata., Ja mam siostrę i brata.]
+    explanation: "«У меня есть» — *mam* с винительным: *brat → brata* (одушевлённый м. р.), *siostra → siostrę*."
+    mistakes:
+      - answer: "Mam brat i siostrę."
+        corrected: "Mam brata i siostrę."
+        explanation: "*brat* — одушевлённый м. р., в винительном у него -a, как в родительном: *brata*."
+      - answer: "Mam brata i siostru."
+        corrected: "Mam brata i siostrę."
+        explanation: "Окончание -у — из русского «сестру». У женских слов на -a винительный — -ę: *siostrę*."
+      - answer: "U mnie jest brat i siostra."
+        corrected: "Mam brata i siostrę."
+        explanation: "Это калька с русского. По-польски она значит «у меня (дома) сейчас брат и сестра». «У меня есть» — *mam* с винительным: *Mam brata i siostrę.*"
+      - answer: "Mam brat i siostra."
+        corrected: "Mam brata i siostrę."
+        explanation: "После *mam* — винительный, а не именительный: *brat → brata*, *siostra → siostrę*."
+
+  - id: bier-20
+    type: translation
+    instruction: Переведите на польский
+    source: Я иду на почту.
+    answers: [Idę na pocztę., Ja idę na pocztę.]
+    explanation: "*na* в значении «куда» требует винительного: *poczta → pocztę*."
+    mistakes:
+      - answer: "Idę na pocztu."
+        corrected: "Idę na pocztę."
+        explanation: "Окончание -у — из русского «почту». У женских слов на -a винительный — -ę: *pocztę*."
+      - answer: "Idę na poczta."
+        corrected: "Idę na pocztę."
+        explanation: "После *na* в значении «куда» — винительный, а не именительный: *pocztę*."
+      - answer: "Idę na poczty."
+        corrected: "Idę na pocztę."
+        explanation: "*poczty* — родительный, он нужен после *do*. После *na* («куда») — винительный: *pocztę*."
+      - answer: "Idę do poczty."
+        verdict: almost
+        corrected: "Idę na pocztę."
+        explanation: "Грамматически верно, но так скорее говорят о направлении — «до почты». «Иду на почту» по делам — *Idę na pocztę*: с *poczta* обычно стоит *na*, это запоминают со словом."
+      - answer: "Ja idę do poczty."
+        verdict: almost
+        corrected: "Ja idę na pocztę."
+        explanation: "Грамматически верно, но так скорее говорят о направлении — «до почты». «Иду на почту» по делам — *Ja idę na pocztę*: с *poczta* обычно стоит *na*, это запоминают со словом."
