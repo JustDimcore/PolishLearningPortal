@@ -227,3 +227,69 @@ exercises:
         corrected: "Tutaj są okna."
         explanation: "После *tu / tutaj* глагол *są* не опускают: *Tutaj są okna.*"
 
+  - id: mian-17
+    type: fill-gap
+    instruction: Поставьте слово во множественное число
+    sentence: To są ___.
+    base: imię
+    answers: [imiona]
+    translation: Это имена.
+    explanation: "*imię → imiona* — исключение: во множественном числе меняется основа, форму запоминают."
+    mistakes:
+      - answer: "imia"
+        explanation: "По общему правилу среднего рода вышло бы *imia*, но *imię* — исключение: *imiona*."
+      - answer: "imiena"
+        explanation: "Это перенос русского «имена». По-польски — *imiona*: в основе -on-, а не -en-."
+      - answer: "imię"
+        explanation: "*imię* — единственное число; во множественном *imiona*."
+
+  - id: mian-18
+    type: fill-gap
+    instruction: Поставьте слово во множественное число
+    sentence: Gdzie są ___?
+    base: rzecz
+    answers: [rzeczy]
+    translation: Где вещи?
+    explanation: "*rzecz* — женское слово на согласную; окончание мн. ч. у таких слов запоминают со словом: *rzecz → rzeczy* (но *noc → noce*)."
+    mistakes:
+      - answer: "rzecze"
+        explanation: "По таблице после cz было бы -e, но *rzecz* — женское слово на согласную, и у него -y: *rzeczy*. Такие формы запоминают со словом."
+      - answer: "rzeczi"
+        explanation: "Это перенос русского «вещи»: по-русски после щ пишут «и», а по-польски после cz (как и после sz, rz, ż, c) окончание -i не пишут — вместо него -y. Верно: *rzeczy*."
+      - answer: "rzecz"
+        explanation: "*rzecz* — единственное число, а *są* требует множественного: *rzeczy*."
+
+  - id: mian-19
+    type: multiple-choice
+    instruction: Выберите правильную форму
+    prompt: "Kto to jest? — To są ___."
+    options: [Polaki, Polak, Polacy]
+    answer: Polacy
+    translation: Кто это? — Это поляки.
+    explanation: "У слов, которые называют мужчин, во множественном числе особые формы. Часто меняется последняя согласная: *Polak → Polacy* (k → c), *student → studenci*. Обычное «после k — -i» здесь не работает. *Kto to jest?* спрашивают и об одном, и о нескольких людях."
+    mistakes:
+      - answer: "Polaki"
+        explanation: "Это перенос русского «поляки» и правила «после k — -i». У слов о мужчинах здесь k меняется на c: *Polacy*. Форма *Polaki* существует только как пренебрежительная, обидная — так о людях не говорят."
+      - answer: "Polak"
+        explanation: "*Polak* — единственное число, а *są* требует множественного: *Polacy*."
+
+  - id: mian-20
+    type: translation
+    instruction: Переведите на польский
+    source: Я Анна.
+    answers: [Jestem Anna., Ja jestem Anna.]
+    explanation: "Имя после *jestem* стоит в именительном падеже: *Jestem Anna.* Когда говорят о себе, *jestem* не опускают, а *ja* обычно опускают."
+    mistakes:
+      - answer: "Ja Anna."
+        corrected: "Jestem Anna."
+        explanation: "Это калька с русского «Я Анна». Когда говорят о себе, *jestem* не опускают. Верно: *Jestem Anna.*"
+      - answer: "Jestem Anną."
+        verdict: almost
+        corrected: "Jestem Anna."
+        explanation: "*Anną* с ą — это творительный падеж. Его ставят после *jestem* для профессии (*Jestem studentem*), а имя, когда знакомятся, — в именительном, без ą: *Jestem Anna.*"
+      - answer: "Ja jest Anna."
+        corrected: "Jestem Anna."
+        explanation: "*jest* — форма для «он, она»; для «я» — *jestem*: *Jestem Anna.*"
+      - answer: "To jest Anna."
+        corrected: "Jestem Anna."
+        explanation: "*To jest Anna* — «Это Анна», так представляют другого человека. О себе говорят *Jestem Anna.*"
