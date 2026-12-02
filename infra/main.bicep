@@ -13,8 +13,10 @@ param name string = 'juzmowie'
 @description('Container image; CI later replaces the tag on each deploy.')
 param image string = 'ghcr.io/justdimcore/polishlearningportal:latest'
 
-@description('GitHub repository (owner/name) allowed to deploy through OIDC from its "production" environment.')
-param githubRepository string = 'JustDimcore/PolishLearningPortal'
+// GitHub signs the OIDC subject with immutable ids: owner@ownerId/name@repoId (gh api repos/<owner>/<name> --jq
+// '.owner.id, .id'). A renamed or re-created repository gets other ids, so it cannot reuse the trust.
+@description('GitHub repository allowed to deploy through OIDC from its "production" environment, as owner@ownerId/name@repoId.')
+param githubRepository string = 'JustDimcore@26014392/PolishLearningPortal@1473688238'
 
 var suffix = uniqueString(resourceGroup().id)
 var databaseName = 'polish_app'
