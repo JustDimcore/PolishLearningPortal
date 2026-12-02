@@ -17,13 +17,71 @@ export const GetAccountResponse = zod.object({
   "providers": zod.array(zod.object({
   "id": zod.string(),
   "name": zod.string()
-}))
+})),
+  "passwords": zod.boolean()
 })
 
 /**
  * @summary Deletes the signed-in user's account and signs out
  */
 export const DeleteAccountResponse = zod.void()
+
+/**
+ * @summary Creates an account with a login and a password, signs in and returns the recovery code; 409 when the login is taken
+ */
+export const RegisterBody = zod.object({
+  "login": zod.string(),
+  "password": zod.string(),
+  "name": zod.string().nullable()
+})
+
+export const RegisterResponse = zod.object({
+  "recoveryCode": zod.string()
+})
+
+/**
+ * @summary Sets a new password by the recovery code, signs in and returns a new code; 401 when the login and code do not match
+ */
+export const RecoverBody = zod.object({
+  "login": zod.string(),
+  "code": zod.string(),
+  "newPassword": zod.string()
+})
+
+export const RecoverResponse = zod.object({
+  "recoveryCode": zod.string()
+})
+
+/**
+ * @summary Changes the password and signs out the other browsers; 403 when the current password is wrong
+ */
+export const ChangePasswordBody = zod.object({
+  "currentPassword": zod.string(),
+  "newPassword": zod.string()
+})
+
+export const ChangePasswordResponse = zod.void()
+
+/**
+ * @summary Replaces the recovery code; 403 when the password is wrong
+ */
+export const NewRecoveryCodeBody = zod.object({
+  "password": zod.string()
+})
+
+export const NewRecoveryCodeResponse = zod.object({
+  "recoveryCode": zod.string()
+})
+
+/**
+ * @summary Signs in with a login and a password; 401 when they do not match
+ */
+export const SignInBody = zod.object({
+  "login": zod.string(),
+  "password": zod.string()
+})
+
+export const SignInResponse = zod.void()
 
 /**
  * @summary Signs out

@@ -1,6 +1,7 @@
 import { useQueryClient } from '@tanstack/react-query'
 import { useEffect, useRef } from 'react'
 import { Link, NavLink, Outlet, ScrollRestoration, useLocation } from 'react-router'
+import { canSignIn } from '../features/account/canSignIn.ts'
 import { t } from '../i18n/index.ts'
 import { useGetAccount } from '../shared/api/generated/account/account.ts'
 import { useGetVersion } from '../shared/api/generated/app-info/app-info.ts'
@@ -55,8 +56,8 @@ export function AppLayout() {
               </NavLink>
             ))}
           </nav>
-          {/* Before any sign-in provider is registered there is nothing to offer. */}
-          {account && account.providers.length > 0 &&
+          {/* Before any way to sign in is configured there is nothing to offer. */}
+          {account && canSignIn(account) &&
             (account.signedIn ? (
               <Link to="/account" className="inline-block pt-3 pb-2.5 font-display text-base font-medium tracking-[0.03em] no-underline">
                 {account.name ?? t.account.accountFallback}

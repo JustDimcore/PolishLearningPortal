@@ -40,7 +40,8 @@
         "http",
         "--",
         "--Claude:UseFake=true",
-        "--Auth:DevLogin=true"
+        "--Auth:DevLogin=true",
+        "--Auth:Passwords=true"
       ],
       "port": 5080,
       "url": "http://127.0.0.1:5080"

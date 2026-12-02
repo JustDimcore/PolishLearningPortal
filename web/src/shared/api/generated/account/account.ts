@@ -25,7 +25,14 @@ import type {
 
 import type {
   AccountStatus,
-  ProblemDetails
+  ChangePasswordRequest,
+  HttpValidationProblemDetails,
+  NewRecoveryCodeRequest,
+  PasswordSignInRequest,
+  ProblemDetails,
+  RecoverRequest,
+  RecoveryCodeResponse,
+  RegisterRequest
 } from '../model';
 
 import { apiFetch } from '../../fetcher';
@@ -34,6 +41,26 @@ import type { ErrorType } from '../../fetcher';
 
 type SecondParameter<T extends (...args: never) => unknown> = Parameters<T>[1];
 
+
+const getHeaders = (...sources: (RequestInit['headers'] | Record<string, string | number | boolean | bigint | readonly string[] | undefined>)[]) => {
+  const seen = new Set<string>();
+  const layers: [string, string | readonly string[]][][] = [];
+  for (const source of sources.reverse()) {
+    if (!source) continue;
+    const entries = source instanceof Headers
+      ? source.entries()
+      : Symbol.iterator in source
+        ? Array.from(source as Iterable<Iterable<string>>, (entry) => Array.from(entry) as [string, string])
+        : Object.entries<string | number | boolean | bigint | readonly string[] | undefined>(source);
+    const layer: [string, string | readonly string[]][] = [];
+    for (const [name, value] of entries) {
+      if (value !== undefined && !seen.has(name.toLowerCase())) layer.push([name, typeof value === 'object' ? value : String(value)]);
+    }
+    for (const [name] of layer) seen.add(name.toLowerCase());
+    layers.push(layer);
+  }
+  return Object.fromEntries(layers.reverse().flat()) as Extract<RequestInit['headers'], Record<string, unknown>>;
+};
 
 
 const withQueryKey = <T extends object, K>(query: T, queryKey: K): T & { queryKey: K } => {
@@ -221,6 +248,361 @@ export const useDeleteAccount = <TError = ErrorType<ProblemDetails>,
         TContext
       > => {
       return useMutation(getDeleteAccountMutationOptions(options), queryClient);
+    }
+    export const getRegisterUrl = () => {
+
+
+
+
+  return `/api/account/register`
+}
+
+/**
+ * @summary Creates an account with a login and a password, signs in and returns the recovery code; 409 when the login is taken
+ */
+export const register = async (registerRequest: RegisterRequest, options?: Parameters<typeof apiFetch>[1]): Promise<RecoveryCodeResponse> => {
+
+  return apiFetch<RecoveryCodeResponse>(getRegisterUrl(),
+  {
+    ...options,
+    method: 'POST',
+    headers: getHeaders({ 'Content-Type': 'application/json' }, options?.headers),
+    body: JSON.stringify(registerRequest)
+  }
+);}
+
+
+
+
+
+export const getRegisterMutationKey = () => ['register'] as const;
+
+export const getRegisterMutationOptions = <TError = ErrorType<HttpValidationProblemDetails | ProblemDetails>,
+    TContext = unknown>(options?: { mutation?:UseMutationOptions<Awaited<ReturnType<typeof register>>, TError,RegisterMutationVariables, TContext>, request?: SecondParameter<typeof apiFetch>}
+): UseMutationOptions<Awaited<ReturnType<typeof register>>, TError,RegisterMutationVariables, TContext> => {
+
+const mutationKey = getRegisterMutationKey();
+const {mutation: mutationOptions, request: requestOptions} = options ?
+      options.mutation && 'mutationKey' in options.mutation && options.mutation.mutationKey ?
+      options
+      : {...options, mutation: {...options.mutation, mutationKey}}
+      : {mutation: { mutationKey, }, request: undefined};
+
+
+
+
+      const mutationFn: MutationFunction<Awaited<ReturnType<typeof register>>, RegisterMutationVariables> = (props) => {
+          const {data} = props ?? {};
+
+          return  register(data,requestOptions)
+        }
+
+
+
+
+
+
+  return  { mutationFn, ...mutationOptions }}
+
+    export type RegisterMutationResult = NonNullable<Awaited<ReturnType<typeof register>>>
+    export type RegisterMutationBody = RegisterRequest
+    export type RegisterMutationError = ErrorType<HttpValidationProblemDetails | ProblemDetails>
+    export type RegisterMutationVariables = {data: RegisterRequest}
+
+    /** @summary Creates an account with a login and a password, signs in and returns the recovery code; 409 when the login is taken */
+export const useRegister = <TError = ErrorType<HttpValidationProblemDetails | ProblemDetails>,
+    TContext = unknown>(options?: { mutation?:UseMutationOptions<Awaited<ReturnType<typeof register>>, TError,RegisterMutationVariables, TContext>, request?: SecondParameter<typeof apiFetch>}
+ , queryClient?: QueryClient): UseMutationResult<
+        Awaited<ReturnType<typeof register>>,
+        TError,
+        RegisterMutationVariables,
+        TContext
+      > => {
+      return useMutation(getRegisterMutationOptions(options), queryClient);
+    }
+    export const getRecoverUrl = () => {
+
+
+
+
+  return `/api/account/recover`
+}
+
+/**
+ * @summary Sets a new password by the recovery code, signs in and returns a new code; 401 when the login and code do not match
+ */
+export const recover = async (recoverRequest: RecoverRequest, options?: Parameters<typeof apiFetch>[1]): Promise<RecoveryCodeResponse> => {
+
+  return apiFetch<RecoveryCodeResponse>(getRecoverUrl(),
+  {
+    ...options,
+    method: 'POST',
+    headers: getHeaders({ 'Content-Type': 'application/json' }, options?.headers),
+    body: JSON.stringify(recoverRequest)
+  }
+);}
+
+
+
+
+
+export const getRecoverMutationKey = () => ['recover'] as const;
+
+export const getRecoverMutationOptions = <TError = ErrorType<HttpValidationProblemDetails | ProblemDetails>,
+    TContext = unknown>(options?: { mutation?:UseMutationOptions<Awaited<ReturnType<typeof recover>>, TError,RecoverMutationVariables, TContext>, request?: SecondParameter<typeof apiFetch>}
+): UseMutationOptions<Awaited<ReturnType<typeof recover>>, TError,RecoverMutationVariables, TContext> => {
+
+const mutationKey = getRecoverMutationKey();
+const {mutation: mutationOptions, request: requestOptions} = options ?
+      options.mutation && 'mutationKey' in options.mutation && options.mutation.mutationKey ?
+      options
+      : {...options, mutation: {...options.mutation, mutationKey}}
+      : {mutation: { mutationKey, }, request: undefined};
+
+
+
+
+      const mutationFn: MutationFunction<Awaited<ReturnType<typeof recover>>, RecoverMutationVariables> = (props) => {
+          const {data} = props ?? {};
+
+          return  recover(data,requestOptions)
+        }
+
+
+
+
+
+
+  return  { mutationFn, ...mutationOptions }}
+
+    export type RecoverMutationResult = NonNullable<Awaited<ReturnType<typeof recover>>>
+    export type RecoverMutationBody = RecoverRequest
+    export type RecoverMutationError = ErrorType<HttpValidationProblemDetails | ProblemDetails>
+    export type RecoverMutationVariables = {data: RecoverRequest}
+
+    /** @summary Sets a new password by the recovery code, signs in and returns a new code; 401 when the login and code do not match */
+export const useRecover = <TError = ErrorType<HttpValidationProblemDetails | ProblemDetails>,
+    TContext = unknown>(options?: { mutation?:UseMutationOptions<Awaited<ReturnType<typeof recover>>, TError,RecoverMutationVariables, TContext>, request?: SecondParameter<typeof apiFetch>}
+ , queryClient?: QueryClient): UseMutationResult<
+        Awaited<ReturnType<typeof recover>>,
+        TError,
+        RecoverMutationVariables,
+        TContext
+      > => {
+      return useMutation(getRecoverMutationOptions(options), queryClient);
+    }
+    export const getChangePasswordUrl = () => {
+
+
+
+
+  return `/api/account/password`
+}
+
+/**
+ * @summary Changes the password and signs out the other browsers; 403 when the current password is wrong
+ */
+export const changePassword = async (changePasswordRequest: ChangePasswordRequest, options?: Parameters<typeof apiFetch>[1]): Promise<void> => {
+
+  return apiFetch<void>(getChangePasswordUrl(),
+  {
+    ...options,
+    method: 'POST',
+    headers: getHeaders({ 'Content-Type': 'application/json' }, options?.headers),
+    body: JSON.stringify(changePasswordRequest)
+  }
+);}
+
+
+
+
+
+export const getChangePasswordMutationKey = () => ['changePassword'] as const;
+
+export const getChangePasswordMutationOptions = <TError = ErrorType<HttpValidationProblemDetails | ProblemDetails>,
+    TContext = unknown>(options?: { mutation?:UseMutationOptions<Awaited<ReturnType<typeof changePassword>>, TError,ChangePasswordMutationVariables, TContext>, request?: SecondParameter<typeof apiFetch>}
+): UseMutationOptions<Awaited<ReturnType<typeof changePassword>>, TError,ChangePasswordMutationVariables, TContext> => {
+
+const mutationKey = getChangePasswordMutationKey();
+const {mutation: mutationOptions, request: requestOptions} = options ?
+      options.mutation && 'mutationKey' in options.mutation && options.mutation.mutationKey ?
+      options
+      : {...options, mutation: {...options.mutation, mutationKey}}
+      : {mutation: { mutationKey, }, request: undefined};
+
+
+
+
+      const mutationFn: MutationFunction<Awaited<ReturnType<typeof changePassword>>, ChangePasswordMutationVariables> = (props) => {
+          const {data} = props ?? {};
+
+          return  changePassword(data,requestOptions)
+        }
+
+
+
+
+
+
+  return  { mutationFn, ...mutationOptions }}
+
+    export type ChangePasswordMutationResult = NonNullable<Awaited<ReturnType<typeof changePassword>>>
+    export type ChangePasswordMutationBody = ChangePasswordRequest
+    export type ChangePasswordMutationError = ErrorType<HttpValidationProblemDetails | ProblemDetails>
+    export type ChangePasswordMutationVariables = {data: ChangePasswordRequest}
+
+    /** @summary Changes the password and signs out the other browsers; 403 when the current password is wrong */
+export const useChangePassword = <TError = ErrorType<HttpValidationProblemDetails | ProblemDetails>,
+    TContext = unknown>(options?: { mutation?:UseMutationOptions<Awaited<ReturnType<typeof changePassword>>, TError,ChangePasswordMutationVariables, TContext>, request?: SecondParameter<typeof apiFetch>}
+ , queryClient?: QueryClient): UseMutationResult<
+        Awaited<ReturnType<typeof changePassword>>,
+        TError,
+        ChangePasswordMutationVariables,
+        TContext
+      > => {
+      return useMutation(getChangePasswordMutationOptions(options), queryClient);
+    }
+    export const getNewRecoveryCodeUrl = () => {
+
+
+
+
+  return `/api/account/recovery-code`
+}
+
+/**
+ * @summary Replaces the recovery code; 403 when the password is wrong
+ */
+export const newRecoveryCode = async (newRecoveryCodeRequest: NewRecoveryCodeRequest, options?: Parameters<typeof apiFetch>[1]): Promise<RecoveryCodeResponse> => {
+
+  return apiFetch<RecoveryCodeResponse>(getNewRecoveryCodeUrl(),
+  {
+    ...options,
+    method: 'POST',
+    headers: getHeaders({ 'Content-Type': 'application/json' }, options?.headers),
+    body: JSON.stringify(newRecoveryCodeRequest)
+  }
+);}
+
+
+
+
+
+export const getNewRecoveryCodeMutationKey = () => ['newRecoveryCode'] as const;
+
+export const getNewRecoveryCodeMutationOptions = <TError = ErrorType<ProblemDetails>,
+    TContext = unknown>(options?: { mutation?:UseMutationOptions<Awaited<ReturnType<typeof newRecoveryCode>>, TError,NewRecoveryCodeMutationVariables, TContext>, request?: SecondParameter<typeof apiFetch>}
+): UseMutationOptions<Awaited<ReturnType<typeof newRecoveryCode>>, TError,NewRecoveryCodeMutationVariables, TContext> => {
+
+const mutationKey = getNewRecoveryCodeMutationKey();
+const {mutation: mutationOptions, request: requestOptions} = options ?
+      options.mutation && 'mutationKey' in options.mutation && options.mutation.mutationKey ?
+      options
+      : {...options, mutation: {...options.mutation, mutationKey}}
+      : {mutation: { mutationKey, }, request: undefined};
+
+
+
+
+      const mutationFn: MutationFunction<Awaited<ReturnType<typeof newRecoveryCode>>, NewRecoveryCodeMutationVariables> = (props) => {
+          const {data} = props ?? {};
+
+          return  newRecoveryCode(data,requestOptions)
+        }
+
+
+
+
+
+
+  return  { mutationFn, ...mutationOptions }}
+
+    export type NewRecoveryCodeMutationResult = NonNullable<Awaited<ReturnType<typeof newRecoveryCode>>>
+    export type NewRecoveryCodeMutationBody = NewRecoveryCodeRequest
+    export type NewRecoveryCodeMutationError = ErrorType<ProblemDetails>
+    export type NewRecoveryCodeMutationVariables = {data: NewRecoveryCodeRequest}
+
+    /** @summary Replaces the recovery code; 403 when the password is wrong */
+export const useNewRecoveryCode = <TError = ErrorType<ProblemDetails>,
+    TContext = unknown>(options?: { mutation?:UseMutationOptions<Awaited<ReturnType<typeof newRecoveryCode>>, TError,NewRecoveryCodeMutationVariables, TContext>, request?: SecondParameter<typeof apiFetch>}
+ , queryClient?: QueryClient): UseMutationResult<
+        Awaited<ReturnType<typeof newRecoveryCode>>,
+        TError,
+        NewRecoveryCodeMutationVariables,
+        TContext
+      > => {
+      return useMutation(getNewRecoveryCodeMutationOptions(options), queryClient);
+    }
+    export const getSignInUrl = () => {
+
+
+
+
+  return `/api/account/login`
+}
+
+/**
+ * @summary Signs in with a login and a password; 401 when they do not match
+ */
+export const signIn = async (passwordSignInRequest: PasswordSignInRequest, options?: Parameters<typeof apiFetch>[1]): Promise<void> => {
+
+  return apiFetch<void>(getSignInUrl(),
+  {
+    ...options,
+    method: 'POST',
+    headers: getHeaders({ 'Content-Type': 'application/json' }, options?.headers),
+    body: JSON.stringify(passwordSignInRequest)
+  }
+);}
+
+
+
+
+
+export const getSignInMutationKey = () => ['signIn'] as const;
+
+export const getSignInMutationOptions = <TError = ErrorType<ProblemDetails>,
+    TContext = unknown>(options?: { mutation?:UseMutationOptions<Awaited<ReturnType<typeof signIn>>, TError,SignInMutationVariables, TContext>, request?: SecondParameter<typeof apiFetch>}
+): UseMutationOptions<Awaited<ReturnType<typeof signIn>>, TError,SignInMutationVariables, TContext> => {
+
+const mutationKey = getSignInMutationKey();
+const {mutation: mutationOptions, request: requestOptions} = options ?
+      options.mutation && 'mutationKey' in options.mutation && options.mutation.mutationKey ?
+      options
+      : {...options, mutation: {...options.mutation, mutationKey}}
+      : {mutation: { mutationKey, }, request: undefined};
+
+
+
+
+      const mutationFn: MutationFunction<Awaited<ReturnType<typeof signIn>>, SignInMutationVariables> = (props) => {
+          const {data} = props ?? {};
+
+          return  signIn(data,requestOptions)
+        }
+
+
+
+
+
+
+  return  { mutationFn, ...mutationOptions }}
+
+    export type SignInMutationResult = NonNullable<Awaited<ReturnType<typeof signIn>>>
+    export type SignInMutationBody = PasswordSignInRequest
+    export type SignInMutationError = ErrorType<ProblemDetails>
+    export type SignInMutationVariables = {data: PasswordSignInRequest}
+
+    /** @summary Signs in with a login and a password; 401 when they do not match */
+export const useSignIn = <TError = ErrorType<ProblemDetails>,
+    TContext = unknown>(options?: { mutation?:UseMutationOptions<Awaited<ReturnType<typeof signIn>>, TError,SignInMutationVariables, TContext>, request?: SecondParameter<typeof apiFetch>}
+ , queryClient?: QueryClient): UseMutationResult<
+        Awaited<ReturnType<typeof signIn>>,
+        TError,
+        SignInMutationVariables,
+        TContext
+      > => {
+      return useMutation(getSignInMutationOptions(options), queryClient);
     }
     export const getLogoutUrl = () => {
 

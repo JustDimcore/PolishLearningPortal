@@ -11,6 +11,7 @@ const signedIn: AccountStatus = {
   name: 'Anna',
   provider: 'google',
   providers: [{ id: 'google', name: 'Google' }],
+  passwords: true,
 }
 
 /** Answers GET /api/account with the status; records the other calls and answers them 204. */
@@ -49,6 +50,17 @@ describe('AccountPage', () => {
 
     expect(await screen.findByText('Anna')).toBeInTheDocument()
     expect(screen.getByText(format(t.account.viaProvider, { provider: 'Google' }))).toBeInTheDocument()
+    expect(screen.queryByRole('button', { name: t.account.changePasswordToggle })).not.toBeInTheDocument()
+  })
+
+  it('names the login and password as the way to sign in', async () => {
+    stubAccount({ ...signedIn, provider: 'password' })
+
+    renderAccount()
+
+    expect(await screen.findByText(format(t.account.viaProvider, { provider: t.account.passwordProvider }))).toBeInTheDocument()
+    expect(screen.getByRole('button', { name: t.account.changePasswordToggle })).toBeInTheDocument()
+    expect(screen.getByRole('button', { name: t.account.newCodeToggle })).toBeInTheDocument()
   })
 
   it('sends an anonymous visitor to the login page', async () => {

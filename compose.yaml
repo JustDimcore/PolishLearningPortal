@@ -22,7 +22,7 @@ services:
       aspire-dashboard:
         condition: service_started
 
-  # Reviews of answers only: no user data is stored on the server yet.
+  # Reviews of answers and accounts.
   postgres:
     image: postgres:17-alpine
     environment:

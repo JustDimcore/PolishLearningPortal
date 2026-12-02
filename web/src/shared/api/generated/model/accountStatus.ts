@@ -13,4 +13,5 @@ export interface AccountStatus {
   /** @nullable */
   provider: string | null;
   providers: SignInProvider[];
+  passwords: boolean;
 }

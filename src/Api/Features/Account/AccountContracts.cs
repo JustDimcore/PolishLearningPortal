@@ -7,7 +7,8 @@ public sealed record SignInProvider(string Id, string Name);
 
 /// <summary>Who is looking at the site and how they can sign in.</summary>
 /// <param name="SignedIn">Whether the request carries a valid sign-in cookie.</param>
-/// <param name="Name">The display name from the provider's token; lives in the cookie only, never stored.</param>
-/// <param name="Provider">The provider the user signed in with.</param>
-/// <param name="Providers">Configured sign-in providers; empty before any registration exists.</param>
-public sealed record AccountStatus(bool SignedIn, string? Name, string? Provider, IReadOnlyList<SignInProvider> Providers);
+/// <param name="Name">The display name: from the provider's token (never stored) or chosen at registration.</param>
+/// <param name="Provider">The provider the user signed in with; "password" for a login and password.</param>
+/// <param name="Providers">Configured providers that sign in on their own site.</param>
+/// <param name="Passwords">Whether a login and password can be registered and used here.</param>
+public sealed record AccountStatus(bool SignedIn, string? Name, string? Provider, IReadOnlyList<SignInProvider> Providers, bool Passwords);

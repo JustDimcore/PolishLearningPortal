@@ -76,6 +76,7 @@ describe('AppLayout', () => {
       name: null,
       provider: null,
       providers: [{ id: 'google', name: 'Google' }],
+      passwords: false,
       ...overrides,
     })
 
@@ -104,7 +105,15 @@ describe('AppLayout', () => {
       expect(await screen.findByRole('link', { name: t.account.accountFallback })).toHaveAttribute('href', '/account')
     })
 
-    it('shows nothing when no provider is configured', async () => {
+    it('offers sign-in when only passwords are on', async () => {
+      stubApi({ '/api/version': version, '/api/account': status({ providers: [], passwords: true }) })
+
+      renderAt('/lessons')
+
+      expect(await screen.findByRole('link', { name: t.account.signIn })).toHaveAttribute('href', '/login')
+    })
+
+    it('shows nothing when no way to sign in is configured', async () => {
       stubApi({ '/api/version': version, '/api/account': status({ providers: [] }) })
 
       renderAt('/lessons')

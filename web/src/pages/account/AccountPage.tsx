@@ -1,13 +1,14 @@
 import { useQueryClient } from '@tanstack/react-query'
 import { useId, useState } from 'react'
 import { Link, Navigate, useNavigate } from 'react-router'
+import { ChangePassword, NewRecoveryCode } from '../../features/account/PasswordSettings.tsx'
 import { format, t } from '../../i18n/index.ts'
 import { getGetAccountQueryKey, useDeleteAccount, useGetAccount, useLogout } from '../../shared/api/generated/account/account.ts'
 
 const primary = 'btn-pen font-bold'
 const quiet = 'btn-quiet'
 
-/** Who is signed in, sign-out, and account deletion behind an inline confirmation. */
+/** Who is signed in, sign-out, the password and its recovery code, and account deletion behind an inline confirmation. */
 export function AccountPage() {
   const account = useGetAccount()
   const queryClient = useQueryClient()
@@ -26,7 +27,10 @@ export function AccountPage() {
   if (account.data && !account.data.signedIn) return <Navigate to="/login" replace />
 
   const status = account.data
-  const provider = status?.providers.find((p) => p.id === status.provider)?.name ?? status?.provider
+  const provider =
+    status?.provider === 'password'
+      ? t.account.passwordProvider
+      : (status?.providers.find((p) => p.id === status.provider)?.name ?? status?.provider)
 
   return (
     <main className="mx-auto flex max-w-[880px] flex-col gap-14 px-4 pt-10 pb-18 md:px-10">
@@ -61,6 +65,13 @@ export function AccountPage() {
               </p>
             )}
           </section>
+
+          {status.provider === 'password' && status.passwords && (
+            <>
+              <ChangePassword />
+              <NewRecoveryCode />
+            </>
+          )}
 
           <section aria-labelledby="account-delete">
             <h2 id="account-delete" className="kicker mt-0 mb-3">

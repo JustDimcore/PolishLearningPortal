@@ -20,6 +20,8 @@ public class ApiFactory : WebApplicationFactory<Program>
         builder.UseSetting($"{ClaudeOptions.Section}:{nameof(ClaudeOptions.UseFake)}", "true");
         builder.UseSetting($"{ClaudeOptions.Section}:{nameof(ClaudeOptions.Mode)}", Mode.ToString());
         builder.UseSetting("Auth:DevLogin", "true");
+        builder.UseSetting("Auth:Passwords", "true");
+        builder.UseSetting("RateLimits:CredentialsPerMinute", "10000");
         builder.UseSetting("RateLimits:AnswersPerMinute", AnswersPerMinute.ToString(System.Globalization.CultureInfo.InvariantCulture));
     }
 

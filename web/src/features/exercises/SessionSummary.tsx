@@ -1,5 +1,6 @@
 import { Link, useLocation } from 'react-router'
 import { format, t } from '../../i18n/index.ts'
+import { canSignIn } from '../account/canSignIn.ts'
 import { useGetAccount } from '../../shared/api/generated/account/account.ts'
 import type { LessonLink } from '../../shared/api/generated/model'
 import type { PracticeSession } from '../../shared/storage/db.ts'
@@ -123,7 +124,7 @@ export function SessionSummary({ session, lessonTitle, nextLesson, onRepeat, onR
           )}
         </section>
 
-        {account && !account.signedIn && account.providers.length > 0 && (
+        {account && !account.signedIn && canSignIn(account) && (
           <p className="m-0 text-[15px] text-muted">
             <span aria-hidden="true" className="font-sans">↳ </span>
             {t.account.summaryNote}{' '}

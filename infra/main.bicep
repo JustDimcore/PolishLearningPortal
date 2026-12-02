@@ -26,6 +26,9 @@ param googleClientId string = ''
 @description('Application (client) id of the Microsoft Entra app registration; empty turns Microsoft sign-in off.')
 param microsoftClientId string = ''
 
+@description('Registration and sign-in with a login and a password.')
+param passwordSignIn bool = false
+
 var suffix = uniqueString(resourceGroup().id)
 var databaseName = 'polish_app'
 
@@ -188,6 +191,7 @@ resource app 'Microsoft.App/containerApps@2024-03-01' = {
             { name: 'ASPNETCORE_FORWARDEDHEADERS_ENABLED', value: 'true' }
             { name: 'Auth__Google__ClientId', value: googleClientId }
             { name: 'Auth__Microsoft__ClientId', value: microsoftClientId }
+            { name: 'Auth__Passwords', value: string(passwordSignIn) }
           ]
           probes: [
             {
