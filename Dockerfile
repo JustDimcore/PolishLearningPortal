@@ -32,7 +32,21 @@ RUN curl -fsSL https://claude.ai/install.sh -o /tmp/install.sh \
     && cp "$(readlink -f /root/.local/bin/claude)" /usr/local/bin/claude \
     && /usr/local/bin/claude --version
 
-# --- 4. Runtime ---
+# --- 4a. Hosted site: Claude never runs there (Claude:Mode=Offline), so no CLI and a chiseled runtime ---
+# A smaller image means a faster cold start after scaling to zero. "-extra" keeps ICU and time zones,
+# so text handling is the same as in the full image. Chiseled images have no shell and run as non-root.
+# Build: docker build --target site .
+FROM mcr.microsoft.com/dotnet/aspnet:10.0-noble-chiseled-extra AS site
+WORKDIR /app
+# The base image already listens on 8080 (HTTP_PORTS).
+ENV ASPNETCORE_ENVIRONMENT=Production \
+    Claude__Mode=Offline
+EXPOSE 8080
+COPY --from=api /app ./
+USER $APP_UID
+ENTRYPOINT ["dotnet", "Api.dll"]
+
+# --- 4b. Full runtime with the Claude CLI (default target: docker compose, local runs) ---
 FROM mcr.microsoft.com/dotnet/aspnet:10.0 AS final
 WORKDIR /app
 ENV ASPNETCORE_URLS=http://+:8080 \
