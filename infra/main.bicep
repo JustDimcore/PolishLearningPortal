@@ -168,7 +168,7 @@ resource app 'Microsoft.App/containerApps@2024-03-01' = {
             { name: 'Claude__Mode', value: 'Offline' }
             {
               name: 'ConnectionStrings__App'
-              value: 'Host=${postgres.properties.fullyQualifiedDomainName};Database=${databaseName};Username=${appIdentity.name};SSL Mode=Require'
+              value: 'Host=${postgres.properties.fullyQualifiedDomainName};Database=${databaseName};Username=${appIdentity.name};SSL Mode=Require;GSS Encryption Mode=Disable'
             }
             { name: 'Database__EntraAuth', value: 'true' }
             { name: 'AZURE_CLIENT_ID', value: appIdentity.properties.clientId }

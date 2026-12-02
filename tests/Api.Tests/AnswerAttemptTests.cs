@@ -36,6 +36,9 @@ public sealed class AnswerAttemptTests
     [Theory]
     [InlineData("sklepem", "sklepu", true)]
     [InlineData("kot", "kota", true)]
+    [InlineData("wodę", "wody", true)]       // another case of a short word
+    [InlineData("wodzie", "wody", true)]
+    [InlineData("kawy", "wody", false)]
     [InlineData("asdf", "sklepu", false)]
     public void Single_words_are_compared_by_their_beginning(string answer, string accepted, bool expected) =>
         Assert.Equal(expected, AnswerAttempt.IsAttempt(answer, [accepted]));

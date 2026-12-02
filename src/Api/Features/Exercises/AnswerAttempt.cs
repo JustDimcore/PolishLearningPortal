@@ -59,7 +59,7 @@ internal static class AnswerAttempt
             .Where(w => w.Length > 0)];
 
     /// <summary>
-    /// The same word, maybe with another ending: <c>kot</c> and <c>kota</c>, <c>mleko</c> and <c>mleka</c>.
+    /// The same word, maybe with another ending: <c>kot</c> and <c>kota</c>, <c>wody</c> and <c>wodę</c>.
     /// Short words (<c>w</c>, <c>do</c>) must be equal.
     /// </summary>
     private static bool SameWord(string a, string b)
@@ -70,7 +70,8 @@ internal static class AnswerAttempt
             return a == b;
         }
 
-        var length = Math.Min(StemLength, shorter);
+        // The last letter of the shorter word may be its ending (wody / wodę / wodzie): it is not compared.
+        var length = Math.Min(StemLength, shorter - 1);
         return a.AsSpan(0, length).SequenceEqual(b.AsSpan(0, length));
     }
 
