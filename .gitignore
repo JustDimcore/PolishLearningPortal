@@ -17,7 +17,7 @@ src/Api/wwwroot/
 .env
 .env.*
 !.env.example
-data/
+/data/
 
 # Claude Code: keep local settings out, commit agents
 .claude/settings.local.json
