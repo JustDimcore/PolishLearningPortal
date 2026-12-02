@@ -82,3 +82,36 @@ jobs:
           labels: ${{ steps.meta.outputs.labels }}
           cache-from: type=gha
           cache-to: type=gha,mode=max
+
+  # Rolls the container app to the image just pushed. Signs in to Azure through OIDC as the deploy identity
+  # from infra/main.bicep (no secrets: the ids are repository variables). Skipped until those are set.
+  deploy:
+    name: Deploy to Azure
+    needs: [image]
+    if: github.event_name == 'push' && vars.AZURE_CLIENT_ID != ''
+    runs-on: ubuntu-latest
+    environment:
+      name: production
+      url: ${{ steps.deploy.outputs.url }}
+    permissions:
+      contents: read
+      id-token: write
+    steps:
+      - uses: azure/login@v2
+        with:
+          client-id: ${{ vars.AZURE_CLIENT_ID }}
+          tenant-id: ${{ vars.AZURE_TENANT_ID }}
+          subscription-id: ${{ vars.AZURE_SUBSCRIPTION_ID }}
+      - id: deploy
+        env:
+          APP: ${{ vars.AZURE_CONTAINER_APP }}
+          GROUP: ${{ vars.AZURE_RESOURCE_GROUP }}
+        run: |
+          # The tag docker/metadata-action gives a commit (type=sha): sha-<first 7 characters>.
+          image="ghcr.io/${GITHUB_REPOSITORY,,}:sha-${GITHUB_SHA::7}"
+          fqdn=$(az containerapp update --name "$APP" --resource-group "$GROUP" --image "$image" \
+            --query properties.configuration.ingress.fqdn --output tsv)
+          echo "url=https://$fqdn" >> "$GITHUB_OUTPUT"
+      # The app scales to zero: the first request starts it and runs migrations, so allow a minute.
+      - name: Smoke test
+        run: curl --fail --silent --show-error --retry 12 --retry-delay 5 --retry-all-errors "${{ steps.deploy.outputs.url }}/health/ready"

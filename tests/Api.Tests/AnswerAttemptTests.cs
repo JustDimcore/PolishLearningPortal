@@ -2,7 +2,7 @@ using PolishApp.Api.Features.Exercises;
 
 namespace PolishApp.Api.Tests;
 
-public sealed class TranslationAttemptTests
+public sealed class AnswerAttemptTests
 {
     [Theory]
     [InlineData("Mleka nie mam")]           // another word order
@@ -12,7 +12,7 @@ public sealed class TranslationAttemptTests
     [InlineData("Nie mam mleka")]           // diacritics are compared loosely
     [InlineData("Nie mam kawy")]            // a wrong word, but clearly an attempt
     public void Attempts_go_on_to_review(string answer) =>
-        Assert.True(TranslationAttempt.IsAttempt(answer, ["Nie mam mleka."]));
+        Assert.True(AnswerAttempt.IsAttempt(answer, ["Nie mam mleka."]));
 
     [Theory]
     [InlineData("У меня нет молока")]       // Cyrillic
@@ -22,14 +22,21 @@ public sealed class TranslationAttemptTests
     [InlineData("12345")]
     [InlineData("...")]
     public void Garbage_is_not_an_attempt(string answer) =>
-        Assert.False(TranslationAttempt.IsAttempt(answer, ["Nie mam mleka."]));
+        Assert.False(AnswerAttempt.IsAttempt(answer, ["Nie mam mleka."]));
 
     [Fact]
     public void Any_reference_may_match() =>
-        Assert.True(TranslationAttempt.IsAttempt("Ja wychodzę z domu", ["Wychodzę z domu.", "Ja wychodzę z domu."]));
+        Assert.True(AnswerAttempt.IsAttempt("Ja wychodzę z domu", ["Wychodzę z domu.", "Ja wychodzę z domu."]));
 
     // idę = idę and dom ~ domu (an ending), but w ≠ do: short words must be equal.
     [Fact]
     public void Short_words_must_be_equal() =>
-        Assert.Equal(2.0 / 3, TranslationAttempt.Similarity("Idę w dom", "Idę do domu"), 2);
+        Assert.Equal(2.0 / 3, AnswerAttempt.Similarity("Idę w dom", "Idę do domu"), 2);
+
+    [Theory]
+    [InlineData("sklepem", "sklepu", true)]
+    [InlineData("kot", "kota", true)]
+    [InlineData("asdf", "sklepu", false)]
+    public void Single_words_are_compared_by_their_beginning(string answer, string accepted, bool expected) =>
+        Assert.Equal(expected, AnswerAttempt.IsAttempt(answer, [accepted]));
 }

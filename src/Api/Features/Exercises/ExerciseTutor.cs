@@ -49,6 +49,17 @@ internal sealed partial class ExerciseTutor(
             return result;
         }
 
+        // Garbage in a wrong gap is not worth a review: it is not queued and gets no details.
+        var accepted = bank.Accepted(id);
+        for (var i = 0; i < result.Answers.Count; i++)
+        {
+            if (result.Answers[i].Verdict == Verdict.Wrong && !AnswerAttempt.IsAttempt(answers[i], accepted[i]))
+            {
+                LogNotAnAttempt(id);
+                return result;
+            }
+        }
+
         var version = bank.Version(id);
         var review = await reviews.FindAsync(id, AnswerReview.KeyOf(answers), cancellationToken);
         if (review?.FreshResult(version) is { } done)
@@ -74,7 +85,7 @@ internal sealed partial class ExerciseTutor(
         }
 
         var references = bank.References(id);
-        if (!TranslationAttempt.IsAttempt(answer, references))
+        if (!AnswerAttempt.IsAttempt(answer, references))
         {
             LogNotAnAttempt(id);
             return byBank;
@@ -172,7 +183,7 @@ internal sealed partial class ExerciseTutor(
         return errors.Count == 0 ? spans : [new InlineSpan(flat, [])];
     }
 
-    [LoggerMessage(Level = LogLevel.Information, Message = "Translation for {ExerciseId} is not an attempt; marked wrong without review")]
+    [LoggerMessage(Level = LogLevel.Information, Message = "Answer for {ExerciseId} is not an attempt; marked wrong without review")]
     private partial void LogNotAnAttempt(string exerciseId);
 
     [LoggerMessage(Level = LogLevel.Warning, Message = "Claude failed to judge a translation for {ExerciseId} ({Failure}); queued instead")]

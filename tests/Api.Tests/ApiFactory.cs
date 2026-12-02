@@ -11,10 +11,14 @@ public class ApiFactory : WebApplicationFactory<Program>
 {
     protected virtual ClaudeMode Mode => ClaudeMode.Live;
 
+    /// <summary>Tests check many answers from one address, so the limit is practically off.</summary>
+    protected virtual int AnswersPerMinute => 10000;
+
     protected override void ConfigureWebHost(IWebHostBuilder builder)
     {
         builder.UseSetting($"{ClaudeOptions.Section}:{nameof(ClaudeOptions.UseFake)}", "true");
         builder.UseSetting($"{ClaudeOptions.Section}:{nameof(ClaudeOptions.Mode)}", Mode.ToString());
+        builder.UseSetting("RateLimits:AnswersPerMinute", AnswersPerMinute.ToString(System.Globalization.CultureInfo.InvariantCulture));
     }
 
     /// <summary>The fake client; only in <see cref="ClaudeMode.Live"/>.</summary>
@@ -27,4 +31,10 @@ public class ApiFactory : WebApplicationFactory<Program>
 public sealed class OfflineApiFactory : ApiFactory
 {
     protected override ClaudeMode Mode => ClaudeMode.Offline;
+}
+
+/// <summary>The API with a tiny answers limit, to test the rate limiter itself.</summary>
+public sealed class RateLimitedApiFactory : ApiFactory
+{
+    protected override int AnswersPerMinute => 2;
 }

@@ -1,7 +1,9 @@
 using System.Net.ServerSentEvents;
 using System.Runtime.CompilerServices;
+using System.Threading.RateLimiting;
 using Microsoft.AspNetCore.Http.HttpResults;
 using Microsoft.AspNetCore.Mvc;
+using Microsoft.AspNetCore.RateLimiting;
 using PolishApp.Api.Features.Claude;
 using PolishApp.Api.Features.Content;
 using PolishApp.Api.Features.Lessons;
@@ -11,6 +13,9 @@ namespace PolishApp.Api.Features.Exercises;
 
 internal static class ExercisesEndpoints
 {
+    /// <summary>Per-IP limit on the endpoints that check or explain answers (the ones that fill the review queue).</summary>
+    private const string AnswersRateLimit = "answers";
+
     public static IServiceCollection AddExercises(this IServiceCollection services, IConfiguration configuration)
     {
         services.AddSingleton(sp => ExerciseBank.Load(ContentPaths.Root(configuration), sp.GetRequiredService<LessonCatalog>()));
@@ -23,6 +28,28 @@ internal static class ExercisesEndpoints
         {
             services.AddSingleton<IAnswerReviews, InMemoryAnswerReviews>();
         }
+
+        services.AddRateLimiter(options =>
+        {
+            options.RejectionStatusCode = StatusCodes.Status429TooManyRequests;
+            options.AddPolicy(AnswersRateLimit, context => RateLimitPartition.GetFixedWindowLimiter(
+                context.Connection.RemoteIpAddress?.ToString() ?? "unknown",
+                _ => new FixedWindowRateLimiterOptions
+                {
+                    PermitLimit = configuration.GetValue("RateLimits:AnswersPerMinute", 60),
+                    Window = TimeSpan.FromMinutes(1),
+                    QueueLimit = 0,
+                }));
+            options.OnRejected = async (context, _) =>
+            {
+                context.HttpContext.Response.StatusCode = StatusCodes.Status429TooManyRequests;
+                await context.HttpContext.RequestServices.GetRequiredService<IProblemDetailsService>().WriteAsync(new ProblemDetailsContext
+                {
+                    HttpContext = context.HttpContext,
+                    ProblemDetails = new ProblemDetails { Status = StatusCodes.Status429TooManyRequests, Title = "Too many requests" },
+                });
+            };
+        });
 
         services.AddSingleton<IFakeClaudeAnswers, ExerciseFakeAnswers>();
         return services;
@@ -73,7 +100,9 @@ internal static class ExercisesEndpoints
             .WithName("CheckAnswer")
             .WithSummary("Check answers: closed formats by the bank, with details of the answer when known; translations unlike the references are judged by Claude (at once on a local run, later on the site). An empty list means \"I don't know\"")
             .ProducesProblem(StatusCodes.Status400BadRequest)
-            .ProducesProblem(StatusCodes.Status404NotFound);
+            .ProducesProblem(StatusCodes.Status404NotFound)
+            .ProducesProblem(StatusCodes.Status429TooManyRequests)
+            .RequireRateLimiting(AnswersRateLimit);
 
         exercises.MapGet("/{id}/explanation", Results<ServerSentEventsResult<string>, ProblemHttpResult> (
                 string id, [FromQuery(Name = "answer")] string[]? answers, ExerciseBank bank, ExerciseTutor tutor, CancellationToken cancellationToken) =>
@@ -94,7 +123,9 @@ internal static class ExercisesEndpoints
             .WithName("ExplainExercise")
             .WithSummary("\"Explain more\" (local runs only): details of a wrong answer streamed as server-sent events ('start', text chunks, then 'done' or 'error'); stored as the answer's review, which later requests replay")
             .ProducesProblem(StatusCodes.Status400BadRequest)
-            .ProducesProblem(StatusCodes.Status404NotFound);
+            .ProducesProblem(StatusCodes.Status404NotFound)
+            .ProducesProblem(StatusCodes.Status429TooManyRequests)
+            .RequireRateLimiting(AnswersRateLimit);
 
         return routes;
     }

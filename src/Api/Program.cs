@@ -42,6 +42,7 @@ try
     app.UseExceptionHandler();
     app.UseStatusCodePages();
     app.UseSerilogRequestLogging();
+    app.UseRateLimiter();
 
     if (app.Environment.IsDevelopment())
     {

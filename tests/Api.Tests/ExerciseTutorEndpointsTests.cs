@@ -130,6 +130,17 @@ public sealed class ExerciseTutorEndpointsTests : IClassFixture<ApiFactory>, IDi
     }
 
     [Fact]
+    public async Task A_garbage_answer_in_a_closed_exercise_is_wrong_and_never_queued()
+    {
+        var result = await Check("dop-02", "asdf");
+
+        Assert.Equal(Verdict.Wrong, result.Verdict);
+        Assert.False(result.CanExplain);
+        Assert.Null(result.Details);
+        Assert.Null(await Review("dop-02", "asdf"));
+    }
+
+    [Fact]
     public async Task Explain_more_stores_the_details_which_later_checks_show()
     {
         _factory.Claude.StreamText = "Instrumental, not *genitive*.";
@@ -230,12 +241,12 @@ public sealed class OfflineExerciseTutorTests(OfflineApiFactory factory) : IClas
     public async Task A_review_of_an_older_exercise_version_is_ignored_and_requeued()
     {
         var token = TestContext.Current.CancellationToken;
-        await factory.Reviews.SaveAsync("dop-02", ["xyz"], new ReviewResult(null, null, "Old details.", "outdated", "p1"), token);
+        await factory.Reviews.SaveAsync("dop-03", ["czasem"], new ReviewResult(null, null, "Old details.", "outdated", "p1"), token);
 
-        var result = await Check("dop-02", "xyz");
+        var result = await Check("dop-03", "czasem");
 
         Assert.Null(result.Details);
-        var review = await factory.Reviews.FindAsync("dop-02", AnswerReview.KeyOf(["xyz"]), token);
+        var review = await factory.Reviews.FindAsync("dop-03", AnswerReview.KeyOf(["czasem"]), token);
         Assert.Equal(ReviewStatus.Pending, review!.Status);
     }
 
@@ -247,5 +258,28 @@ public sealed class OfflineExerciseTutorTests(OfflineApiFactory factory) : IClas
 
         Assert.False(result.CanExplain);
         Assert.Contains("event: error\ndata: Disabled", body, StringComparison.Ordinal);
+    }
+}
+
+/// <summary>The per-IP limit on checking answers.</summary>
+public sealed class AnswersRateLimitTests(RateLimitedApiFactory factory) : IClassFixture<RateLimitedApiFactory>
+{
+    private static readonly JsonSerializerOptions Json = new(JsonSerializerDefaults.Web);
+
+    [Fact]
+    public async Task Requests_over_the_limit_get_a_429_problem()
+    {
+        var client = factory.CreateClient();
+        var token = TestContext.Current.CancellationToken;
+        HttpResponseMessage? last = null;
+        for (var i = 0; i < 3; i++)
+        {
+            last = await client.PostAsJsonAsync("/api/exercises/dop-01/check", new CheckRequest(["sklepu"]), Json, token);
+        }
+
+        Assert.Equal(HttpStatusCode.TooManyRequests, last!.StatusCode);
+        var problem = await last.Content.ReadFromJsonAsync<JsonElement>(Json, token);
+        Assert.Equal(429, problem.GetProperty("status").GetInt32());
+        Assert.Equal("Too many requests", problem.GetProperty("title").GetString());
     }
 }

@@ -66,6 +66,9 @@ internal sealed class ExerciseBank
     /// <summary>A fingerprint of the exercise (task, answers, explanation): a review written for another one is outdated.</summary>
     public string Version(string id) => _byId[id].Version;
 
+    /// <summary>The accepted answers of each gap, in order.</summary>
+    public IReadOnlyList<IReadOnlyList<string>> Accepted(string id) => _byId[id].Accepted;
+
     /// <summary>The reference translations of a translation exercise; empty for other types.</summary>
     public IReadOnlyList<string> References(string id) =>
         _byId[id] is { View: TranslationExercise } definition ? definition.Accepted[0] : [];
