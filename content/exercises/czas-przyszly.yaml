@@ -1,0 +1,526 @@
+lesson: czas-przyszly
+exercises:
+  - id: cf-01
+    type: fill-gap
+    instruction: Вставьте глагол в нужной форме
+    sentence: Wieczorem ___ oglądać film.
+    base: być
+    answers: [będę]
+    translation: Вечером я буду смотреть фильм.
+    explanation: "Будущее — форма *być* и инфинитив. «Я буду» — *będ{ę}*."
+    mistakes:
+      - answer: "jestem"
+        explanation: "*jestem* — настоящее время, «я есть». «Я буду» — *będ{ę}*."
+      - answer: "będą"
+        explanation: "*będ{ą}* — «они будут». «Я буду» — *będ{ę}*."
+      - answer: "budę"
+        explanation: "Русское «буду» подсказывает *u*. По-польски здесь ę: *będ{ę}*."
+
+  - id: cf-02
+    type: fill-gap
+    instruction: Вставьте глагол в нужной форме
+    sentence: Co ___ robić w niedzielę?
+    base: być
+    answers: [będziesz]
+    translation: Что ты будешь делать в воскресенье?
+    explanation: "«Ты будешь» — *będzi{esz}*. Основа меняется: *będę*, но *będziesz*."
+    mistakes:
+      - answer: "będesz"
+        explanation: "Окончание верное, ошибка в основе. Как *idę — idziesz*, так и *będę — będzi{esz}*."
+      - answer: "będzie"
+        explanation: "*będzi{e}* — «он или она будет». «Ты будешь» — *będzi{esz}*."
+      - answer: "będą"
+        explanation: "*będ{ą}* — «они будут». «Ты будешь» — *będzi{esz}*."
+
+  - id: cf-03
+    type: fill-gap
+    instruction: Вставьте глагол в нужной форме
+    sentence: W sobotę ___ sprzątać mieszkanie.
+    base: być
+    answers: [będziemy]
+    translation: В субботу мы будем убирать квартиру.
+    explanation: "«Мы будем» — *będzi{emy}*."
+    mistakes:
+      - answer: "będemy"
+        explanation: "Окончание верное, ошибка в основе: *będzi{emy}*."
+      - answer: "będziem"
+        explanation: "Не хватает -y: «мы будем» — *będzi{emy}*."
+      - answer: "jesteśmy"
+        explanation: "*jesteśmy* — настоящее время. «Мы будем» — *będzi{emy}*."
+
+  - id: cf-04
+    type: fill-gap
+    instruction: Вставьте глагол в нужной форме
+    sentence: Dzieci, ___ dzisiaj rysować?
+    base: być
+    answers: [będziecie]
+    translation: Дети, вы сегодня будете рисовать?
+    explanation: "К нескольким людям обращаются на *wy*: *będzi{ecie}*."
+    mistakes:
+      - answer: "będą"
+        explanation: "*będ{ą}* — «они будут». К детям здесь обращаются, «вы будете»: *będzi{ecie}*."
+      - answer: "będziesz"
+        explanation: "*będzi{esz}* — «ты будешь». Детей несколько: *będzi{ecie}*."
+      - answer: "będecie"
+        explanation: "Окончание верное, ошибка в основе: *będzi{ecie}*."
+
+  - id: cf-05
+    type: fill-gap
+    instruction: Вставьте глагол в нужной форме
+    sentence: Babcia i dziadek ___ czekać na autobus.
+    base: być
+    answers: [będą]
+    translation: Бабушка и дедушка будут ждать автобус.
+    explanation: "Бабушка и дедушка — это *oni*: *będ{ą}*."
+    mistakes:
+      - answer: "będę"
+        explanation: "*będ{ę}* — «я буду». «Они будут» — *będ{ą}*."
+      - answer: "będzie"
+        explanation: "*będzi{e}* — об одном человеке. Бабушка и дедушка — это *oni*: *będ{ą}*."
+      - answer: "będzią"
+        explanation: "Окончание верное, ошибка в основе. Как *idą*, а не «idzią», так и *będ{ą}*."
+
+  - id: cf-06
+    type: fill-gap
+    instruction: Вставьте глагол в нужной форме
+    sentence: W poniedziałek będę ___.
+    base: pracować
+    answers: [pracować, pracował, pracowała]
+    translation: В понедельник я буду работать.
+    explanation: "После *będę* — инфинитив *pracować* или форма на -ł: *pracowa{ł}* говорит мужчина, *pracowa{ła}* — женщина."
+    mistakes:
+      - answer: "pracuję"
+        explanation: "*pracuję* — «я работаю». Лицо уже показывает *będę*, дальше — *pracować* или форма на -ł."
+      - answer: "pracowałem"
+        explanation: "Личное окончание -em здесь лишнее: лицо уже показывает *będę*. Мужчина говорит *będę pracowa{ł}*."
+      - answer: "pracowałam"
+        explanation: "Личное окончание -m здесь лишнее: лицо уже показывает *będę*. Женщина говорит *będę pracowa{ła}*."
+
+  - id: cf-07
+    type: fill-gap
+    instruction: Вставьте глагол в форме на -ł
+    sentence: Rano będę ___ muzyki.
+    base: słuchać
+    answers: [słuchała]
+    translation: Утром я буду слушать музыку. (говорит женщина)
+    explanation: "Форма на -ł показывает род, но личного окончания не получает. Говорит женщина: *słucha{ła}*."
+    mistakes:
+      - answer: "słuchałam"
+        explanation: "Личное окончание -m здесь лишнее: лицо уже показывает *będę*. Нужно *słucha{ła}*."
+      - answer: "słuchał"
+        explanation: "*słucha{ł}* говорит мужчина. Женщина говорит *będę słucha{ła}*."
+      - answer: "słuchać"
+        verdict: almost
+        explanation: "*Będę słuchać* — тоже верно. Но в этом задании нужна форма на -ł: *słucha{ła}*."
+
+  - id: cf-08
+    type: fill-gap
+    instruction: Вставьте глагол в форме на -ł
+    sentence: Anna i Ewa będą ___ w piłkę.
+    base: grać
+    answers: [grały]
+    translation: Анна и Ева будут играть в футбол.
+    explanation: "Анна и Ева — только женщины, поэтому *gra{ły}*. Лицо показывает *będą*."
+    mistakes:
+      - answer: "grali"
+        explanation: "*gra{li}* — если в группе есть мужчина. Анна и Ева — женщины: *gra{ły}*."
+      - answer: "grała"
+        explanation: "*gra{ła}* — об одной женщине. Анна и Ева — это *one*: *gra{ły}*."
+      - answer: "grać"
+        verdict: almost
+        explanation: "*Będą grać* — тоже верно. Но в этом задании нужна форма на -ł: *gra{ły}*."
+
+  - id: cf-09
+    type: fill-gap
+    instruction: Вставьте глагол в форме на -ł
+    sentence: W niedzielę będę ___ długo spać.
+    base: móc
+    answers: [mógł]
+    translation: В воскресенье я смогу долго спать. (говорит мужчина)
+    explanation: "С *móc* после *będę* обычно берут форму на -ł. Мужчина говорит *będę móg{ł}*."
+    mistakes:
+      - answer: "móc"
+        verdict: almost
+        explanation: "«Będę móc» почти не говорят. Обычно — форма на -ł: *będę móg{ł}*."
+      - answer: "mogł"
+        explanation: "Форма почти верная, но в *mógł* пишется ó. В остальных формах на -ł — o: *mogła, mogli, mogły*."
+      - answer: "mogłem"
+        explanation: "Личное окончание -em здесь лишнее: лицо уже показывает *będę*. Нужно *móg{ł}*."
+      - answer: "mogła"
+        explanation: "*mog{ła}* говорит женщина. Мужчина говорит *będę móg{ł}*."
+      - answer: "mogę"
+        explanation: "*mogę* — «я могу». После *będę* нужна форма на -ł: *móg{ł}*."
+
+  - id: cf-10
+    type: fill-gap
+    instruction: Вставьте слово в нужной форме
+    sentence: W parku nie będzie ___.
+    base: koncert
+    answers: [koncertu]
+    translation: В парке не будет концерта.
+    explanation: "После *nie będzie* — родительный: *koncert{u}*. Окончание -u здесь запоминают вместе со словом."
+    mistakes:
+      - answer: "koncert"
+        explanation: "*koncert* — именительный: *Będzie koncert*. После *nie będzie* — родительный: *koncert{u}*."
+      - answer: "koncerta"
+        explanation: "Падеж верный, ошибка в окончании: у слова *koncert* оно -u, *koncert{u}*."
+      - answer: "koncertem"
+        explanation: "*koncertem* — творительный. После *nie będzie* — родительный: *koncert{u}*."
+
+  - id: cf-11
+    type: fill-gap
+    instruction: Вставьте слово в нужной форме
+    sentence: Kasia będzie ___.
+    base: lekarka
+    answers: [lekarką]
+    translation: Кася будет врачом.
+    explanation: "«Быть кем-то» и в будущем — с творительным: *lekark{ą}*."
+    mistakes:
+      - answer: "lekarka"
+        explanation: "*lekarka* — именительный. После *będzie* в значении «кем» — творительный: *lekark{ą}*."
+      - answer: "lekarzem"
+        verdict: almost
+        explanation: "О женщине так тоже говорят, но здесь дано слово *lekarka*: *lekark{ą}*."
+      - answer: "lekarkę"
+        explanation: "*lekarkę* — винительный («вижу врача»). Здесь «кем» — творительный: *lekark{ą}*."
+      - answer: "lekarkoj"
+        explanation: "Окончание как в русском «-ой». В польском творительном — -ą: *lekark{ą}*."
+
+  - id: cf-12
+    type: fill-gap
+    instruction: Вставьте глагол в нужной форме
+    sentence: W piątek ___ z siostrą do kina.
+    base: iść
+    answers: [idę]
+    translation: В пятницу я иду с сестрой в кино.
+    explanation: "О близких планах часто говорят в настоящем времени: *W piątek id{ę} do kina*."
+    mistakes:
+      - answer: "będę iść"
+        verdict: almost
+        explanation: "Понятно, но о таком плане обычно говорят в настоящем, как в русском «иду»: *id{ę}*."
+      - answer: "będę szła"
+        verdict: almost
+        explanation: "Понятно, но о таком плане обычно говорят в настоящем, как в русском «иду»: *id{ę}*."
+      - answer: "będę szedł"
+        verdict: almost
+        explanation: "Понятно, но о таком плане обычно говорят в настоящем, как в русском «иду»: *id{ę}*."
+      - answer: "pójdę"
+        verdict: almost
+        explanation: "Так говорят, но *pójdę* — это «пойду», другой глагол (его разберём позже). «Иду» — *id{ę}*."
+      - answer: "idzie"
+        explanation: "*idzi{e}* — «он или она идёт». «Я иду» — *id{ę}*."
+      - answer: "iść"
+        explanation: "*iść* — инфинитив. «Я иду» — *id{ę}*."
+
+  - id: cf-13
+    type: fill-gap
+    instruction: Вставьте слово в нужной форме
+    sentence: Film będzie za ___.
+    base: godzina
+    answers: [godzinę]
+    translation: Фильм будет через час.
+    explanation: "«Через какое время» — *za* с винительным: *za godzin{ę}*."
+    mistakes:
+      - answer: "godzina"
+        explanation: "*godzina* — именительный. После *za* в значении «через» — винительный: *godzin{ę}*."
+      - answer: "godziną"
+        explanation: "*godziną* — творительный: он стоит после *za*, когда спрашивают «где». «Через час» — винительный: *godzin{ę}*."
+      - answer: "godziny"
+        explanation: "*godziny* — родительный. После *za* в значении «через» — винительный: *godzin{ę}*."
+
+  - id: cf-14
+    type: multiple-choice
+    instruction: Выберите правильную форму
+    prompt: Kiedy pani ___ w domu?
+    options: [będziecie, będzie, będziesz]
+    answer: będzie
+    translation: Когда вы будете дома? (к женщине)
+    explanation: "С *pan* и *pani* глагол стоит как с *on, ona*: *pani będzi{e}*."
+    mistakes:
+      - answer: "będziecie"
+        explanation: "*będzi{ecie}* — форма *wy*, к нескольким людям. С *pani* — *będzi{e}*."
+      - answer: "będziesz"
+        explanation: "*będzi{esz}* — форма *ty*. С *pani* — *będzi{e}*."
+
+  - id: cf-15
+    type: multiple-choice
+    instruction: Выберите правильную форму
+    prompt: W piątek będę ___ jechać do Gdańska.
+    options: [musiałam, muszę, musiała]
+    answer: musiała
+    translation: В пятницу мне нужно будет ехать в Гданьск. (говорит женщина)
+    explanation: "С *musieć* после *będę* обычно берут форму на -ł. Женщина говорит *będę musia{ła}*."
+    mistakes:
+      - answer: "musiałam"
+        explanation: "Личное окончание -m здесь лишнее: лицо уже показывает *będę*. Нужно *musia{ła}*."
+      - answer: "muszę"
+        explanation: "*muszę* — настоящее время, после *będę* оно не стоит. Нужно *musia{ła}*."
+
+  - id: cf-16
+    type: multiple-choice
+    instruction: Выберите правильную форму
+    prompt: Jutro będę ___ prezent dla mamy.
+    options: [kupić, kupię, kupować]
+    answer: kupować
+    translation: Завтра я буду покупать подарок для мамы.
+    explanation: "После *będę* — только несовершенный вид, как в русском «буду покупать»: *będę kupować*."
+    mistakes:
+      - answer: "kupić"
+        explanation: "*kupić* — «купить», совершенный вид. Как и в русском, «буду купить» не говорят: *będę kupować*."
+      - answer: "kupię"
+        explanation: "*kup{ię}* — «куплю», с *będę* эта форма не сочетается. «Буду покупать» — *będę kupować*."
+
+  - id: cf-17
+    type: multiple-choice
+    instruction: Выберите правильную форму
+    prompt: W Krakowie będę ___ u brata.
+    options: [mieszkałem, mieszkał, mieszkam]
+    answer: mieszkał
+    translation: В Кракове я буду жить у брата. (говорит мужчина)
+    explanation: "После *będę* форма на -ł не получает личного окончания: *będę mieszka{ł}*."
+    mistakes:
+      - answer: "mieszkałem"
+        explanation: "*mieszkałem* — «я жил». После *będę* окончание -em лишнее: *mieszka{ł}*."
+      - answer: "mieszkam"
+        explanation: "*mieszkam* — «я живу». После *będę* стоит инфинитив или форма на -ł: *mieszka{ł}*."
+
+  - id: cf-18
+    type: multiple-choice
+    instruction: Выберите правильный вариант
+    prompt: Dzisiaj jest sobota. ___ będzie poniedziałek.
+    options: [Jutro, Za tydzień, Pojutrze]
+    answer: Pojutrze
+    translation: Сегодня суббота. Послезавтра будет понедельник.
+    explanation: "*jutro* — завтра, *pojutrze* — послезавтра."
+    mistakes:
+      - answer: "Jutro"
+        explanation: "*jutro* — «завтра», это будет воскресенье. «Послезавтра» — *pojutrze*."
+      - answer: "Za tydzień"
+        explanation: "*za tydzień* — «через неделю». «Послезавтра» — *pojutrze*."
+
+  - id: cf-19
+    type: multiple-choice
+    instruction: Выберите правильный вариант
+    prompt: Wczoraj ___ mleka, ale jutro będzie.
+    options: [nie ma, nie był, nie było]
+    answer: nie było
+    translation: Вчера молока не было, но завтра будет.
+    explanation: "*nie ma* — сейчас, *nie było* — раньше, *nie będzie* — потом. Вчера — *nie było*."
+    mistakes:
+      - answer: "nie ma"
+        explanation: "*nie ma* — «нет» сейчас. О вчерашнем дне — *nie było*."
+      - answer: "nie był"
+        explanation: "В значении «чего-то не было» форма не меняется: *nie było*."
+
+  - id: cf-20
+    type: multiple-choice
+    instruction: Выберите правильный вариант
+    prompt: Jutro ___ list do babci.
+    options: [będę napisać, napiszę, będę pisać]
+    answer: napiszę
+    translation: Завтра я напишу письмо бабушке.
+    explanation: "Результат, «напишу» — *napisz{ę}*. *będę pisać* — «буду писать»."
+    mistakes:
+      - answer: "będę napisać"
+        explanation: "После *będę* совершенный вид не стоит, как и в русском: «буду написать» не говорят. «Напишу» — *napisz{ę}*."
+      - answer: "będę pisać"
+        explanation: "Так сказать можно, но *będę pisać* — «буду писать», процесс. «Напишу» — *napisz{ę}*."
+
+  - id: cf-21
+    type: translation
+    instruction: Переведите на польский
+    source: Завтра мы будем учиться.
+    answers:
+      - "Jutro będziemy się uczyć."
+      - "Jutro będziemy się uczyli."
+      - "Jutro będziemy się uczyły."
+      - "My jutro będziemy się uczyć."
+      - "My jutro będziemy się uczyli."
+      - "My jutro będziemy się uczyły."
+      - "Jutro my będziemy się uczyć."
+      - "Jutro my będziemy się uczyli."
+      - "Jutro my będziemy się uczyły."
+      - "Będziemy się jutro uczyć."
+      - "Będziemy się jutro uczyli."
+      - "Będziemy się jutro uczyły."
+      - "My będziemy się jutro uczyć."
+      - "My będziemy się jutro uczyli."
+      - "My będziemy się jutro uczyły."
+      - "Będziemy się uczyć jutro."
+      - "Będziemy się uczyli jutro."
+      - "Będziemy się uczyły jutro."
+      - "Jutro się będziemy uczyć."
+      - "Jutro się będziemy uczyli."
+      - "Jutro się będziemy uczyły."
+    explanation: "*się* обычно стоит сразу после *będziemy*: *będziemy się uczyć*. Можно и форму на -ł: *uczyli*, если среди нас есть мужчина, *uczyły*, если только женщины."
+    mistakes:
+      - answer: "Jutro będziemy uczyć się."
+        verdict: almost
+        corrected: "Jutro będziemy się uczyć."
+        explanation: "Так можно, но обычно *się* стоит сразу после *będziemy*: *będziemy się uczyć*."
+      - answer: "Jutro będziemy uczyli się."
+        verdict: almost
+        corrected: "Jutro będziemy się uczyli."
+        explanation: "Так можно, но обычно *się* стоит сразу после *będziemy*: *będziemy się uczyli*."
+      - answer: "Jutro będziemy uczyć."
+        corrected: "Jutro będziemy się uczyć."
+        explanation: "*uczyć* без *się* — «учить (кого-то)». «Учиться» — *uczyć się*: *będziemy się uczyć*."
+      - answer: "Jutro będziemy się uczyliśmy."
+        corrected: "Jutro będziemy się uczyli."
+        explanation: "Личное окончание -śmy здесь лишнее: лицо уже показывает *będziemy*. Нужно *uczy{li}*."
+      - answer: "Jutro się uczymy."
+        verdict: almost
+        corrected: "Jutro będziemy się uczyć."
+        explanation: "Фраза верная, но это «завтра учимся». «Будем учиться» — *będziemy się uczyć*."
+
+  - id: cf-22
+    type: translation
+    instruction: Переведите на польский
+    source: Завтра Анны и Марека не будет в школе.
+    answers:
+      - "Jutro Anny i Marka nie będzie w szkole."
+      - "Jutro nie będzie Anny i Marka w szkole."
+      - "Jutro nie będzie w szkole Anny i Marka."
+      - "Jutro w szkole nie będzie Anny i Marka."
+      - "Anny i Marka nie będzie jutro w szkole."
+      - "Anny i Marka jutro nie będzie w szkole."
+      - "Anny i Marka nie będzie w szkole jutro."
+      - "Nie będzie jutro Anny i Marka w szkole."
+      - "Nie będzie Anny i Marka jutro w szkole."
+      - "W szkole jutro nie będzie Anny i Marka."
+      - "Jutro Anny i Marka w szkole nie będzie."
+      - "W szkole nie będzie jutro Anny i Marka."
+    explanation: "«Кого-то не будет» — *nie będzie* с родительным: *Ann{y} i Mark{a}*. Форма *nie będzie* не меняется, даже если людей двое."
+    mistakes:
+      - answer: "Jutro Anna i Marek nie będą w szkole."
+        verdict: almost
+        corrected: "Jutro Anny i Marka nie będzie w szkole."
+        explanation: "Так сказать можно, но это «Анна и Марек не будут». «Кого-то не будет» — *nie będzie* с родительным: *Ann{y} i Mark{a} nie będzie*."
+      - answer: "Jutro Anny i Marka nie będą w szkole."
+        corrected: "Jutro Anny i Marka nie będzie w szkole."
+        explanation: "Падеж верный, но *nie będzie* не меняется, даже если людей двое."
+      - answer: "Jutro nie będzie Anna i Marek w szkole."
+        corrected: "Jutro nie będzie Anny i Marka w szkole."
+        explanation: "*Anna i Marek* — именительный. После *nie będzie* — родительный: *Ann{y} i Mark{a}*."
+      - answer: "Jutro Anny i Mareka nie będzie w szkole."
+        corrected: "Jutro Anny i Marka nie będzie w szkole."
+        explanation: "Падеж верный, но в имени *Marek* выпадает e: *Mark{a}*."
+
+  - id: cf-23
+    type: translation
+    instruction: Переведите на польский
+    source: Вы будете завтра работать? (к мужчине)
+    answers:
+      - "Czy pan będzie jutro pracować?"
+      - "Czy pan będzie jutro pracował?"
+      - "Pan będzie jutro pracować?"
+      - "Pan będzie jutro pracował?"
+      - "Czy będzie pan jutro pracować?"
+      - "Czy będzie pan jutro pracował?"
+      - "Będzie pan jutro pracować?"
+      - "Będzie pan jutro pracował?"
+      - "Czy pan jutro będzie pracować?"
+      - "Czy pan jutro będzie pracował?"
+      - "Pan jutro będzie pracować?"
+      - "Pan jutro będzie pracował?"
+      - "Czy jutro będzie pan pracować?"
+      - "Czy jutro będzie pan pracował?"
+      - "Jutro będzie pan pracować?"
+      - "Jutro będzie pan pracował?"
+      - "Czy jutro pan będzie pracować?"
+      - "Czy jutro pan będzie pracował?"
+      - "Jutro pan będzie pracować?"
+      - "Jutro pan będzie pracował?"
+      - "Czy pan będzie pracować jutro?"
+      - "Czy pan będzie pracował jutro?"
+      - "Pan będzie pracować jutro?"
+      - "Pan będzie pracował jutro?"
+      - "Czy będzie pan pracować jutro?"
+      - "Czy będzie pan pracował jutro?"
+      - "Będzie pan pracować jutro?"
+      - "Będzie pan pracował jutro?"
+    explanation: "Вежливое «вы» к мужчине — *pan*, глагол стоит как с *on*: *pan będzi{e} pracować* или *pracowa{ł}*."
+    mistakes:
+      - answer: "Czy będziecie jutro pracować?"
+        corrected: "Czy będzie pan jutro pracować?"
+        explanation: "*będziecie* — к нескольким людям. Вежливо к одному мужчине — *pan będzi{e}*."
+      - answer: "Czy pan będziecie jutro pracować?"
+        corrected: "Czy pan będzie jutro pracować?"
+        explanation: "*pan* — верно, но глагол с ним стоит как с *on*: *będzi{e}*."
+      - answer: "Czy pan jutro pracuje?"
+        verdict: almost
+        corrected: "Czy pan jutro będzie pracować?"
+        explanation: "Фраза верная, но это «вы завтра работаете?». «Будете работать» — *będzi{e} pracować*."
+      - answer: "Będziecie jutro pracować?"
+        corrected: "Będzie pan jutro pracować?"
+        explanation: "*będziecie* — к нескольким людям. Вежливо к одному мужчине — *pan będzi{e}*."
+      - answer: "Czy będziesz jutro pracować?"
+        corrected: "Czy będzie pan jutro pracować?"
+        explanation: "*będziesz* — это на «ты». Вежливо к мужчине — *pan będzi{e}*."
+      - answer: "Czy pan będzie jutro pracuje?"
+        corrected: "Czy pan będzie jutro pracować?"
+        explanation: "После *będzie* второй глагол не меняется по лицам: *pracować* или *pracowa{ł}*."
+
+  - id: cf-24
+    type: translation
+    instruction: Переведите на польский
+    source: Через неделю я буду в Варшаве.
+    answers:
+      - "Za tydzień będę w Warszawie."
+      - "Za tydzień ja będę w Warszawie."
+      - "Ja za tydzień będę w Warszawie."
+      - "Będę w Warszawie za tydzień."
+      - "Ja będę w Warszawie za tydzień."
+      - "Będę za tydzień w Warszawie."
+      - "Ja będę za tydzień w Warszawie."
+      - "W Warszawie będę za tydzień."
+    explanation: "«Через неделю» — *za tydzień*, «я буду» — *będ{ę}*."
+    mistakes:
+      - answer: "Przez tydzień będę w Warszawie."
+        corrected: "Za tydzień będę w Warszawie."
+        explanation: "*przez* похоже на «через», но *przez tydzień* — «в течение недели». «Через неделю» — *za tydzień*."
+      - answer: "Za tydzień jestem w Warszawie."
+        verdict: almost
+        corrected: "Za tydzień będę w Warszawie."
+        explanation: "О планах так тоже говорят, но *jestem* — настоящее время. «Я буду» — *będ{ę}*."
+      - answer: "Za tydzień będę w Warszawa."
+        corrected: "Za tydzień będę w Warszawie."
+        explanation: "*Warszawa* — именительный. «Где» — предложный: *w Warszaw{ie}*."
+
+  - id: cf-25
+    type: declension-table
+    instruction: Заполните таблицу
+    word: być
+    translation: быть (будущее время)
+    rows:
+      - label: ja
+        answer: będę
+      - label: ty
+        answer: będziesz
+      - label: "on, ona, ono"
+        answer: będzie
+        given: true
+      - label: my
+        answer: będziemy
+      - label: wy
+        answer: będziecie
+      - label: "oni, one"
+        answer: będą
+    explanation: "В формах *ja* и *oni, one* — d: *będę, będą*. В остальных — dzi: *będziesz, będzie, będziemy, będziecie*."
+
+  - id: cf-26
+    type: declension-table
+    instruction: Заполните таблицу
+    word: gotować
+    translation: готовить (будущее время, форма на -ł)
+    rows:
+      - label: я, мужчина
+        answer: będę gotował
+        given: true
+      - label: я, женщина
+        answer: będę gotowała
+      - label: мы, есть мужчина
+        answer: będziemy gotowali
+      - label: мы, только женщины
+        answer: będziemy gotowały
+    explanation: "Лицо показывает *będę, będziemy*, а форма на -ł — род и число: *gotował, gotowała, gotowali, gotowały*."

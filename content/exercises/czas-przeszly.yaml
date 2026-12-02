@@ -1,0 +1,462 @@
+lesson: czas-przeszly
+exercises:
+  - id: cp-01
+    type: fill-gap
+    instruction: Вставьте глагол в нужной форме
+    sentence: Ja ___ książkę, a Kasia spała.
+    base: czytać
+    answers: [czytałem]
+    translation: Я читал книгу, а Кася спала. (говорит мужчина)
+    explanation: "«Я» о мужчине — окончание -łem: *czyta{łem}*. С местоимением *ja* оно тоже остаётся."
+    mistakes:
+      - answer: "czytał"
+        explanation: "*czytał* — «он читал». И с *ja* нужно окончание «я»: *ja czyta{łem}*."
+      - answer: "czytałam"
+        explanation: "Лицо верное, но *czytałam* говорит женщина. Мужчина говорит *czyta{łem}*."
+      - answer: "czytać"
+        explanation: "*czytać* — инфинитив, «читать». «Я читал» — *czyta{łem}*."
+
+  - id: cp-02
+    type: fill-gap
+    instruction: Вставьте глагол в нужной форме
+    sentence: Wieczorem ___ maila.
+    base: pisać
+    answers: [pisałam]
+    translation: Вечером я писала имейл. (говорит женщина)
+    explanation: "Форму строят от инфинитива: *pisać → pisa{łam}*. «Я» о женщине — окончание -łam."
+    mistakes:
+      - answer: "piszałam"
+        explanation: "sz — только в настоящем времени: *piszę*. Прошедшее строят от инфинитива *pisać*: *pisa{łam}*."
+      - answer: "pisała"
+        explanation: "*pisała* — «она писала». «Я» — с -m на конце: *pisa{łam}*."
+      - answer: "pisałem"
+        explanation: "Лицо верное, но *pisałem* говорит мужчина. Женщина говорит *pisa{łam}*."
+
+  - id: cp-03
+    type: fill-gap
+    instruction: Вставьте глагол в нужной форме
+    sentence: Tomku, gdzie ___ wczoraj?
+    base: być
+    answers: [byłeś]
+    translation: Томек, где ты был вчера?
+    explanation: "«Ты» о мужчине — окончание -łeś: *by{łeś}*."
+    mistakes:
+      - answer: "był"
+        explanation: "*był* — «он был». К Томеку обращаются на *ty*: *by{łeś}*."
+      - answer: "byłaś"
+        explanation: "Лицо верное, но *byłaś* — к женщине. К мужчине — *by{łeś}*."
+      - answer: "byłem"
+        explanation: "*byłem* — «я был». «Ты был» — *by{łeś}*."
+
+  - id: cp-04
+    type: fill-gap
+    instruction: Вставьте глагол в нужной форме
+    sentence: Aniu, z kim ___?
+    base: rozmawiać
+    answers: [rozmawiałaś]
+    translation: Аня, с кем ты разговаривала?
+    explanation: "«Ты» о женщине — окончание -łaś: *rozmawia{łaś}*."
+    mistakes:
+      - answer: "rozmawiała"
+        explanation: "*rozmawiała* — «она разговаривала». К Ане обращаются на *ty*: *rozmawia{łaś}*."
+      - answer: "rozmawiałeś"
+        explanation: "Лицо верное, но *rozmawiałeś* — к мужчине. К женщине — *rozmawia{łaś}*."
+      - answer: "rozmawiałam"
+        explanation: "*rozmawiałam* — «я разговаривала». «Ты» — с -ś на конце: *rozmawia{łaś}*."
+
+  - id: cp-05
+    type: fill-gap
+    instruction: Вставьте глагол в нужной форме
+    sentence: Marek i ja ___ w piłkę.
+    base: grać
+    answers: [graliśmy]
+    translation: Мы с Мареком играли в футбол.
+    explanation: "Марек и я — это «мы», и среди нас есть мужчина: *gra{liśmy}*."
+    mistakes:
+      - answer: "grali"
+        explanation: "*grali* — «они играли». «Мы» — с -śmy на конце: *gra{liśmy}*."
+      - answer: "grałyśmy"
+        explanation: "*grałyśmy* — если мы все женщины. Марек — мужчина, поэтому *gra{liśmy}*."
+      - answer: "grałem"
+        explanation: "*grałem* — «я играл». Марек и я — это «мы»: *gra{liśmy}*."
+
+  - id: cp-06
+    type: fill-gap
+    instruction: Вставьте глагол в нужной форме
+    sentence: Kasia i ja nie ___ czasu.
+    base: mieć
+    answers: [miałyśmy]
+    translation: У нас с Касей не было времени. (говорит женщина)
+    explanation: "Кася и я — две женщины, поэтому -łyśmy. У *mieć* перед -ł стоит a: *mia{łyśmy}*."
+    mistakes:
+      - answer: "mieliśmy"
+        explanation: "*mieliśmy* — если среди нас есть мужчина. Здесь две женщины: *mia{łyśmy}*."
+      - answer: "miełyśmy"
+        explanation: "Окончание верное, ошибка перед ним: у *mieć* перед -ł стоит a, *mia{łyśmy}*."
+      - answer: "miały"
+        explanation: "*miały* — «они». «Мы» — с -śmy на конце: *mia{łyśmy}*."
+
+  - id: cp-07
+    type: fill-gap
+    instruction: Вставьте глагол в нужной форме
+    sentence: Marek, Anna, długo ___ na autobus?
+    base: czekać
+    answers: [czekaliście]
+    translation: Марек, Анна, вы долго ждали автобус?
+    explanation: "К нескольким людям — форма *wy*. Среди них есть мужчина, поэтому *czeka{liście}*."
+    mistakes:
+      - answer: "czekali"
+        explanation: "*czekali* — «они ждали». «Вы» — с -ście на конце: *czeka{liście}*."
+      - answer: "czekałyście"
+        explanation: "*czekałyście* — только к женщинам. Марек — мужчина, поэтому *czeka{liście}*."
+      - answer: "czekacie"
+        explanation: "*czekacie* — настоящее время, «вы ждёте». «Вы ждали» — *czeka{liście}*."
+
+  - id: cp-08
+    type: fill-gap
+    instruction: Вставьте глагол в нужной форме
+    sentence: Kasiu, Olu, co ___ wieczorem?
+    base: robić
+    answers: [robiłyście]
+    translation: Кася, Оля, что вы делали вечером?
+    explanation: "К нескольким женщинам — форма *wy* с -łyście: *robi{łyście}*."
+    mistakes:
+      - answer: "robiliście"
+        explanation: "*robiliście* — если среди вас есть мужчина. Кася и Оля — женщины: *robi{łyście}*."
+      - answer: "robiły"
+        explanation: "*robiły* — «они делали». «Вы» — с -ście на конце: *robi{łyście}*."
+      - answer: "robicie"
+        explanation: "*robicie* — настоящее время, «вы делаете». «Вы делали» — *robi{łyście}*."
+
+  - id: cp-09
+    type: fill-gap
+    instruction: Вставьте глагол в нужной форме
+    sentence: Ola i Ewa ___ po polsku.
+    base: mówić
+    answers: [mówiły]
+    translation: Оля и Ева говорили по-польски.
+    explanation: "Оля и Ева — только женщины, это *one*: *mówi{ły}*."
+    mistakes:
+      - answer: "mówili"
+        explanation: "По-русски «говорили» — обо всех, но *mówili* — если в группе есть мужчина. Здесь только женщины: *mówi{ły}*."
+      - answer: "mówiła"
+        explanation: "*mówiła* — об одной женщине. Оля и Ева — это *one*: *mówi{ły}*."
+      - answer: "mówiłyśmy"
+        explanation: "*mówiłyśmy* — «мы говорили». Оля и Ева — это *one*: *mówi{ły}*."
+
+  - id: cp-10
+    type: fill-gap
+    instruction: Вставьте глагол в нужной форме
+    sentence: Dzieci ___ do szkoły.
+    base: iść
+    answers: [szły]
+    translation: Дети шли в школу.
+    explanation: "*dzieci* — всегда с -ły. У *iść* форма особая: *sz{ły}*."
+    mistakes:
+      - answer: "szli"
+        explanation: "*szli* — если в группе есть мужчина. Слово *dzieci* — всегда с -ły: *sz{ły}*."
+      - answer: "szedły"
+        explanation: "Окончание верное, но szed- здесь не бывает: *szedł*, но *sz{ły}*."
+      - answer: "idły"
+        explanation: "id- — только в настоящем времени: *idą*. В прошедшем у *iść* форма особая: *sz{ły}*."
+
+  - id: cp-11
+    type: fill-gap
+    instruction: Вставьте глагол в нужной форме
+    sentence: Zdjęcia ___ na stole.
+    base: leżeć
+    answers: [leżały]
+    translation: Фотографии лежали на столе.
+    explanation: "О предметах — -ły. У *leżeć* перед -ł стоит a: *leża{ły}*."
+    mistakes:
+      - answer: "leżeli"
+        explanation: "*leżeli* — если в группе есть мужчина. Фотографии — предметы: *leża{ły}*."
+      - answer: "leżeły"
+        explanation: "Окончание верное, ошибка перед ним: у *leżeć* перед -ł стоит a, *leża{ły}*."
+      - answer: "leżała"
+        explanation: "*leżała* — ед. ч., «она лежала». *zdjęcia* — мн. ч.: *leża{ły}*."
+
+  - id: cp-12
+    type: fill-gap
+    instruction: Вставьте глагол в нужной форме
+    sentence: Nie ___, co mówi nauczyciel.
+    base: rozumieć
+    answers: [rozumiałem]
+    translation: Я не понимал, что говорит учитель. (говорит мужчина)
+    explanation: "«Я» о мужчине — -łem. У *rozumieć* перед -ł стоит a: *rozumia{łem}*."
+    mistakes:
+      - answer: "rozumiełem"
+        explanation: "Окончание верное, ошибка перед ним: у *rozumieć* перед -ł стоит a, *rozumia{łem}*."
+      - answer: "rozumiał"
+        explanation: "*rozumiał* — «он понимал». «Я» — с -em на конце: *rozumia{łem}*."
+      - answer: "rozumiałam"
+        explanation: "Лицо верное, но *rozumiałam* говорит женщина. Мужчина говорит *rozumia{łem}*."
+
+  - id: cp-13
+    type: fill-gap
+    instruction: Вставьте глагол в нужной форме
+    sentence: Syn ___ iść do kina.
+    base: chcieć
+    answers: [chciał]
+    translation: Сын хотел пойти в кино.
+    explanation: "Сын — это *on*. У *chcieć* перед -ł стоит a: *chcia{ł}*."
+    mistakes:
+      - answer: "chcieł"
+        explanation: "Лицо верное, ошибка перед окончанием: у *chcieć* перед -ł стоит a, *chcia{ł}*."
+      - answer: "chce"
+        explanation: "*chce* — настоящее время, «он хочет». «Он хотел» — *chcia{ł}*."
+      - answer: "chciałem"
+        explanation: "*chciałem* — «я хотел». Сын — это *on*: *chcia{ł}*."
+
+  - id: cp-14
+    type: multiple-choice
+    instruction: Выберите правильную форму
+    prompt: Dziecko ___ mleko.
+    options: [pił, piło, piła]
+    answer: piło
+    translation: Ребёнок пил молоко.
+    explanation: "*dziecko* — ср. р., это *ono*: окончание -ło, *pi{ło}*."
+    mistakes:
+      - answer: "pił"
+        explanation: "В русском «ребёнок» — м. р., а *dziecko* — ср. р.: *pi{ło}*."
+      - answer: "piła"
+        explanation: "*piła* — «она пила». *dziecko* — ср. р.: *pi{ło}*."
+
+  - id: cp-15
+    type: multiple-choice
+    instruction: Выберите правильную форму
+    prompt: Mama i tata ___ mieszkanie w Krakowie.
+    options: [miali, miały, mieli]
+    answer: mieli
+    translation: У мамы и папы была квартира в Кракове.
+    explanation: "Среди них есть мужчина, поэтому -li. У *mieć* перед -li стоит e: *mie{li}*."
+    mistakes:
+      - answer: "miali"
+        explanation: "Окончание верное, ошибка перед ним: a стоит перед -ł (*miał*), а перед -li — e: *mie{li}*."
+      - answer: "miały"
+        explanation: "*miały* — только о женщинах, детях, животных, предметах. Папа — мужчина: *mie{li}*."
+
+  - id: cp-16
+    type: multiple-choice
+    instruction: Выберите правильную форму
+    prompt: ___ nie było w pracy.
+    options: [Ewa, Ewy, Ewę]
+    answer: Ewy
+    translation: Евы не было на работе.
+    explanation: "«Не было кого-то» — *nie było* с родительным: *Ew{y}*."
+    mistakes:
+      - answer: "Ewa"
+        explanation: "*Ewa* — именительный. После *nie było* — родительный: *Ew{y}*."
+      - answer: "Ewę"
+        explanation: "*Ewę* — винительный. После *nie było* — родительный: *Ew{y}*."
+
+  - id: cp-17
+    type: multiple-choice
+    instruction: Выберите правильный вариант
+    prompt: Tomek ___ na koncercie.
+    options: [nie było, nie ma, nie był]
+    answer: nie był
+    translation: Томек не был на концерте.
+    explanation: "*Tomek* — именительный, поэтому глагол стоит как с *on*: *Tomek nie był na koncercie*."
+    mistakes:
+      - answer: "nie było"
+        explanation: "С *nie było* имя стоит в родительном: *Tomka nie było*. Здесь *Tomek* — именительный: *nie był*."
+      - answer: "nie ma"
+        explanation: "*nie ma* — настоящее время, и имя с ним в родительном: *Tomka nie ma*. Здесь прошедшее: *Tomek nie był*."
+
+  - id: cp-18
+    type: multiple-choice
+    instruction: Выберите правильную форму
+    prompt: W nocy nie ___ spać.
+    options: [mógłem, mogłem, mógł]
+    answer: mogłem
+    translation: Ночью я не мог спать. (говорит мужчина)
+    explanation: "У *móc* в прошедшем времени ó только в форме *mógł*. «Я» — *mog{łem}*."
+    mistakes:
+      - answer: "mógłem"
+        explanation: "Окончание верное, но ó в прошедшем времени только в форме *mógł*. «Я» — *mog{łem}*."
+      - answer: "mógł"
+        explanation: "*mógł* — «он мог». «Я мог» — *mog{łem}*."
+
+  - id: cp-19
+    type: multiple-choice
+    instruction: Выберите правильную форму
+    prompt: ___ do domu i słuchałem muzyki.
+    options: [Szłem, Szedłem, Idłem]
+    answer: Szedłem
+    translation: Я шёл домой и слушал музыку. (говорит мужчина)
+    explanation: "У *iść* форма особая: мужчина говорит *szed{łem}*, женщина — *sz{łam}*."
+    mistakes:
+      - answer: "Szłem"
+        explanation: "В ед. ч. мужчина говорит с szed-: *szed{łem}*, похоже на «шёл». Основа sz- — у женщины (*szłam*) и во мн. ч. (*szli, szły*)."
+      - answer: "Idłem"
+        explanation: "id- — только в настоящем времени: *idę*. В прошедшем у *iść* форма особая: *szed{łem}*."
+
+  - id: cp-20
+    type: multiple-choice
+    instruction: Выберите правильную форму
+    prompt: Czy pani ___ w banku?
+    options: [pracowała, pracowaliście, pracowałaś]
+    answer: pracowała
+    translation: Вы работали в банке? (к женщине)
+    explanation: "С *pani* глагол стоит как с *ona*: *pani pracowa{ła}*."
+    mistakes:
+      - answer: "pracowaliście"
+        explanation: "*pracowaliście* — к нескольким людям. С *pani* глагол стоит как с *ona*: *pracowa{ła}*."
+      - answer: "pracowałaś"
+        explanation: "*pracowałaś* — это на «ты». С *pani* глагол стоит как с *ona*: *pracowa{ła}*."
+
+  - id: cp-21
+    type: translation
+    instruction: Переведите на польский
+    source: Я был водителем. (говорит мужчина)
+    answers:
+      - "Byłem kierowcą."
+      - "Ja byłem kierowcą."
+    explanation: "Профессия после *być* — в творительном, и в прошедшем времени тоже: *Byłem kierowc{ą}*."
+    mistakes:
+      - answer: "Byłem kierowca."
+        explanation: "*kierowca* — именительный. Профессия после *być* — в творительном: *kierowc{ą}*."
+      - answer: "Ja byłem kierowca."
+        corrected: "Ja byłem kierowcą."
+        explanation: "*kierowca* — именительный. Профессия после *być* — в творительном: *kierowc{ą}*."
+      - answer: "Pracowałem jako kierowca."
+        verdict: almost
+        corrected: "Byłem kierowcą."
+        explanation: "Фраза верная, но это «я работал водителем». «Я был водителем» — *Byłem kierowc{ą}*."
+      - answer: "Ja był kierowcą."
+        corrected: "Ja byłem kierowcą."
+        explanation: "*był* — «он был». И с *ja* нужно окончание «я»: *by{łem}*."
+      - answer: "Byłam kierowcą."
+        explanation: "*byłam* говорит женщина. Мужчина говорит *by{łem}*."
+      - answer: "Byłem kierowcem."
+        explanation: "Падеж верный, ошибка в окончании: мужские слова на -a меняются как женские, *kierowc{ą}*."
+
+  - id: cp-22
+    type: translation
+    instruction: Переведите на польский
+    source: У меня был велосипед. (говорит мужчина)
+    answers:
+      - "Miałem rower."
+      - "Ja miałem rower."
+    explanation: "«У меня был» — *mieć* с винительным. Мужчина говорит *Mia{łem} rower*."
+    mistakes:
+      - answer: "U mnie był rower."
+        verdict: almost
+        corrected: "Miałem rower."
+        explanation: "Это калька: такая фраза по-польски значит скорее «у меня (дома) стоял велосипед». «У меня был» — *miałem*."
+      - answer: "Miełem rower."
+        explanation: "Окончание верное, ошибка перед ним: у *mieć* перед -ł стоит a, *mia{łem}*."
+      - answer: "Ja miał rower."
+        corrected: "Ja miałem rower."
+        explanation: "*miał* — «он». И с *ja* нужно окончание «я»: *mia{łem}*."
+      - answer: "Miałam rower."
+        explanation: "*miałam* говорит женщина. Мужчина говорит *mia{łem}*."
+
+  - id: cp-23
+    type: translation
+    instruction: Переведите на польский
+    source: В магазине не было сыра.
+    answers:
+      - "W sklepie nie było sera."
+      - "Nie było sera w sklepie."
+      - "Nie było w sklepie sera."
+      - "Sera nie było w sklepie."
+      - "W sklepie sera nie było."
+      - "Sera w sklepie nie było."
+    explanation: "«Не было чего-то» — *nie było* с родительным: *ser{a}*. Форма *nie było* не меняется."
+    mistakes:
+      - answer: "W sklepie nie był ser."
+        corrected: "W sklepie nie było sera."
+        explanation: "«Не было чего-то» — не «nie był», а *nie było* с родительным: *nie było ser{a}*."
+      - answer: "W sklepie nie było ser."
+        corrected: "W sklepie nie było sera."
+        explanation: "*ser* — именительный. После *nie było* — родительный: *ser{a}*."
+      - answer: "W sklepie nie było seru."
+        corrected: "W sklepie nie było sera."
+        explanation: "Падеж верный, ошибка в окончании. Его учат вместе со словом: *ser → ser{a}*."
+      - answer: "W sklepie nie ma sera."
+        corrected: "W sklepie nie było sera."
+        explanation: "*nie ma* — настоящее время, «нет». «Не было» — *nie było*."
+
+  - id: cp-24
+    type: translation
+    instruction: Переведите на польский
+    source: Вы были в Кракове? (к мужчине)
+    answers:
+      - "Czy pan był w Krakowie?"
+      - "Pan był w Krakowie?"
+      - "Był pan w Krakowie?"
+      - "Czy był pan w Krakowie?"
+    explanation: "Вежливое «вы» к мужчине — *pan*, глагол стоит как с *on*: *pan by{ł}*. *czy* можно опустить."
+    mistakes:
+      - answer: "Byliście w Krakowie?"
+        corrected: "Był pan w Krakowie?"
+        explanation: "*byliście* — к нескольким людям. Вежливо к одному мужчине — *pan by{ł}*."
+      - answer: "Czy byliście w Krakowie?"
+        corrected: "Czy pan był w Krakowie?"
+        explanation: "*byliście* — к нескольким людям. Вежливо к одному мужчине — *pan by{ł}*."
+      - answer: "Byłeś w Krakowie?"
+        corrected: "Był pan w Krakowie?"
+        explanation: "*byłeś* — это на «ты». Вежливо к мужчине — *pan by{ł}*."
+      - answer: "Czy pan byliście w Krakowie?"
+        corrected: "Czy pan był w Krakowie?"
+        explanation: "*pan* — верно, но глагол с ним стоит как с *on*: *by{ł}*."
+      - answer: "Czy wy byliście w Krakowie?"
+        corrected: "Czy pan był w Krakowie?"
+        explanation: "*wy byliście* — к нескольким людям. Вежливо к одному мужчине — *pan by{ł}*."
+      - answer: "Czy pan byli w Krakowie?"
+        corrected: "Czy pan był w Krakowie?"
+        explanation: "*pan* — верно, но глагол с ним стоит как с *on*: *by{ł}*. Русское «были» здесь мешает."
+      - answer: "Czy byłeś w Krakowie?"
+        corrected: "Czy pan był w Krakowie?"
+        explanation: "*byłeś* — это на «ты». Вежливо к мужчине — *pan by{ł}*."
+
+  - id: cp-25
+    type: declension-table
+    instruction: Заполните таблицу
+    word: pracować
+    translation: работать (прошедшее время)
+    rows:
+      - label: ja · м. р.
+        answer: pracowałem
+      - label: ja · ж. р.
+        answer: pracowałam
+      - label: ty · м. р.
+        answer: pracowałeś
+      - label: ty · ж. р.
+        answer: pracowałaś
+        given: true
+      - label: "on"
+        answer: pracował
+        given: true
+      - label: ona
+        answer: pracowała
+      - label: oni
+        answer: pracowali
+      - label: one
+        answer: pracowały
+    explanation: "Форму строят от инфинитива: *pracować → pracowałem*. Настоящее *pracuję* для неё не важно."
+
+  - id: cp-26
+    type: declension-table
+    instruction: Заполните таблицу
+    word: jeść
+    translation: есть, кушать (прошедшее время)
+    rows:
+      - label: ja · м. р.
+        answer: jadłem
+      - label: ja · ж. р.
+        answer: jadłam
+      - label: "on"
+        answer: jadł
+        given: true
+      - label: ona
+        answer: jadła
+      - label: my · есть мужчина
+        answer: jedliśmy
+      - label: oni
+        answer: jedli
+      - label: one
+        answer: jadły
+    explanation: "Перед -ł и -ły — a: *jadł, jadłem, jadły*. Перед -li — e: *jedli, jedliśmy*."
