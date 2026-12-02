@@ -20,7 +20,7 @@ public sealed class ExercisesEndpointsTests(ApiFactory factory)
         var sets = await _client.GetFromJsonAsync<ExerciseSetsResponse>("/api/exercises", Json, TestContext.Current.CancellationToken);
 
         Assert.NotNull(sets);
-        Assert.Equal(["mianownik", "dopelniacz", "biernik", "narzednik", "miejscownik"], sets.Sets.Select(s => s.Lesson).ToArray());
+        Assert.Equal(["mianownik", "dopelniacz", "biernik", "narzednik", "miejscownik", "celownik"], sets.Sets.Select(s => s.Lesson).ToArray());
         Assert.All(sets.Sets, s => Assert.True(s.Count >= ExerciseBank.SessionSize));
     }
 

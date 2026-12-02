@@ -1,0 +1,421 @@
+lesson: celownik
+exercises:
+  - id: cel-01
+    type: fill-gap
+    instruction: Вставьте слово в нужной форме
+    sentence: Kupuję ___ prezent.
+    base: siostra
+    answers: [siostrze]
+    translation: Я покупаю сестре подарок.
+    explanation: "Кому покупаю — дательный, что — винительный (*prezent*). Ж. р.: окончание -e, r → rze: *siostra → siostrze*."
+    mistakes:
+      - answer: "siostre"
+        explanation: "Если это *siostrę* без хвостика — это винительный, а кому покупаю — дательный. Дательный тоже на -e, но согласная перед ним меняется: r → rze, *siostrze*."
+      - answer: "siostrę"
+        explanation: "*siostrę* — винительный, как в *Mam siostrę*. Что покупаю — *prezent*, а кому — дательный: *siostrze*."
+      - answer: "siostry"
+        explanation: "*siostry* — родительный. Кому покупаю? — дательный: *siostrze*."
+
+  - id: cel-02
+    type: fill-gap
+    instruction: Вставьте слово в нужной форме
+    sentence: Zawsze mówię ___ prawdę.
+    base: mama
+    answers: [mamie]
+    translation: Я всегда говорю маме правду.
+    explanation: "Кому говорю — дательный, что — винительный (*prawdę*). Ж. р.: окончание -e, m → mie: *mama → mamie*."
+    mistakes:
+      - answer: "mame"
+        explanation: "Если это *mamę* без хвостика — это винительный, а кому — дательный. Дательный тоже на -e, но согласная перед ним меняется: m → mie, *mamie*."
+      - answer: "mamę"
+        explanation: "*mamę* — винительный. Что говорю — *prawdę*, а кому — дательный: *mamie*."
+      - answer: "mama"
+        explanation: "*mama* — именительный. Кому говорю? — дательный: *mamie*."
+
+  - id: cel-03
+    type: fill-gap
+    instruction: Вставьте слово в нужной форме
+    sentence: Piszę ___ wiadomość.
+    base: koleżanka
+    answers: [koleżance]
+    translation: Я пишу подруге сообщение.
+    explanation: "Кому пишу — дательный. Ж. р.: окончание -e, k → ce: *koleżanka → koleżance*."
+    mistakes:
+      - answer: "koleżanke"
+        explanation: "Если это *koleżankę* без хвостика — это винительный, а кому — дательный. Дательный тоже на -e, но согласная перед ним меняется: у ж. р. k → ce, *koleżance*."
+      - answer: "koleżankie"
+        explanation: "k → kie здесь не бывает: у ж. р. k меняется на c, *koleżance*. Как в предложном: *w Polsce*."
+      - answer: "koleżankę"
+        explanation: "*koleżankę* — винительный. Что пишу — *wiadomość*, а кому — дательный: *koleżance*."
+
+  - id: cel-04
+    type: fill-gap
+    instruction: Вставьте слово в нужной форме
+    sentence: Ewa dziękuje ___ za kwiaty.
+    base: córka
+    answers: [córce]
+    translation: Ева благодарит дочь за цветы.
+    explanation: "*dziękować* требует дательного (за что — *za* с винительным). Ж. р.: окончание -e, k → ce: *córka → córce*."
+    mistakes:
+      - answer: "córkę"
+        explanation: "В русском «благодарит дочь» — винительный, но *dziękować* требует дательного: *córce*."
+      - answer: "córke"
+        explanation: "Если это *córkę* без хвостика — это винительный, а после *dziękować* — дательный. Дательный тоже на -e, но согласная перед ним меняется: у ж. р. k → ce, *córce*."
+      - answer: "córki"
+        explanation: "*córki* — родительный. После *dziękować* — дательный: *córce*."
+
+  - id: cel-05
+    type: fill-gap
+    instruction: Вставьте слово в нужной форме
+    sentence: Syn pomaga ___.
+    base: ojciec
+    answers: [ojcu]
+    translation: Сын помогает отцу.
+    explanation: "*pomagać* требует дательного. *ojciec* — из немногих слов на -u, и e выпадает: *ojcu*."
+    mistakes:
+      - answer: "ojcowi"
+        explanation: "Падеж верный и e выпала верно, но *ojciec* — из немногих слов на -u: *ojcu*. Его запоминают."
+      - answer: "ojciecu"
+        explanation: "Окончание верное, но e выпадает, как в *ojcem*: *ojcu*."
+      - answer: "ojca"
+        explanation: "*ojca* — родительный (и винительный). *pomagać* требует дательного: *ojcu*."
+
+  - id: cel-06
+    type: fill-gap
+    instruction: Вставьте слово в нужной форме
+    sentence: Daję jeść ___.
+    base: pies
+    answers: [psu]
+    translation: Я даю собаке поесть (кормлю собаку).
+    explanation: "*Daję jeść* — дословно «даю есть»: кому? — дательный. *pies* — из немногих слов на -u, и e выпадает: *psu*."
+    mistakes:
+      - answer: "psa"
+        explanation: "*psa* — винительный, как в русском «кормлю собаку». Но *daję jeść* — «даю есть», кому? — дательный: *psu*."
+      - answer: "psowi"
+        explanation: "Падеж верный, но *pies* — из немногих слов на -u: *psu*. Его запоминают."
+      - answer: "piesu"
+        explanation: "Окончание верное, но e выпадает, как в *psem*: *psu*."
+
+  - id: cel-07
+    type: fill-gap
+    instruction: Вставьте слово в нужной форме
+    sentence: Daję ___ książkę.
+    base: student
+    answers: [studentowi]
+    translation: Я даю студенту книгу.
+    explanation: "Кому даю — дательный, что — винительный (*książkę*). Почти все мужские слова на согласную получают -owi: *studentowi*."
+    mistakes:
+      - answer: "studentu"
+        explanation: "Русское «студенту» подсказывает -у, но -u — только у немногих слов (*bratu, ojcu*). *student* получает общее -owi: *studentowi*."
+      - answer: "studenta"
+        explanation: "*studenta* — родительный (и винительный). Что даю — *książkę*, а кому — дательный: *studentowi*."
+      - answer: "student"
+        explanation: "*student* — именительный. Кому даю? — дательный: *studentowi*."
+
+  - id: cel-08
+    type: fill-gap
+    instruction: Вставьте слово в нужной форме
+    sentence: Tata kupuje ___ rower.
+    base: syn
+    answers: [synowi]
+    translation: Папа покупает сыну велосипед.
+    explanation: "Кому покупает — дательный. *syn* не входит в список на -u, поэтому получает общее -owi: *synowi*."
+    mistakes:
+      - answer: "synu"
+        explanation: "*synu* — предложный: *o synu*. В дательном *syn* получает общее окончание м. р. -owi: *synowi*."
+      - answer: "syna"
+        explanation: "*syna* — родительный (и винительный). Что покупает — *rower*, а кому — дательный: *synowi*."
+
+  - id: cel-09
+    type: fill-gap
+    instruction: Вставьте слово в нужной форме
+    sentence: "Mówię ___ „dzień dobry”."
+    base: nauczyciel
+    answers: [nauczycielowi]
+    translation: Я говорю учителю «здравствуйте».
+    explanation: "Кому говорю — дательный. М. р.: общее окончание -owi, *nauczycielowi*."
+    mistakes:
+      - answer: "nauczycielu"
+        explanation: "Русское «учителю» подсказывает -у, но -u — только у немногих слов (*bratu, ojcu*). *nauczyciel* получает -owi: *nauczycielowi*."
+      - answer: "nauczyciela"
+        explanation: "*nauczyciela* — родительный (и винительный). Кому говорю? — дательный: *nauczycielowi*."
+
+  - id: cel-10
+    type: fill-gap
+    instruction: Вставьте слово в нужной форме
+    sentence: Pokazuję ___ Kraków.
+    base: kolega
+    answers: [koledze]
+    translation: Я показываю приятелю Краков.
+    explanation: "Кому показываю — дательный. *kolega* — мужское слово на -a, оно меняется как женские: g → dze, *koledze*."
+    mistakes:
+      - answer: "kolegowi"
+        explanation: "Слово мужского рода, но оканчивается на -a и меняется как женские: -e, g → dze, *koledze*."
+      - answer: "kolege"
+        explanation: "Если это *kolegę* без хвостика — это винительный, а кому показываю — дательный. Дательный тоже на -e, но согласная перед ним меняется: g → dze, как *noga → nodze*, *koledze*."
+      - answer: "kolegę"
+        explanation: "*kolegę* — винительный. Что показываю — *Kraków*, а кому — дательный: *koledze*."
+
+  - id: cel-11
+    type: fill-gap
+    instruction: Вставьте слово в нужной форме
+    sentence: Kupuję ___ zabawkę.
+    base: dziecko
+    answers: [dziecku]
+    translation: Я покупаю ребёнку игрушку.
+    explanation: "Кому покупаю — дательный. Ср. р. получает -u: *dziecko → dziecku*."
+    mistakes:
+      - answer: "dzieckowi"
+        explanation: "-owi — окончание м. р. *dziecko* — ср. р., у него в дательном -u: *dziecku*."
+      - answer: "dziecka"
+        explanation: "*dziecka* — родительный. Кому покупаю? — дательный: *dziecku*."
+      - answer: "dziecko"
+        explanation: "*dziecko* — именительный. Кому покупаю? — дательный: *dziecku*."
+
+  - id: cel-12
+    type: fill-gap
+    instruction: Вставьте слово в нужной форме
+    sentence: Dzięki ___ znam polski.
+    base: nauczycielka
+    answers: [nauczycielce]
+    translation: Благодаря учительнице я знаю польский.
+    explanation: "*dzięki* («благодаря») требует дательного. Ж. р.: окончание -e, k → ce: *nauczycielce*."
+    mistakes:
+      - answer: "nauczycielke"
+        explanation: "Если это *nauczycielkę* без хвостика — это винительный, а после *dzięki* — дательный. Дательный тоже на -e, но согласная перед ним меняется: у ж. р. k → ce, *nauczycielce*."
+      - answer: "nauczycielki"
+        explanation: "*nauczycielki* — родительный. После *dzięki* — дательный, как и в русском «благодаря учительнице»: *nauczycielce*."
+      - answer: "nauczycielkę"
+        explanation: "*nauczycielkę* — винительный. После *dzięki* — дательный: *nauczycielce*."
+
+  - id: cel-13
+    type: multiple-choice
+    instruction: Выберите правильную форму
+    prompt: Dziękuję ___ za obiad.
+    options: [brata, bratu, bratowi]
+    answer: bratu
+    translation: Я благодарю брата за обед.
+    explanation: "*dziękować* требует дательного. *brat* — из немногих слов на -u: *bratu*."
+    mistakes:
+      - answer: "brata"
+        explanation: "В русском «благодарю брата» — винительный, но *dziękować* требует дательного: *bratu*."
+      - answer: "bratowi"
+        explanation: "Падеж верный, но *brat* — из немногих слов на -u: *bratu*. Его запоминают."
+
+  - id: cel-14
+    type: multiple-choice
+    instruction: Выберите правильную форму
+    prompt: Dziękuję ___.
+    options: [panowi, pana, panu]
+    answer: panu
+    translation: Спасибо вам (мужчине).
+    explanation: "Вежливое «вам» к мужчине — *panu*: *dziękować* требует дательного, а *pan* — из немногих слов на -u."
+    mistakes:
+      - answer: "pana"
+        explanation: "В русском «благодарю вас» — винительный, но *dziękować* требует дательного: *Dziękuję panu*."
+      - answer: "panowi"
+        explanation: "Падеж верный, но *pan* — из немногих слов на -u: *Dziękuję panu*."
+
+  - id: cel-15
+    type: multiple-choice
+    instruction: Выберите правильную форму
+    prompt: Dzięki ___ mam mieszkanie.
+    options: [babci, babcie, babcię]
+    answer: babci
+    translation: Благодаря бабушке у меня есть квартира.
+    explanation: "*dzięki* требует дательного. Ж. р. после мягкой согласной — -i, как в предложном: *babcia → babci*."
+    mistakes:
+      - answer: "babcie"
+        explanation: "-e получают женские слова с твёрдой основой: *mamie*. После мягкой ci — -i: *babci*. *babcie* — это мн. ч., «бабушки»."
+      - answer: "babcię"
+        explanation: "*babcię* — винительный. После *dzięki* — дательный: *babci*."
+
+  - id: cel-16
+    type: multiple-choice
+    instruction: Выберите правильную форму
+    prompt: Podaję ___ adres.
+    options: [kierowcowi, kierowcy, kierowcę]
+    answer: kierowcy
+    translation: Я называю водителю адрес.
+    explanation: "Кому говорю — дательный. *kierowca* — мужское слово на -a, оно меняется как женские: после c — -y, *kierowcy*."
+    mistakes:
+      - answer: "kierowcowi"
+        explanation: "Слово мужского рода, но оканчивается на -a и меняется как женские: *kierowcy*, а не -owi."
+      - answer: "kierowcę"
+        explanation: "*kierowcę* — винительный. Что говорю — *adres*, а кому — дательный: *kierowcy*."
+
+  - id: cel-17
+    type: multiple-choice
+    instruction: Выберите правильную форму
+    prompt: Pokazuję ___ rękę.
+    options: [lekarzowi, lekarzu, lekarza]
+    answer: lekarzowi
+    translation: Я показываю врачу руку.
+    explanation: "Кому показываю — дательный. *lekarz* получает общее окончание м. р. -owi: *lekarzowi*."
+    mistakes:
+      - answer: "lekarzu"
+        explanation: "Русское «врачу» подсказывает -у, но -u — только у немногих слов (*bratu, ojcu*). *lekarz* получает -owi: *lekarzowi*."
+      - answer: "lekarza"
+        explanation: "*lekarza* — родительный (и винительный). Что показываю — *rękę*, а кому — дательный: *lekarzowi*."
+
+  - id: cel-18
+    type: multiple-choice
+    instruction: Выберите правильную форму
+    prompt: Pomagam ___.
+    options: [koleżankam, koleżanki, koleżankom]
+    answer: koleżankom
+    translation: Я помогаю подругам.
+    explanation: "*pomagać* требует дательного. Во мн. ч. у слов всех родов окончание -om: *koleżankom*."
+    mistakes:
+      - answer: "koleżankam"
+        explanation: "Окончание -ам — из русского «подругам». В польском дательный мн. ч. — -om: *koleżankom*."
+      - answer: "koleżanki"
+        explanation: "*koleżanki* — именительный мн. ч. *pomagać* требует дательного: *koleżankom*."
+
+  - id: cel-19
+    type: multiple-choice
+    instruction: Выберите правильную форму
+    prompt: Jestem przeciwko ___.
+    options: [wojny, wojnie, wojnę]
+    answer: wojnie
+    translation: Я против войны.
+    explanation: "*przeciwko* («против») требует дательного. Ж. р.: окончание -e, n → nie: *wojna → wojnie*."
+    mistakes:
+      - answer: "wojny"
+        explanation: "В русском «против войны» — родительный, но *przeciwko* требует дательного: *wojnie*."
+      - answer: "wojnę"
+        explanation: "*wojnę* — винительный. После *przeciwko* — дательный: *wojnie*."
+
+  - id: cel-20
+    type: translation
+    instruction: Переведите на польский
+    source: Я благодарю бабушку.
+    answers: [Dziękuję babci., Ja dziękuję babci.]
+    explanation: "*dziękować* требует дательного, хотя в русском «благодарю бабушку» — винительный. После мягкой ci — -i: *Dziękuję babci*."
+    mistakes:
+      - answer: "Dziękuję babcię."
+        corrected: "Dziękuję babci."
+        explanation: "*babcię* — винительный, как в русском «благодарю бабушку». *dziękować* требует дательного: *Dziękuję babci*."
+      - answer: "Ja dziękuję babcię."
+        corrected: "Ja dziękuję babci."
+        explanation: "*babcię* — винительный, как в русском «благодарю бабушку». *dziękować* требует дательного: *Ja dziękuję babci*."
+      - answer: "Dziękuję babcie."
+        corrected: "Dziękuję babci."
+        explanation: "Если это *babcię* без хвостика — это винительный, а *dziękować* требует дательного. И -e в дательном получают только женские слова с твёрдой основой (*mamie*); после мягкой ci — -i: *Dziękuję babci*."
+
+  - id: cel-21
+    type: translation
+    instruction: Переведите на польский
+    source: Я показываю брату город.
+    answers:
+      - "Pokazuję bratu miasto."
+      - "Ja pokazuję bratu miasto."
+      - "Pokazuję miasto bratu."
+      - "Ja pokazuję miasto bratu."
+    explanation: "Кому показываю — дательный, *bratu*: *brat* — из немногих слов на -u. Что — винительный, у ср. р. он как именительный: *miasto*."
+    mistakes:
+      - answer: "Pokazuję bratowi miasto."
+        corrected: "Pokazuję bratu miasto."
+        explanation: "Падеж верный, но *brat* — из немногих слов на -u: *bratu*."
+      - answer: "Ja pokazuję bratowi miasto."
+        corrected: "Ja pokazuję bratu miasto."
+        explanation: "Падеж верный, но *brat* — из немногих слов на -u: *bratu*."
+      - answer: "Pokazuję miasto bratowi."
+        corrected: "Pokazuję miasto bratu."
+        explanation: "Падеж верный, но *brat* — из немногих слов на -u: *bratu*."
+
+  - id: cel-22
+    type: translation
+    instruction: Переведите на польский
+    source: Я даю детям яблоки.
+    answers:
+      - "Daję dzieciom jabłka."
+      - "Ja daję dzieciom jabłka."
+      - "Daję jabłka dzieciom."
+      - "Ja daję jabłka dzieciom."
+    explanation: "Кому даю — дательный. Во мн. ч. окончание -om, у *dzieci* оно добавляется к форме мн. ч.: *dzieciom*. Что — винительный: *jabłka*."
+    mistakes:
+      - answer: "Daję dzieciam jabłka."
+        corrected: "Daję dzieciom jabłka."
+        explanation: "Окончание -ам — из русского «детям». В польском дательный мн. ч. — -om: *dzieciom*."
+      - answer: "Daję jabłka dzieciam."
+        corrected: "Daję jabłka dzieciom."
+        explanation: "Окончание -ам — из русского «детям». В польском дательный мн. ч. — -om: *dzieciom*."
+      - answer: "Daję dzieci jabłka."
+        corrected: "Daję dzieciom jabłka."
+        explanation: "*dzieci* — именительный мн. ч. Кому даю? — дательный: *dzieciom*."
+
+  - id: cel-23
+    type: translation
+    instruction: Переведите на польский
+    source: Учитель помогает студентам.
+    answers: [Nauczyciel pomaga studentom., Nauczycielka pomaga studentom.]
+    explanation: "*pomagać* требует дательного. Во мн. ч. окончание -om добавляется к основе ед. ч.: *student → studentom*."
+    mistakes:
+      - answer: "Nauczyciel pomaga studentam."
+        corrected: "Nauczyciel pomaga studentom."
+        explanation: "Окончание -ам — из русского «студентам». В польском дательный мн. ч. — -om: *studentom*."
+      - answer: "Nauczyciel pomaga studenciom."
+        corrected: "Nauczyciel pomaga studentom."
+        explanation: "-om добавляют к основе ед. ч., а не к *studenci*: *student → studentom*. К форме мн. ч. — только у *dzieci, ludzie*."
+      - answer: "Nauczyciel pomaga studentowi."
+        corrected: "Nauczyciel pomaga studentom."
+        explanation: "*studentowi* — дательный ед. ч., «студенту». В задании «студентам» — мн. ч.: *studentom*."
+
+  - id: cel-24
+    type: declension-table
+    instruction: Заполните таблицу
+    word: kobieta
+    translation: женщина
+    rows:
+      - label: Именительный · ед. ч.
+        answer: kobieta
+        given: true
+      - label: Винительный · ед. ч.
+        answer: kobietę
+      - label: Дательный · ед. ч.
+        answer: kobiecie
+      - label: Именительный · мн. ч.
+        answer: kobiety
+        given: true
+      - label: Дательный · мн. ч.
+        answer: kobietom
+    explanation: "Дательный ед. ч. у ж. р. — как предложный: -e, t → cie, *kobiecie*. Во мн. ч. у всех родов -om, без смены согласной: *kobietom*."
+
+  - id: cel-25
+    type: declension-table
+    instruction: Заполните таблицу
+    word: chłopiec
+    translation: мальчик
+    rows:
+      - label: Именительный · ед. ч.
+        answer: chłopiec
+        given: true
+      - label: Родительный · ед. ч.
+        answer: chłopca
+        given: true
+      - label: Дательный · ед. ч.
+        answer: chłopcu
+      - label: Творительный · ед. ч.
+        answer: chłopcem
+    explanation: "Во всех падежах, кроме именительного, e выпадает: *chłopca, chłopcem*. В дательном *chłopiec* — из немногих слов на -u: *chłopcu*."
+
+  - id: cel-26
+    type: translation
+    instruction: Переведите на польский
+    source: Я покупаю маме цветы.
+    answers:
+      - "Kupuję mamie kwiaty."
+      - "Ja kupuję mamie kwiaty."
+      - "Kupuję kwiaty mamie."
+      - "Kupuję kwiaty dla mamy."
+      - "Ja kupuję kwiaty dla mamy."
+      - "Kupuję dla mamy kwiaty."
+    explanation: "Кому покупаю — дательный: *mamie*. Можно и через *dla* с родительным: *dla mamy*."
+    mistakes:
+      - answer: "Kupuję mamę kwiaty."
+        corrected: "Kupuję mamie kwiaty."
+        explanation: "*mamę* — винительный. Кому покупаю — дательный: *mamie*."
+      - answer: "Kupuję kwiaty dla mamie."
+        corrected: "Kupuję kwiaty dla mamy."
+        explanation: "После *dla* — родительный: *dla mamy*. Без предлога — дательный: *Kupuję mamie kwiaty*."
