@@ -3,7 +3,8 @@ import { afterEach, describe, expect, it, vi } from 'vitest'
 import { t } from '../i18n/index.ts'
 import { LessonsPage } from '../pages/lessons/LessonsPage.tsx'
 import { PlaceholderPage } from '../pages/PlaceholderPage.tsx'
-import { renderRoutes } from '../test/render.tsx'
+import type { AccountStatus } from '../shared/api/generated/model'
+import { renderRoutes, stubApi } from '../test/render.tsx'
 import { AppLayout } from './AppLayout.tsx'
 import { createQueryClient } from './queryClient.ts'
 
@@ -66,5 +67,52 @@ describe('AppLayout', () => {
     up = false
 
     expect(await screen.findByText(t.apiStatus.unavailable, {}, { timeout: 3000 })).toHaveAttribute('role', 'alert')
+  })
+
+  describe('account link', () => {
+    const version = { name: 'JużMówię', version: '1.0.0' }
+    const status = (overrides: Partial<AccountStatus>): AccountStatus => ({
+      signedIn: false,
+      name: null,
+      provider: null,
+      providers: [{ id: 'google', name: 'Google' }],
+      ...overrides,
+    })
+
+    it('offers sign-in to an anonymous visitor when providers exist', async () => {
+      stubApi({ '/api/version': version, '/api/account': status({}) })
+
+      renderAt('/lessons')
+
+      expect(await screen.findByRole('link', { name: t.account.signIn })).toHaveAttribute('href', '/login')
+    })
+
+    it('shows the name of a signed-in user, linking to the account', async () => {
+      stubApi({ '/api/version': version, '/api/account': status({ signedIn: true, name: 'Anna', provider: 'google' }) })
+
+      renderAt('/lessons')
+
+      expect(await screen.findByRole('link', { name: 'Anna' })).toHaveAttribute('href', '/account')
+      expect(screen.queryByRole('link', { name: t.account.signIn })).not.toBeInTheDocument()
+    })
+
+    it('falls back to a generic label when the token had no name', async () => {
+      stubApi({ '/api/version': version, '/api/account': status({ signedIn: true, provider: 'google' }) })
+
+      renderAt('/lessons')
+
+      expect(await screen.findByRole('link', { name: t.account.accountFallback })).toHaveAttribute('href', '/account')
+    })
+
+    it('shows nothing when no provider is configured', async () => {
+      stubApi({ '/api/version': version, '/api/account': status({ providers: [] }) })
+
+      renderAt('/lessons')
+
+      await waitFor(() => expect(fetch).toHaveBeenCalledWith('/api/account', expect.anything()))
+      await screen.findByRole('link', { name: t.account.privacyLink })
+      expect(screen.queryByRole('link', { name: t.account.signIn })).not.toBeInTheDocument()
+      expect(screen.queryByRole('link', { name: t.account.accountFallback })).not.toBeInTheDocument()
+    })
   })
 })

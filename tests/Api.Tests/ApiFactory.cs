@@ -1,6 +1,7 @@
 using Microsoft.AspNetCore.Hosting;
 using Microsoft.AspNetCore.Mvc.Testing;
 using Microsoft.Extensions.DependencyInjection;
+using PolishApp.Api.Features.Account;
 using PolishApp.Api.Features.Claude;
 using PolishApp.Api.Features.Exercises;
 
@@ -18,11 +19,14 @@ public class ApiFactory : WebApplicationFactory<Program>
     {
         builder.UseSetting($"{ClaudeOptions.Section}:{nameof(ClaudeOptions.UseFake)}", "true");
         builder.UseSetting($"{ClaudeOptions.Section}:{nameof(ClaudeOptions.Mode)}", Mode.ToString());
+        builder.UseSetting("Auth:DevLogin", "true");
         builder.UseSetting("RateLimits:AnswersPerMinute", AnswersPerMinute.ToString(System.Globalization.CultureInfo.InvariantCulture));
     }
 
     /// <summary>The fake client; only in <see cref="ClaudeMode.Live"/>.</summary>
     public FakeClaudeClient Claude => Services.GetRequiredService<FakeClaudeClient>();
+
+    public IUserAccounts Accounts => Services.GetRequiredService<IUserAccounts>();
 
     public IAnswerReviews Reviews => Services.GetRequiredService<IAnswerReviews>();
 }

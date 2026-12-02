@@ -1,7 +1,8 @@
 import { useQueryClient } from '@tanstack/react-query'
 import { useEffect, useRef } from 'react'
-import { Link, NavLink, Outlet, ScrollRestoration } from 'react-router'
+import { Link, NavLink, Outlet, ScrollRestoration, useLocation } from 'react-router'
 import { t } from '../i18n/index.ts'
+import { useGetAccount } from '../shared/api/generated/account/account.ts'
 import { useGetVersion } from '../shared/api/generated/app-info/app-info.ts'
 
 const sections = [
@@ -12,6 +13,8 @@ const sections = [
 ]
 
 export function AppLayout() {
+  const account = useGetAccount().data
+  const location = useLocation()
   // Polled only while the API is down, so the notice disappears once the server is back.
   const api = useGetVersion({
     query: { refetchInterval: (query) => (query.state.status === 'error' ? 5_000 : false) },
@@ -35,28 +38,51 @@ export function AppLayout() {
         <Link to="/lessons" lang="pl" className="font-display text-[32px] leading-none font-black tracking-[-0.02em] no-underline">
           <span className="text-vermilion">Już</span>Mówię
         </Link>
-        <nav
-          aria-label={t.nav.label}
-          className="flex flex-wrap gap-x-5 font-display text-base font-medium tracking-[0.03em] uppercase md:gap-x-8"
-        >
-          {sections.map((s) => (
-            <NavLink
-              key={s.to}
-              to={s.to}
-              className={({ isActive }) =>
-                `inline-block pt-3 pb-2.5 no-underline ${isActive ? 'bg-[image:var(--pen-line-red)] bg-[length:100%_5px] bg-bottom bg-no-repeat' : ''}`
-              }
-            >
-              {s.label}
-            </NavLink>
-          ))}
-        </nav>
+        <div className="flex flex-wrap items-center gap-x-5 md:gap-x-8">
+          <nav
+            aria-label={t.nav.label}
+            className="flex flex-wrap gap-x-5 font-display text-base font-medium tracking-[0.03em] uppercase md:gap-x-8"
+          >
+            {sections.map((s) => (
+              <NavLink
+                key={s.to}
+                to={s.to}
+                className={({ isActive }) =>
+                  `inline-block pt-3 pb-2.5 no-underline ${isActive ? 'bg-[image:var(--pen-line-red)] bg-[length:100%_5px] bg-bottom bg-no-repeat' : ''}`
+                }
+              >
+                {s.label}
+              </NavLink>
+            ))}
+          </nav>
+          {/* Before any sign-in provider is registered there is nothing to offer. */}
+          {account && account.providers.length > 0 &&
+            (account.signedIn ? (
+              <Link to="/account" className="inline-block pt-3 pb-2.5 font-display text-base font-medium tracking-[0.03em] no-underline">
+                {account.name ?? t.account.accountFallback}
+              </Link>
+            ) : (
+              <Link
+                to="/login"
+                state={{ from: location.pathname + location.search }}
+                className="inline-block pt-3 pb-2.5 font-display text-base font-medium tracking-[0.03em] uppercase no-underline"
+              >
+                {t.account.signIn}
+              </Link>
+            ))}
+        </div>
       </header>
 
       <div className="flex-1">
         <Outlet />
       </div>
       <ScrollRestoration />
+
+      <footer data-print="hide" className="px-4 pb-4 md:px-10">
+        <Link to="/privacy" className="btn-quiet">
+          {t.account.privacyLink}
+        </Link>
+      </footer>
 
       {api.isError && (
         <div

@@ -1,5 +1,8 @@
 import { createBrowserRouter, Navigate } from 'react-router'
 import { t } from '../i18n/index.ts'
+import { AccountPage } from '../pages/account/AccountPage.tsx'
+import { LoginPage } from '../pages/account/LoginPage.tsx'
+import { PrivacyPage } from '../pages/account/PrivacyPage.tsx'
 import { ExercisesPage } from '../pages/exercises/ExercisesPage.tsx'
 import { SessionPage } from '../pages/exercises/SessionPage.tsx'
 import { CheatSheetPage } from '../pages/cheatsheet/CheatSheetPage.tsx'
@@ -21,6 +24,9 @@ export const router = createBrowserRouter([
       { path: 'exercises/:lesson', element: <SessionPage /> },
       { path: 'cheatsheet', element: <CheatSheetPage /> },
       { path: 'mistakes', element: <MistakesPage /> },
+      { path: 'login', element: <LoginPage /> },
+      { path: 'account', element: <AccountPage /> },
+      { path: 'privacy', element: <PrivacyPage /> },
       { path: '*', element: <PlaceholderPage title={t.notFound.title} note={t.notFound.note} /> },
     ],
   },

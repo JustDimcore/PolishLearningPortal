@@ -5,6 +5,7 @@
  * OpenAPI spec version: 1.0.0
  */
 
+export * from './accountStatus';
 export * from './answerCheck';
 export * from './cheatSheetResponse';
 export * from './checkRequest';
@@ -56,6 +57,7 @@ export * from './richLine';
 export * from './richRow';
 export * from './searchFormsParams';
 export * from './sessionResponse';
+export * from './signInProvider';
 export * from './sseItemOfstring';
 export * from './startSessionParams';
 export * from './verdict';

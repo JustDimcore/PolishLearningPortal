@@ -1,5 +1,6 @@
-import { Link } from 'react-router'
+import { Link, useLocation } from 'react-router'
 import { format, t } from '../../i18n/index.ts'
+import { useGetAccount } from '../../shared/api/generated/account/account.ts'
 import type { LessonLink } from '../../shared/api/generated/model'
 import type { PracticeSession } from '../../shared/storage/db.ts'
 import { ExerciseDigest } from './ExerciseDigest.tsx'
@@ -18,6 +19,8 @@ const quiet = 'btn-quiet'
 
 /** End of a session: score, the mistakes with corrections, and where to go next. */
 export function SessionSummary({ session, lessonTitle, nextLesson, onRepeat, onRestart }: Props) {
+  const account = useGetAccount().data
+  const location = useLocation()
   const { correct } = score(session)
   const mistakes = session.exercises
     .map((exercise, index) => ({ exercise, index, result: session.results[exercise.id] }))
@@ -119,6 +122,16 @@ export function SessionSummary({ session, lessonTitle, nextLesson, onRepeat, onR
             </>
           )}
         </section>
+
+        {account && !account.signedIn && account.providers.length > 0 && (
+          <p className="m-0 text-[15px] text-muted">
+            <span aria-hidden="true" className="font-sans">↳ </span>
+            {t.account.summaryNote}{' '}
+            <Link to="/login" state={{ from: location.pathname + location.search }}>
+              {t.account.summaryLink}
+            </Link>
+          </p>
+        )}
       </div>
     </main>
   )

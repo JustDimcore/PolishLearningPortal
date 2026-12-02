@@ -1,5 +1,7 @@
 using Azure.Core;
 using Azure.Identity;
+using Microsoft.AspNetCore.DataProtection;
+using Microsoft.AspNetCore.DataProtection.EntityFrameworkCore;
 using Microsoft.EntityFrameworkCore;
 using Microsoft.EntityFrameworkCore.Design;
 
@@ -9,10 +11,22 @@ namespace PolishApp.Api.Infrastructure.Data;
 /// The app's PostgreSQL database. Features keep their entities and mappings next to their code
 /// (<see cref="IEntityTypeConfiguration{TEntity}"/> in this assembly); the context only collects them.
 /// </summary>
-public sealed class AppDbContext(DbContextOptions<AppDbContext> options) : DbContext(options)
+public sealed class AppDbContext(DbContextOptions<AppDbContext> options) : DbContext(options), IDataProtectionKeyContext
 {
-    protected override void OnModelCreating(ModelBuilder modelBuilder) =>
+    /// <summary>Data Protection keys (sign-in cookies), shared by all instances and kept across restarts.</summary>
+    public DbSet<DataProtectionKey> DataProtectionKeys { get; set; } = null!;
+
+    protected override void OnModelCreating(ModelBuilder modelBuilder)
+    {
         modelBuilder.ApplyConfigurationsFromAssembly(typeof(AppDbContext).Assembly);
+        modelBuilder.Entity<DataProtectionKey>(key =>
+        {
+            key.ToTable("data_protection_keys");
+            key.Property(k => k.Id).HasColumnName("id");
+            key.Property(k => k.FriendlyName).HasColumnName("friendly_name");
+            key.Property(k => k.Xml).HasColumnName("xml");
+        });
+    }
 }
 
 internal static class AppDataSetup
@@ -44,6 +58,7 @@ internal static class AppDataSetup
                         failureRefreshInterval: TimeSpan.FromSeconds(10)));
                 }
             }));
+            services.AddDataProtection().SetApplicationName("JuzMowie").PersistKeysToDbContext<AppDbContext>();
             services.AddHealthChecks().AddDbContextCheck<AppDbContext>("db", tags: ["ready"]);
         }
 

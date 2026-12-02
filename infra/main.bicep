@@ -18,6 +18,14 @@ param image string = 'ghcr.io/justdimcore/polishlearningportal:latest'
 @description('GitHub repository allowed to deploy through OIDC from its "production" environment, as owner@ownerId/name@repoId.')
 param githubRepository string = 'JustDimcore@26014392/PolishLearningPortal@1473688238'
 
+// Sign-in uses OpenID Connect with id_token + form_post: only client ids, which are not secrets. Empty = the provider
+// is off and the site shows no sign-in. Registration: infra/README.md.
+@description('Client id of the Google OAuth client; empty turns Google sign-in off.')
+param googleClientId string = ''
+
+@description('Application (client) id of the Microsoft Entra app registration; empty turns Microsoft sign-in off.')
+param microsoftClientId string = ''
+
 var suffix = uniqueString(resourceGroup().id)
 var databaseName = 'polish_app'
 
@@ -178,6 +186,8 @@ resource app 'Microsoft.App/containerApps@2024-03-01' = {
             { name: 'AllowedHosts', value: '*' }
             // TLS ends at the ingress: trust its X-Forwarded-For/Proto for client addresses and https.
             { name: 'ASPNETCORE_FORWARDEDHEADERS_ENABLED', value: 'true' }
+            { name: 'Auth__Google__ClientId', value: googleClientId }
+            { name: 'Auth__Microsoft__ClientId', value: microsoftClientId }
           ]
           probes: [
             {

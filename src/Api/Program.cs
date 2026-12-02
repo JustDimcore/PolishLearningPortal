@@ -1,3 +1,4 @@
+using PolishApp.Api.Features.Account;
 using PolishApp.Api.Features.AppInfo;
 using PolishApp.Api.Features.CheatSheet;
 using PolishApp.Api.Features.Claude;
@@ -27,6 +28,7 @@ try
     builder.Services.AddLessons(builder.Configuration);
     builder.Services.AddCheatSheet(builder.Configuration);
     builder.Services.AddAppData(builder.Configuration);
+    builder.Services.AddAccount(builder.Configuration, builder.Environment);
     builder.Services.AddClaude(builder.Configuration);
     builder.Services.AddExercises(builder.Configuration);
 
@@ -43,6 +45,8 @@ try
     app.UseStatusCodePages();
     app.UseSerilogRequestLogging();
     app.UseRateLimiter();
+    app.UseAuthentication();
+    app.UseAuthorization();
 
     if (app.Environment.IsDevelopment())
     {
@@ -54,6 +58,7 @@ try
 
     var api = app.MapGroup("/api");
     api.MapAppInfoEndpoints();
+    api.MapAccountEndpoints();
     api.MapLessonsEndpoints();
     api.MapCheatSheetEndpoints();
     api.MapExercisesEndpoints();

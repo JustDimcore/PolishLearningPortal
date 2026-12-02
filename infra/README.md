@@ -34,6 +34,23 @@ gh variable set AZURE_CONTAINER_APP --body juzmowie
 
 Дальше каждый push в `main` собирает образ и job `deploy` переключает приложение на него (`az containerapp update --image ...:sha-<коммит>`), затем проверяет `/health/ready`.
 
+## Вход через Google и Microsoft
+
+Вход — OpenID Connect с `id_token` через `form_post`: сайту нужны только client ID, секретов нет. Пока параметры `googleClientId` и `microsoftClientId` в `main.bicep` пустые, провайдер выключен; если пусты оба, кнопки «Войти» на сайте нет. Адрес сайта ниже — `<host>` (вывод `url` развёртывания).
+
+Локально настоящие провайдеры не работают (для `form_post` браузер требует HTTPS) — для разработки есть вход `dev`: `dotnet run --project src/Api -- --Auth:DevLogin=true`.
+
+**Microsoft** (личные и рабочие аккаунты):
+
+```powershell
+az ad app create --display-name "JużMówię" --sign-in-audience AzureADandPersonalMicrosoftAccount --web-redirect-uris https://<host>/api/account/callback/microsoft --enable-id-token-issuance true --query appId -o tsv
+az ad app update --id <appId> --set api.requestedAccessTokenVersion=2
+```
+
+**Google**: [Google Cloud Console](https://console.cloud.google.com/) → новый проект → APIs & Services → OAuth consent screen (External; название, email поддержки; scopes `openid`, `profile`; опубликовать) → Credentials → Create credentials → OAuth client ID → Web application, Authorized redirect URI `https://<host>/api/account/callback/google`. Нужен только Client ID; Client secret не используется.
+
+Затем впишите оба ID значениями по умолчанию параметров в `main.bicep` (это не секреты — так их не потеряет следующий `az deployment group create`) и разверните заново.
+
 ## Изменения инфраструктуры
 
 Правка `main.bicep` → снова `az deployment group create ...` (команда идемпотентна). Учтите: образ при этом вернётся к параметру `image` (`:latest`, тот же последний `main`), следующий push снова поставит образ коммита.
