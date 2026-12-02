@@ -75,7 +75,7 @@ jobs:
             type=raw,value=latest,enable={{is_default_branch}}
       # The published image is the hosted site's: no Claude CLI, chiseled runtime (Dockerfile target "site").
       # Pull requests only build it; it is pushed to GHCR after merging to main.
-      - uses: docker/build-push-action@v6
+      - uses: docker/build-push-action@v7
         with:
           context: .
           target: site
@@ -85,7 +85,7 @@ jobs:
           cache-from: type=gha
           cache-to: type=gha,mode=max
       # The full image (with the Claude CLI) is what docker compose runs locally: built to catch breakage, not pushed.
-      - uses: docker/build-push-action@v6
+      - uses: docker/build-push-action@v7
         with:
           context: .
           target: final
