@@ -32,6 +32,8 @@ resource budget 'Microsoft.Consumption/budgets@2023-11-01' = {
         operator: 'GreaterThan'
         threshold: 100
         thresholdType: 'Actual'
+        // The email goes through the action group; the API still requires the list.
+        contactEmails: []
         contactGroups: [actionGroupId]
       }
     }

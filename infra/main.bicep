@@ -126,13 +126,12 @@ resource database 'Microsoft.DBforPostgreSQL/flexibleServers/databases@2024-08-0
   }
 }
 
-resource appIsDatabaseAdmin 'Microsoft.DBforPostgreSQL/flexibleServers/administrators@2024-08-01' = {
-  parent: postgres
-  name: appIdentity.properties.principalId
-  properties: {
-    principalType: 'ServicePrincipal'
+module appIsDatabaseAdmin 'postgres-admin.bicep' = {
+  name: 'postgres-admin'
+  params: {
+    serverName: postgres.name
+    principalId: appIdentity.properties.principalId
     principalName: appIdentity.name
-    tenantId: tenant().tenantId
   }
   dependsOn: [database, allowAzure]
 }
