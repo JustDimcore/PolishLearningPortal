@@ -9,3 +9,9 @@ groups:
       - miejscownik
       - celownik
       - wolacz
+  - id: verbs
+    title: Глаголы
+    lessons:
+      - czas-terazniejszy-1
+      - czas-terazniejszy-2
+      - czasowniki-modalne

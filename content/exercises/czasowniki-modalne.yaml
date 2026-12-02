@@ -1,0 +1,477 @@
+lesson: czasowniki-modalne
+exercises:
+  - id: mod-01
+    type: fill-gap
+    instruction: Вставьте глагол в нужной форме
+    sentence: Nie ___ czekać.
+    base: chcieć
+    answers: [chcę]
+    translation: Я не хочу ждать.
+    explanation: "Форма *ja* у *chcieć* кончается на -ę: *chc{ę}*. Второй глагол остаётся в инфинитиве."
+    mistakes:
+      - answer: "chce"
+        explanation: "*chce* — «он хочет». Форма *ja* — с -ę: *chc{ę}*."
+      - answer: "chcem"
+        explanation: "-m — у глаголов вроде *czytam, umiem*. У *chcieć* форма *ja* на -ę: *chc{ę}*."
+      - answer: "chcieć"
+        explanation: "*chcieć* — инфинитив. Первый глагол меняется по лицам: *chc{ę}*."
+
+  - id: mod-02
+    type: fill-gap
+    instruction: Вставьте глагол в нужной форме
+    sentence: Kasiu, ___ iść do kina?
+    base: chcieć
+    answers: [chcesz]
+    translation: Кася, хочешь пойти в кино?
+    explanation: "*chcieć* — тип -ę, -esz: *chcę, chc{esz}*."
+    mistakes:
+      - answer: "chczesz"
+        explanation: "Окончание верное, но ч, как в русском «хочешь», здесь нет: пишется c, *chc{esz}*."
+      - answer: "chcisz"
+        explanation: "-isz — у *musieć*: *musisz*. У *chcieć* форма *ty* на -esz: *chc{esz}*."
+      - answer: "chce"
+        explanation: "*chce* — «он хочет» или «она хочет». К Касе обращаются на *ty*: *chc{esz}*."
+
+  - id: mod-03
+    type: fill-gap
+    instruction: Вставьте глагол в нужной форме
+    sentence: Dzieci nie ___ spać.
+    base: chcieć
+    answers: [chcą]
+    translation: Дети не хотят спать.
+    explanation: "*dzieci* — мн. ч., форма *oni, one*. У *chcieć* она на -ą: *chc{ą}*."
+    mistakes:
+      - answer: "chcieją"
+        explanation: "-eją — у *umieć*: *umieją*. У *chcieć* форма *oni, one* на -ą: *chc{ą}*."
+      - answer: "chce"
+        explanation: "*chce* — ед. ч.: «ребёнок хочет». *dzieci* — мн. ч.: *chc{ą}*."
+      - answer: "chcę"
+        explanation: "*chcę* — «я хочу». Форма *oni, one* — с -ą: *chc{ą}*."
+
+  - id: mod-04
+    type: fill-gap
+    instruction: Вставьте глагол в нужной форме
+    sentence: Mamy czas, ___ iść do parku.
+    base: móc
+    answers: [możemy]
+    translation: У нас есть время, мы можем пойти в парк.
+    explanation: "У *móc* g — только в формах *ja* и *oni, one*. В форме *my* — ż: *moż{emy}*."
+    mistakes:
+      - answer: "możem"
+        explanation: "«Мы можем» кончается на -m, а польская форма *my* — на -my: *moż{emy}*."
+      - answer: "mogemy"
+        explanation: "Окончание верное, но g — только в *mogę* и *mogą*. В остальных формах ż: *moż{emy}*."
+      - answer: "mogę"
+        explanation: "*mogę* — «я могу». Здесь «мы можем»: *moż{emy}*."
+
+  - id: mod-05
+    type: fill-gap
+    instruction: Вставьте глагол в нужной форме
+    sentence: Czy pan ___ dzisiaj pracować?
+    base: móc
+    answers: [może]
+    translation: Вы можете сегодня работать? (к мужчине)
+    explanation: "С *pan* глагол стоит как с *on, ona*: *moż{e}*."
+    mistakes:
+      - answer: "możecie"
+        explanation: "*możecie* — форма *wy*, к нескольким людям. С *pan* глагол стоит как с *on, ona*: *moż{e}*."
+      - answer: "możesz"
+        explanation: "*możesz* — «ты можешь». Вежливое *pan* требует формы, как с *on, ona*: *moż{e}*."
+      - answer: "moge"
+        explanation: "g — только в *mogę* и *mogą*. В форме *on, ona* — ż: *moż{e}*."
+
+  - id: mod-06
+    type: fill-gap
+    instruction: Вставьте глагол в нужной форме
+    sentence: Rodzice ___ jechać do Krakowa.
+    base: musieć
+    answers: [muszą]
+    translation: Родителям нужно ехать в Краков.
+    explanation: "*rodzice* — форма *oni*. У *musieć* в *ja* и *oni, one* — sz: *muszę, musz{ą}*."
+    mistakes:
+      - answer: "musią"
+        explanation: "Окончание -ą верное, но согласная другая: в *ja* и *oni, one* — sz, *musz{ą}*."
+      - answer: "musieją"
+        explanation: "-eją — у *umieć*: *umieją*. У *musieć* форма *oni, one* — *musz{ą}*."
+      - answer: "musi"
+        explanation: "*musi* — ед. ч. (*on, ona*). *rodzice* — мн. ч.: *musz{ą}*."
+
+  - id: mod-07
+    type: fill-gap
+    instruction: Вставьте глагол в нужной форме
+    sentence: Dzieci, ___ się uczyć!
+    base: musieć
+    answers: [musicie]
+    translation: Дети, вы должны учиться!
+    explanation: "К детям обращаются на *wy*. У *musieć* форма *wy* — с s и -icie: *mus{icie}*."
+    mistakes:
+      - answer: "muszecie"
+        explanation: "sz — только в *muszę* и *muszą*, а окончание *wy* здесь -icie: *mus{icie}*."
+      - answer: "musiecie"
+        explanation: "-ecie — у *chcieć* и *móc* (*chcecie, możecie*). У *musieć* форма *wy* на -icie: *mus{icie}*."
+      - answer: "muszą"
+        explanation: "*muszą* — «они должны». Здесь к детям обращаются, форма *wy*: *mus{icie}*."
+
+  - id: mod-08
+    type: fill-gap
+    instruction: Вставьте глагол в нужной форме
+    sentence: Ola i Adam ___ gotować.
+    base: umieć
+    answers: [umieją]
+    translation: Оля и Адам умеют готовить.
+    explanation: "*umieć* меняется как *rozumieć*: *oni rozumieją, umi{eją}*."
+    mistakes:
+      - answer: "umią"
+        explanation: "У *umieć* форма *oni, one* — на -eją, как *rozumieją*: *umi{eją}*."
+      - answer: "umie"
+        explanation: "*umie* — ед. ч. (*on, ona*). Оля и Адам — *oni*: *umi{eją}*."
+      - answer: "umiedzą"
+        explanation: "-dzą — у *wiedzieć* и *jeść*: *wiedzą, jedzą*. *umieć* — как *rozumieć*: *umi{eją}*."
+
+  - id: mod-09
+    type: fill-gap
+    instruction: Вставьте глагол в нужной форме
+    sentence: W muzeum nie wolno ___ zdjęć.
+    base: robię
+    answers: [robić]
+    translation: В музее нельзя фотографировать.
+    explanation: "После *nie wolno* глагол стоит в инфинитиве: *robić*. *zdjęć* — родительный мн. ч. от *zdjęcia* после отрицания, его разберём позже."
+    mistakes:
+      - answer: "robię"
+        explanation: "*robię* — «я делаю». После *nie wolno* нужен инфинитив: *robić*."
+      - answer: "robi"
+        explanation: "*robi* — форма *on, ona*. После *nie wolno* нужен инфинитив: *robić*."
+      - answer: "robieć"
+        explanation: "Инфинитив нужен, но он кончается на -ić: *robić*."
+
+  - id: mod-10
+    type: fill-gap
+    instruction: Вставьте глагол в нужной форме
+    sentence: Babcia ___ pomocy.
+    base: potrzebować
+    answers: [potrzebuje]
+    translation: Бабушке нужна помощь.
+    explanation: "*potrzebować* меняется как *pracować*: -owa- → -uj-, *on, ona potrzebuj{e}*."
+    mistakes:
+      - answer: "potrzebuję"
+        explanation: "*potrzebuję* — «мне нужно», форма *ja*. Бабушка — *ona*, без хвостика: *potrzebuj{e}*."
+      - answer: "potrzebowa"
+        explanation: "*potrzebować* — не как *czytać*, а как *pracować*: -owa- → -uj-, *potrzebuj{e}*."
+      - answer: "potrzebowaje"
+        explanation: "-owa- целиком меняется на -uj-, как *pracuje*: *potrzebuj{e}*."
+
+  - id: mod-11
+    type: fill-gap
+    instruction: Вставьте слово в нужной форме
+    sentence: Tomek potrzebuje ___.
+    base: klucz
+    answers: [klucza]
+    translation: Томеку нужен ключ.
+    explanation: "*potrzebować* требует родительного: *klucz → klucz{a}*."
+    mistakes:
+      - answer: "klucz"
+        explanation: "*klucz* — именительный и винительный. После *potrzebować* — родительный: *klucz{a}*."
+      - answer: "kluczu"
+        explanation: "Нужен родительный, а *kluczu* — предложный (и звательный). Родительный: *klucz{a}*."
+      - answer: "kluczem"
+        explanation: "*kluczem* — творительный. После *potrzebować* — родительный: *klucz{a}*."
+
+  - id: mod-12
+    type: multiple-choice
+    instruction: Выберите правильную форму
+    prompt: ___ iść do domu.
+    options: [Mi trzeba, Muszę, Musię]
+    answer: Muszę
+    translation: Мне надо идти домой.
+    explanation: "О конкретном человеке говорят с личным глаголом: «мне надо» — *muszę*."
+    mistakes:
+      - answer: "Mi trzeba"
+        explanation: "Калька с русского «мне надо». Говорят *Muszę iść*, а *trzeba* — без лица: *Trzeba iść*."
+      - answer: "Musię"
+        explanation: "Глагол верный, но в форме *ja* не s, а sz: *muszę*."
+
+  - id: mod-13
+    type: multiple-choice
+    instruction: Выберите правильное слово
+    prompt: W szkole ___ palić.
+    options: [nie trzeba, nie musisz, nie wolno]
+    answer: nie wolno
+    translation: В школе нельзя курить.
+    explanation: "Запрет, «нельзя» — *nie wolno*."
+    mistakes:
+      - answer: "nie trzeba"
+        explanation: "*nie trzeba* — «не обязательно», это не запрет. «Нельзя» — *nie wolno*."
+      - answer: "nie musisz"
+        explanation: "*nie musisz* — «тебе не обязательно», это не запрет. «Нельзя» — *nie wolno*."
+
+  - id: mod-14
+    type: multiple-choice
+    instruction: Выберите правильное слово
+    prompt: Jutro jest sobota, ___ iść do pracy.
+    options: [nie wolno, nie trzeba, nie można]
+    answer: nie trzeba
+    translation: Завтра суббота, идти на работу не обязательно.
+    explanation: "Не обязательно, но и не запрещено — *nie trzeba*."
+    mistakes:
+      - answer: "nie wolno"
+        explanation: "*nie wolno* — «нельзя», запрет. «Не обязательно» — *nie trzeba*."
+      - answer: "nie można"
+        explanation: "*nie można* — «нельзя», запрет или невозможность. «Не обязательно» — *nie trzeba*."
+
+  - id: mod-15
+    type: multiple-choice
+    instruction: Выберите правильное слово
+    prompt: Przepraszam, ___ tu parkować?
+    options: [może, możno, można]
+    answer: można
+    translation: Извините, здесь можно парковаться?
+    explanation: "«Можно» — *można*, с -a. Слово не меняется по лицам."
+    mistakes:
+      - answer: "może"
+        explanation: "*może* — «он может». «Можно» без лица — *można*."
+      - answer: "możno"
+        explanation: "Слово похоже на русское, но кончается на -a: *można*."
+
+  - id: mod-16
+    type: multiple-choice
+    instruction: Выберите правильное слово
+    prompt: Marek nie ___, gdzie jest apteka.
+    options: [zna, wie, umie]
+    answer: wie
+    translation: Марек не знает, где аптека.
+    explanation: "Знать факт (где, что, почему) — *wiedzieć*: *nie wie, gdzie…*"
+    mistakes:
+      - answer: "zna"
+        explanation: "*zna* — «знаком с кем-то, с чем-то»: *Marek zna Kraków*. Перед *gdzie* — *wie*."
+      - answer: "umie"
+        explanation: "*umie* — «умеет», навык: *Marek umie pływać*. Знать, где что находится, — *wie*."
+
+  - id: mod-17
+    type: multiple-choice
+    instruction: Выберите правильную форму
+    prompt: Jutro mam czas, ___ jechać do babci.
+    options: [umiem, możę, mogę]
+    answer: mogę
+    translation: Завтра у меня есть время, я могу поехать к бабушке.
+    explanation: "Возможность (есть время) — *móc*. Форма *ja* с g: *mog{ę}*."
+    mistakes:
+      - answer: "umiem"
+        explanation: "*umiem* — навык, «умею». Здесь возможность, есть время: *mogę*."
+      - answer: "możę"
+        explanation: "Глагол верный, но ż нет в формах *ja* и *oni, one*: *mog{ę}*."
+
+  - id: mod-18
+    type: multiple-choice
+    instruction: Выберите правильную форму
+    prompt: Marek nie ___ pływać, ale się uczy.
+    options: [umie, może, umi]
+    answer: umie
+    translation: Марек не умеет плавать, но учится.
+    explanation: "Навык — *umieć*. Форма *on, ona*: *umi{e}*, как *rozumie*."
+    mistakes:
+      - answer: "może"
+        explanation: "*nie może* — «не может», нет возможности. Здесь нет навыка: *nie umie*."
+      - answer: "umi"
+        explanation: "Глагол верный, ошибка в окончании: *umi{e}*, как *rozumie*."
+
+  - id: mod-19
+    type: multiple-choice
+    instruction: Выберите правильную форму
+    prompt: "Dzień dobry, ___ kupić bilet."
+    options: [chciałbym, chciałabym, chciała]
+    answer: chciałabym
+    translation: Здравствуйте, я хотела бы купить билет. (говорит женщина)
+    explanation: "Вежливое «я хотела бы» женщина говорит так: *chciałabym*. *kupić* — «купить», виды глагола разберём отдельно."
+    mistakes:
+      - answer: "chciałbym"
+        explanation: "*chciałbym* говорит мужчина. Женщина говорит *chciałabym*."
+      - answer: "chciała"
+        explanation: "*chciała* — «она хотела» (прошедшее время разберём позже). «Я хотела бы» — *chciałabym*, слово запоминают целиком."
+
+  - id: mod-20
+    type: translation
+    instruction: Переведите на польский
+    source: Здесь нельзя парковаться.
+    answers:
+      - "Nie wolno tu parkować."
+      - "Tu nie wolno parkować."
+      - "Nie wolno tutaj parkować."
+      - "Tutaj nie wolno parkować."
+      - "Nie wolno parkować tu."
+      - "Nie wolno parkować tutaj."
+      - "Nie można tu parkować."
+      - "Tu nie można parkować."
+      - "Nie można tutaj parkować."
+      - "Tutaj nie można parkować."
+      - "Nie można parkować tu."
+      - "Nie można parkować tutaj."
+    explanation: "«Нельзя» — *nie wolno* или *nie można*, после них инфинитив: *parkować*."
+    mistakes:
+      - answer: "Nie trzeba tu parkować."
+        corrected: "Nie wolno tu parkować."
+        explanation: "*nie trzeba* — «не обязательно». «Нельзя» — *nie wolno* или *nie można*."
+      - answer: "Nie musisz tu parkować."
+        corrected: "Nie wolno tu parkować."
+        explanation: "*nie musisz* — «тебе не обязательно», это не запрет. «Нельзя» — *nie wolno* или *nie można*."
+      - answer: "Nie możno tu parkować."
+        corrected: "Nie można tu parkować."
+        explanation: "Слово похоже на русское, но кончается на -a: *nie można*."
+      - answer: "Nie wolno się tu parkować."
+        corrected: "Nie wolno tu parkować."
+        explanation: "В русском «парковаться» есть «-ся», а в *parkować* слово *się* не нужно: *Nie wolno tu parkować*."
+
+  - id: mod-21
+    type: translation
+    instruction: Переведите на польский
+    source: Тебе не обязательно сегодня работать.
+    answers:
+      - "Nie musisz dzisiaj pracować."
+      - "Nie musisz dziś pracować."
+      - "Nie musisz pracować dzisiaj."
+      - "Nie musisz pracować dziś."
+      - "Dzisiaj nie musisz pracować."
+      - "Dziś nie musisz pracować."
+      - "Ty nie musisz dzisiaj pracować."
+      - "Ty nie musisz dziś pracować."
+      - "Ty dzisiaj nie musisz pracować."
+      - "Ty dziś nie musisz pracować."
+    explanation: "«Тебе не обязательно» — *nie musisz* и инфинитив."
+    mistakes:
+      - answer: "Nie wolno ci dzisiaj pracować."
+        corrected: "Nie musisz dzisiaj pracować."
+        explanation: "*nie wolno ci* — «тебе нельзя», запрет. «Не обязательно» — *nie musisz*."
+      - answer: "Ci nie trzeba dzisiaj pracować."
+        corrected: "Nie musisz dzisiaj pracować."
+        explanation: "Калька с русского «тебе не надо». О конкретном человеке говорят с личным глаголом: *nie musisz*."
+      - answer: "Nie trzeba dzisiaj pracować."
+        verdict: almost
+        corrected: "Nie musisz dzisiaj pracować."
+        explanation: "Фраза верная, но в ней нет «тебе»: сегодня вообще не обязательно работать. О «тебе» — *nie musisz*."
+
+  - id: mod-22
+    type: translation
+    instruction: Переведите на польский
+    source: Я знаю Анну, но не знаю, где она живёт.
+    answers:
+      - "Znam Annę, ale nie wiem, gdzie mieszka."
+      - "Znam Annę, ale nie wiem, gdzie ona mieszka."
+      - "Ja znam Annę, ale nie wiem, gdzie mieszka."
+      - "Ja znam Annę, ale nie wiem, gdzie ona mieszka."
+      - "Znam Annę, ale nie wiem, gdzie Anna mieszka."
+      - "Znam Annę, ale nie wiem, gdzie mieszka Anna."
+    explanation: "Знать человека — *znać*: *znam Annę*. Знать факт — *wiedzieć*: *nie wiem, gdzie*."
+    mistakes:
+      - answer: "Znam Annę, ale nie znam, gdzie mieszka."
+        corrected: "Znam Annę, ale nie wiem, gdzie mieszka."
+        explanation: "*znam Annę* — верно. Но где она живёт — это факт: *nie wiem, gdzie*."
+      - answer: "Znam Annę, ale nie znam, gdzie ona mieszka."
+        corrected: "Znam Annę, ale nie wiem, gdzie ona mieszka."
+        explanation: "*znam Annę* — верно. Но где она живёт — это факт: *nie wiem, gdzie*."
+      - answer: "Wiem Annę, ale nie wiem, gdzie mieszka."
+        corrected: "Znam Annę, ale nie wiem, gdzie mieszka."
+        explanation: "*nie wiem, gdzie* — верно. Но знать человека — *znać*: *znam Annę*."
+
+  - id: mod-23
+    type: translation
+    instruction: Переведите на польский
+    source: Нам нужно молоко.
+    answers:
+      - "Potrzebujemy mleka."
+      - "My potrzebujemy mleka."
+      - "Potrzebne nam mleko."
+      - "Potrzebne nam jest mleko."
+      - "Potrzebne jest nam mleko."
+      - "Jest nam potrzebne mleko."
+      - "Mleko jest nam potrzebne."
+      - "Potrzeba nam mleka."
+    explanation: "«Нам нужно» — *potrzebujemy*, после него родительный: *mlek{a}*. Говорят и *potrzebne nam mleko, potrzeba nam mleka*: их разберём позже."
+    mistakes:
+      - answer: "Potrzebujemy mleko."
+        explanation: "*mleko* — винительный и именительный. После *potrzebować* — родительный: *mlek{a}*."
+      - answer: "Musimy mleko."
+        explanation: "После *musimy* стоит глагол. С существительным — *potrzebujemy* и родительный: *Potrzebujemy mlek{a}*."
+      - answer: "Nam trzeba mleka."
+        verdict: almost
+        corrected: "Potrzebujemy mleka."
+        explanation: "Поймут, но порядок слов как в русском, и так говорят редко. Обычно — *Potrzebujemy mleka*."
+
+  - id: mod-24
+    type: translation
+    instruction: Переведите на польский
+    source: Можно мне фотографировать?
+    answers:
+      - "Czy mogę robić zdjęcia?"
+      - "Mogę robić zdjęcia?"
+      - "Czy ja mogę robić zdjęcia?"
+      - "Czy można robić zdjęcia?"
+      - "Można robić zdjęcia?"
+      - "Czy wolno mi robić zdjęcia?"
+      - "Wolno mi robić zdjęcia?"
+      - "Czy wolno robić zdjęcia?"
+      - "Wolno robić zdjęcia?"
+      - "Czy mogę fotografować?"
+      - "Mogę fotografować?"
+      - "Czy można fotografować?"
+      - "Można fotografować?"
+      - "Czy ja mogę fotografować?"
+      - "Czy wolno mi fotografować?"
+      - "Wolno mi fotografować?"
+    explanation: "«Можно мне?» — *Czy mogę?* и инфинитив. «Фотографировать» — *robić zdjęcia*."
+    mistakes:
+      - answer: "Czy mi można robić zdjęcia?"
+        corrected: "Czy mogę robić zdjęcia?"
+        explanation: "Калька с русского «мне можно». О себе спрашивают *Czy mogę?*"
+      - answer: "Można mi robić zdjęcia?"
+        corrected: "Mogę robić zdjęcia?"
+        explanation: "Калька: по-польски это значит скорее «можно меня фотографировать?». О себе спрашивают *Mogę?*"
+      - answer: "Czy można mi robić zdjęcia?"
+        corrected: "Czy mogę robić zdjęcia?"
+        explanation: "Калька: по-польски это значит скорее «можно меня фотографировать?». О себе спрашивают *Czy mogę?*"
+      - answer: "Czy mogę robię zdjęcia?"
+        corrected: "Czy mogę robić zdjęcia?"
+        explanation: "Меняется только первый глагол, второй остаётся в инфинитиве: *mogę robić*."
+      - answer: "Czy umiem robić zdjęcia?"
+        corrected: "Czy mogę robić zdjęcia?"
+        explanation: "*umiem* — «умею», навык. Разрешение спрашивают через *mogę*: *Czy mogę robić zdjęcia?*"
+
+  - id: mod-25
+    type: declension-table
+    instruction: Заполните таблицу
+    word: móc
+    translation: мочь (настоящее время)
+    rows:
+      - label: ja
+        answer: mogę
+      - label: ty
+        answer: możesz
+        given: true
+      - label: "on, ona, ono"
+        answer: może
+      - label: my
+        answer: możemy
+      - label: wy
+        answer: możecie
+      - label: "oni, one"
+        answer: mogą
+    explanation: "В формах *ja* и *oni, one* — g: *mogę, mogą*. В остальных — ż: *możesz, może, możemy, możecie*."
+
+  - id: mod-26
+    type: declension-table
+    instruction: Заполните таблицу
+    word: musieć
+    translation: быть должным (настоящее время)
+    rows:
+      - label: ja
+        answer: muszę
+      - label: ty
+        answer: musisz
+      - label: "on, ona, ono"
+        answer: musi
+        given: true
+      - label: my
+        answer: musimy
+      - label: wy
+        answer: musicie
+      - label: "oni, one"
+        answer: muszą
+    explanation: "В формах *ja* и *oni, one* — sz: *muszę, muszą*. В остальных — s и -i: *musisz, musi, musimy, musicie*."

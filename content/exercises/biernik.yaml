@@ -285,8 +285,9 @@ exercises:
         corrected: "Mam brata i siostrę."
         explanation: "Окончание -у — из русского «сестру». У женских слов на -a винительный — -ę: *siostrę*."
       - answer: "U mnie jest brat i siostra."
+        verdict: almost
         corrected: "Mam brata i siostrę."
-        explanation: "Это калька с русского. По-польски она значит «у меня (дома) сейчас брат и сестра». «У меня есть» — *mam* с винительным: *Mam brata i siostrę.*"
+        explanation: "Грамматически верно, но это калька с русского: значит скорее «у меня (дома) сейчас брат и сестра». «У меня есть» — *mam* с винительным: *Mam brata i siostrę.*"
       - answer: "Mam brat i siostra."
         corrected: "Mam brata i siostrę."
         explanation: "После *mam* — винительный, а не именительный: *brat → brata*, *siostra → siostrę*."

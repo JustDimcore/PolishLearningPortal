@@ -1,0 +1,447 @@
+lesson: czas-terazniejszy-1
+exercises:
+  - id: ct1-01
+    type: fill-gap
+    instruction: Вставьте глагол в нужной форме
+    sentence: Wieczorem ___ książkę.
+    base: czytać
+    answers: [czytam]
+    translation: Вечером я читаю книгу.
+    explanation: "«Я» у глаголов вроде *czytać* — окончание -am: *czytam*. Местоимение *ja* не нужно."
+    mistakes:
+      - answer: "czytać"
+        explanation: "*czytać* — инфинитив, «читать». Здесь действует «я»: *czytam*."
+      - answer: "czytamy"
+        explanation: "*czytamy* — «мы читаем». «Я читаю» — *czytam*, без -y на конце."
+      - answer: "czytaję"
+        explanation: "Русское «читаю» подсказывает лишний слог. У *czytać* форма «я» — на -am: *czytam*."
+
+  - id: ct1-02
+    type: fill-gap
+    instruction: Вставьте глагол в нужной форме
+    sentence: Długo ___ na tramwaj?
+    base: czekać
+    answers: [czekasz]
+    translation: Ты долго ждёшь трамвай?
+    explanation: "«Ты» у глаголов вроде *czytać* — окончание -asz: *czekasz*. После *czekać* — *na* с винительным: *na tramwaj*."
+    mistakes:
+      - answer: "czekesz"
+        explanation: "Лицо верное, ошибка в окончании. -esz — у глаголов вроде *rozumieć*, а у *czekać* — -asz: *czekasz*."
+      - answer: "czekać"
+        explanation: "*czekać* — инфинитив, «ждать». Здесь действует «ты»: *czekasz*."
+      - answer: "czekacie"
+        explanation: "*czekacie* — «вы ждёте», к нескольким людям. «Ты ждёшь» — *czekasz*."
+
+  - id: ct1-03
+    type: fill-gap
+    instruction: Вставьте глагол в нужной форме
+    sentence: Kasia ___ w Krakowie.
+    base: mieszkać
+    answers: [mieszka]
+    translation: Кася живёт в Кракове.
+    explanation: "Кася — это *ona*. У глаголов вроде *czytać* здесь окончание -a: *mieszka*."
+    mistakes:
+      - answer: "mieszkać"
+        explanation: "*mieszkać* — инфинитив. Кася — это *ona*: *mieszka*."
+      - answer: "mieszkam"
+        explanation: "*mieszkam* — «я живу». Кася — это *ona*: *mieszka*."
+      - answer: "mieszkaje"
+        explanation: "Лишний слог — как в русском «читает». В польском форма короче: *mieszka*."
+
+  - id: ct1-04
+    type: fill-gap
+    instruction: Вставьте глагол в нужной форме
+    sentence: W sobotę ___ w piłkę.
+    base: grać
+    answers: [gramy]
+    translation: В субботу мы играем в футбол.
+    explanation: "«Мы» у глаголов вроде *czytać* — окончание -amy: *gramy*."
+    mistakes:
+      - answer: "gram"
+        explanation: "*gram* похоже на «играем», но это «я играю». «Мы» — с -y на конце: *gramy*."
+      - answer: "grajemy"
+        explanation: "Лишний слог — из русского «играем». Окончание «мы» здесь -amy: *gramy*."
+      - answer: "grać"
+        explanation: "*grać* — инфинитив, «играть». «Мы играем» — *gramy*."
+
+  - id: ct1-05
+    type: fill-gap
+    instruction: Вставьте глагол в нужной форме
+    sentence: Dzieci, czego ___?
+    base: słuchać
+    answers: [słuchacie]
+    translation: Дети, что вы слушаете?
+    explanation: "К нескольким людям обращаются в форме *wy*, у глаголов вроде *czytać* это -acie: *słuchacie*. После *słuchać* — родительный: *czego*."
+    mistakes:
+      - answer: "słuchają"
+        explanation: "*słuchają* — «они слушают». Здесь к детям обращаются, «вы»: *słuchacie*."
+      - answer: "słuchasz"
+        explanation: "*słuchasz* — «ты слушаешь». Детей несколько, поэтому «вы»: *słuchacie*."
+      - answer: "słuchać"
+        explanation: "*słuchać* — инфинитив, «слушать». «Вы слушаете» — *słuchacie*."
+
+  - id: ct1-06
+    type: fill-gap
+    instruction: Вставьте глагол в нужной форме
+    sentence: Kasia i Tomek ___ mieszkania.
+    base: szukać
+    answers: [szukają]
+    translation: Кася и Томек ищут квартиру.
+    explanation: "Кася и Томек — это *oni*. У глаголов вроде *czytać* здесь окончание -ają: *szukają*. После *szukać* — родительный: *mieszkania*."
+    mistakes:
+      - answer: "szuka"
+        explanation: "*szuka* — об одном человеке. Кася и Томек — это *oni*: *szukają*."
+      - answer: "szukać"
+        explanation: "*szukać* — инфинитив, «искать». Кася и Томек — это *oni*: *szukają*."
+      - answer: "szukeją"
+        explanation: "Лицо верное, ошибка в окончании. -eją — у *rozumieć*, а у *szukać* — -ają: *szukają*."
+
+  - id: ct1-07
+    type: fill-gap
+    instruction: Вставьте глагол в нужной форме
+    sentence: Przepraszam, nie ___.
+    base: rozumieć
+    answers: [rozumiem]
+    translation: Извините, я не понимаю.
+    explanation: "«Я» у *rozumieć* — окончание -em: *rozumiem*. *nie* стоит отдельно, прямо перед глаголом."
+    mistakes:
+      - answer: "rozumię"
+        explanation: "У *rozumieć* форма «я» кончается не на -ę, а на -em: *rozumiem*."
+      - answer: "rozumiam"
+        explanation: "Лицо верное, ошибка в окончании. -am — у глаголов вроде *czytać*, а у *rozumieć* — -em: *rozumiem*."
+      - answer: "rozumie"
+        explanation: "*rozumie* — «он/она понимает». «Я» — с -m на конце: *rozumiem*."
+
+  - id: ct1-08
+    type: fill-gap
+    instruction: Вставьте глагол в нужной форме
+    sentence: Dzieci już ___ czytać.
+    base: umieć
+    answers: [umieją]
+    translation: Дети уже умеют читать.
+    explanation: "*umieć* меняется как *rozumieć*: «они» — окончание -eją, *umieją*."
+    mistakes:
+      - answer: "umią"
+        explanation: "Лицо верное, ошибка в окончании. *umieć* меняется как *rozumieć* (*rozumieją*): *umieją*."
+      - answer: "umie"
+        explanation: "*umie* — об одном человеке. Детей несколько: *umieją*."
+      - answer: "umieć"
+        explanation: "*umieć* — инфинитив, «уметь». Дети — это *one*: *umieją*."
+
+  - id: ct1-09
+    type: fill-gap
+    instruction: Вставьте глагол в нужной форме
+    sentence: Teraz ___ w pracy.
+    base: być
+    answers: [jesteśmy]
+    translation: Сейчас мы на работе.
+    explanation: "По-русски глагола нет, а по-польски он нужен. «Мы» у *być* — *jesteśmy*."
+    mistakes:
+      - answer: "jestem"
+        explanation: "*jestem* — «я». «Мы» — *jesteśmy*."
+      - answer: "są"
+        explanation: "*są* — «они». «Мы» — *jesteśmy*."
+      - answer: "jest"
+        explanation: "*jest* — это только *on, ona, ono*. «Мы» — *jesteśmy*."
+
+  - id: ct1-10
+    type: fill-gap
+    instruction: Вставьте глагол в нужной форме
+    sentence: Babcia i dziadek ___ psa.
+    base: mieć
+    answers: [mają]
+    translation: У бабушки и дедушки есть собака.
+    explanation: "«У них есть» — *mieć* с винительным. Бабушка и дедушка — это *oni*: *mają*."
+    mistakes:
+      - answer: "ma"
+        explanation: "*ma* — об одном человеке. Бабушка и дедушка — это *oni*: *mają*."
+      - answer: "są"
+        explanation: "*są* — «они» у *być*. «У них есть» — *mieć*: *mają*."
+      - answer: "mieć"
+        explanation: "*mieć* — инфинитив, «иметь». Бабушка и дедушка — это *oni*: *mają*."
+
+  - id: ct1-11
+    type: fill-gap
+    instruction: Вставьте глагол в нужной форме
+    sentence: W niedzielę ___ obiad u babci.
+    base: jeść
+    answers: [jemy]
+    translation: В воскресенье мы едим обед у бабушки.
+    explanation: "«Мы» у *jeść* — окончание -emy, как у *rozumieć*: *jemy*."
+    mistakes:
+      - answer: "jem"
+        explanation: "*jem* — «я ем». «Мы» — с -y на конце: *jemy*."
+      - answer: "jedzemy"
+        explanation: "У *jeść* dz бывает только в форме «они»: *jedzą*. «Мы едим» — *jemy*."
+      - answer: "jeść"
+        explanation: "*jeść* — инфинитив, «есть». «Мы едим» — *jemy*."
+
+  - id: ct1-12
+    type: fill-gap
+    instruction: Вставьте глагол в нужной форме
+    sentence: Anna i Ewa ___ zupę.
+    base: jeść
+    answers: [jedzą]
+    translation: Анна и Ева едят суп.
+    explanation: "Анна и Ева — это *one*. У *jeść* эта форма особая: *jedzą*."
+    mistakes:
+      - answer: "jeją"
+        explanation: "Окончание -eją — у *rozumieć*. У *jeść* форма *oni, one* особая: *jedzą*."
+      - answer: "je"
+        explanation: "*je* — об одном человеке. Анна и Ева — это *one*: *jedzą*."
+      - answer: "jadą"
+        explanation: "*jadą* — «едут». «Едят» — *jedzą*."
+
+  - id: ct1-13
+    type: multiple-choice
+    instruction: Выберите правильную форму
+    prompt: Nie ___, gdzie jest klucz.
+    options: [znam, wiem, wie]
+    answer: wiem
+    translation: Я не знаю, где ключ.
+    explanation: "Знать, где что-то находится, — *wiedzieć*. «Я» — *wiem*."
+    mistakes:
+      - answer: "znam"
+        explanation: "*znam* — быть знакомым: *Znam Marka*. Знать, где что-то находится, — *wiedzieć*: *wiem*."
+      - answer: "wie"
+        explanation: "Глагол верный, но *wie* — «он/она знает». «Я» — *wiem*."
+
+  - id: ct1-14
+    type: multiple-choice
+    instruction: Выберите правильную форму
+    prompt: Dobrze ___ Warszawę.
+    options: [wiem, zna, znam]
+    answer: znam
+    translation: Я хорошо знаю Варшаву.
+    explanation: "Быть знакомым с городом — *znać* с винительным: *znam Warszawę*."
+    mistakes:
+      - answer: "wiem"
+        explanation: "*wiem* — знать, что, где, почему. Быть знакомым с городом — *znać*: *znam*."
+      - answer: "zna"
+        explanation: "Глагол верный, но *zna* — «он/она знает». «Я» — *znam*."
+
+  - id: ct1-15
+    type: multiple-choice
+    instruction: Выберите правильную форму
+    prompt: Oni nie ___, gdzie jest bank.
+    options: [wiedzą, wieją, wie]
+    answer: wiedzą
+    translation: Они не знают, где банк.
+    explanation: "У *wiedzieć* форма *oni* особая, как у *jeść*: *wiedzą*."
+    mistakes:
+      - answer: "wieją"
+        explanation: "Окончание -eją — у *rozumieć*. У *wiedzieć* форма *oni* особая: *wiedzą*."
+      - answer: "wie"
+        explanation: "*wie* — «он/она знает». С *oni* — *wiedzą*."
+
+  - id: ct1-16
+    type: multiple-choice
+    instruction: Выберите правильную форму
+    prompt: Czy pan ___ czas?
+    options: [masz, macie, ma]
+    answer: ma
+    translation: У вас есть время? (к мужчине)
+    explanation: "С *pan* и *pani* глагол стоит как с *on, ona*: *Czy pan ma czas?*"
+    mistakes:
+      - answer: "macie"
+        explanation: "*macie* — форма *wy*, к нескольким людям. С *pan* глагол стоит как с *on*: *ma*."
+      - answer: "masz"
+        explanation: "*masz* — форма *ty*. С *pan* глагол стоит как с *on*: *ma*."
+
+  - id: ct1-17
+    type: multiple-choice
+    instruction: Выберите правильный вариант
+    prompt: Kasi ___ w domu.
+    options: [nie jest, nie ma, nie]
+    answer: nie ma
+    translation: Каси нет дома.
+    explanation: "«Кого-то нет» — *nie ma* с родительным: *Kasi nie ma w domu*."
+    mistakes:
+      - answer: "nie jest"
+        explanation: "*Kasia jest w domu*, но «Каси нет» — не «nie jest», а *nie ma*: *Kasi nie ma w domu*."
+      - answer: "nie"
+        explanation: "Русское «нет» здесь — не просто *nie*. Нужно *nie ma*: *Kasi nie ma w domu*."
+
+  - id: ct1-18
+    type: multiple-choice
+    instruction: Выберите правильную форму
+    prompt: Kasia i ja często ___ po polsku.
+    options: [rozmawiam, rozmawiajemy, rozmawiamy]
+    answer: rozmawiamy
+    translation: Мы с Касей часто разговариваем по-польски.
+    explanation: "Кася и я — это «мы». У глаголов вроде *czytać* здесь окончание -amy: *rozmawiamy*."
+    mistakes:
+      - answer: "rozmawiam"
+        explanation: "*rozmawiam* похоже на «разговариваем», но это «я разговариваю». «Мы» — с -y: *rozmawiamy*."
+      - answer: "rozmawiajemy"
+        explanation: "Лишний слог — из русского «разговариваем». Окончание «мы» здесь -amy: *rozmawiamy*."
+
+  - id: ct1-19
+    type: multiple-choice
+    instruction: Выберите правильный вариант
+    prompt: ___ pani mieszka?
+    options: [Gdzie, Czy gdzie, Czy]
+    answer: Gdzie
+    translation: Где вы живёте? (к женщине)
+    explanation: "Вопрос начинается со слова *gdzie*, поэтому *czy* не нужно: *Gdzie pani mieszka?*"
+    mistakes:
+      - answer: "Czy gdzie"
+        explanation: "С *gdzie* слово *czy* не ставят: *Gdzie pani mieszka?*"
+      - answer: "Czy"
+        explanation: "*czy* открывает вопрос, на который отвечают «да» или «нет». Здесь спрашивают о месте: *Gdzie pani mieszka?*"
+
+  - id: ct1-20
+    type: multiple-choice
+    instruction: Выберите правильное местоимение
+    prompt: Dzieci są w parku. ___ szukają kota.
+    options: [Oni, One, Ono]
+    answer: One
+    translation: Дети в парке. Они ищут кота.
+    explanation: "*oni* — группа, где есть хотя бы один мужчина. *dzieci* — это *one*."
+    mistakes:
+      - answer: "Oni"
+        explanation: "*oni* — группа, где есть хотя бы один мужчина. Со словом *dzieci* — *one*."
+      - answer: "Ono"
+        explanation: "*ono* — один ребёнок (*dziecko*). *dzieci* — мн. ч.: *one*."
+
+  - id: ct1-21
+    type: translation
+    instruction: Переведите на польский
+    source: Ключ на столе.
+    answers:
+      - "Klucz jest na stole."
+      - "Klucz leży na stole."
+    explanation: "*jest* по-польски обычно не опускают: *Klucz jest na stole*."
+    mistakes:
+      - answer: "Klucz na stole."
+        verdict: almost
+        corrected: "Klucz jest na stole."
+        explanation: "В коротком ответе так бывает, но в полном предложении *jest* обычно не опускают: *Klucz jest na stole*."
+      - answer: "Klucz jest na stół."
+        corrected: "Klucz jest na stole."
+        explanation: "*na stół* — «на стол» (куда). Здесь «где» — предложный: *na stole*."
+      - answer: "Na stole jest klucz."
+        verdict: almost
+        corrected: "Klucz jest na stole."
+        explanation: "Верная фраза, но она значит «На столе есть ключ». Здесь сообщают, где ключ: *Klucz jest na stole*."
+
+  - id: ct1-22
+    type: translation
+    instruction: Переведите на польский
+    source: У меня есть велосипед, но нет машины.
+    answers:
+      - "Mam rower, ale nie mam samochodu."
+      - "Ja mam rower, ale nie mam samochodu."
+      - "Mam rower, ale samochodu nie mam."
+      - "Ja mam rower, ale samochodu nie mam."
+      - "Mam rower, ale nie mam auta."
+      - "Ja mam rower, ale nie mam auta."
+      - "Mam rower, ale auta nie mam."
+      - "Ja mam rower, ale auta nie mam."
+    explanation: "«У меня есть» — *mam* с винительным (*rower*), «у меня нет» — *nie mam* с родительным (*samochodu*)."
+    mistakes:
+      - answer: "U mnie jest rower, ale nie ma samochodu."
+        verdict: almost
+        corrected: "Mam rower, ale nie mam samochodu."
+        explanation: "Это калька: такая фраза по-польски значит скорее «у меня (дома) стоит велосипед». «У меня есть» — *mam*, «у меня нет» — *nie mam*."
+      - answer: "Mam rower, ale nie ma samochodu."
+        corrected: "Mam rower, ale nie mam samochodu."
+        explanation: "*nie ma* — «он не имеет» или «нет (вообще)». «У меня нет» — *nie mam*."
+      - answer: "Mam rower, ale nie mam samochód."
+        corrected: "Mam rower, ale nie mam samochodu."
+        explanation: "После *nie mam* — родительный: *samochodu*."
+
+  - id: ct1-23
+    type: translation
+    instruction: Переведите на польский
+    source: Вы понимаете по-польски? (к женщине)
+    answers:
+      - "Czy pani rozumie po polsku?"
+      - "Pani rozumie po polsku?"
+      - "Rozumie pani po polsku?"
+      - "Czy rozumie pani po polsku?"
+      - "Czy pani rozumie polski?"
+      - "Pani rozumie polski?"
+      - "Rozumie pani polski?"
+      - "Czy rozumie pani polski?"
+      - "Czy pani rozumie język polski?"
+      - "Rozumie pani język polski?"
+    explanation: "Вежливое «вы» к женщине — *pani*, глагол стоит как с *ona*: *pani rozumie*. *czy* можно опустить."
+    mistakes:
+      - answer: "Czy wy rozumiecie po polsku?"
+        corrected: "Czy pani rozumie po polsku?"
+        explanation: "*wy rozumiecie* — к нескольким людям. Вежливо к одной женщине — *pani rozumie*."
+      - answer: "Rozumiecie po polsku?"
+        corrected: "Rozumie pani po polsku?"
+        explanation: "*rozumiecie* — к нескольким людям. Вежливо к одной женщине — *pani rozumie*."
+      - answer: "Czy pani rozumiecie po polsku?"
+        corrected: "Czy pani rozumie po polsku?"
+        explanation: "*pani* — верно, но глагол с ней стоит как с *ona*: *rozumie*."
+      - answer: "Czy rozumiesz po polsku?"
+        corrected: "Czy pani rozumie po polsku?"
+        explanation: "*rozumiesz* — это на «ты». Вежливо к женщине — *pani rozumie*."
+
+  - id: ct1-24
+    type: translation
+    instruction: Переведите на польский
+    source: Мы ждём врача.
+    answers:
+      - "Czekamy na lekarza."
+      - "My czekamy na lekarza."
+      - "Czekamy na doktora."
+      - "My czekamy na doktora."
+      - "Czekamy na lekarkę."
+      - "My czekamy na lekarkę."
+    explanation: "«Ждать кого-то» — *czekać na* с винительным: *na lekarza*. «Мы» — *czekamy*, с -y на конце."
+    mistakes:
+      - answer: "Czekamy lekarza."
+        corrected: "Czekamy na lekarza."
+        explanation: "Калька с русского «ждём врача». После *czekać* нужно *na* с винительным: *na lekarza*."
+      - answer: "Czekam na lekarza."
+        corrected: "Czekamy na lekarza."
+        explanation: "*czekam* — «я жду». «Мы ждём» — *czekamy*."
+      - answer: "Czekamy na lekarz."
+        corrected: "Czekamy na lekarza."
+        explanation: "*lekarz* — именительный. После *czekać na* — винительный: *na lekarza*."
+
+  - id: ct1-25
+    type: declension-table
+    instruction: Заполните таблицу
+    word: być
+    translation: быть
+    rows:
+      - label: ja
+        answer: jestem
+      - label: ty
+        answer: jesteś
+      - label: on, ona, ono
+        answer: jest
+        given: true
+      - label: my
+        answer: jesteśmy
+      - label: wy
+        answer: jesteście
+      - label: oni, one
+        answer: są
+    explanation: "К *jest* добавляются -em, -eś, -eśmy, -eście: *jestem, jesteś, jesteśmy, jesteście*. Форма *są* особая."
+
+  - id: ct1-26
+    type: declension-table
+    instruction: Заполните таблицу
+    word: rozumieć
+    translation: понимать
+    rows:
+      - label: ja
+        answer: rozumiem
+        given: true
+      - label: ty
+        answer: rozumiesz
+      - label: on, ona, ono
+        answer: rozumie
+      - label: my
+        answer: rozumiemy
+      - label: wy
+        answer: rozumiecie
+      - label: oni, one
+        answer: rozumieją
+    explanation: "Окончания: -em, -esz, -e, -emy, -ecie, -eją. Форма «мы» отличается от «я» буквой -y: *rozumiem — rozumiemy*."

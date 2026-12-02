@@ -1,6 +1,6 @@
 ---
 title: Ściąga
-summary: Склонение, предлоги, числа — на одном листе.
+summary: Склонение, предлоги, числа, глагол — на одном листе.
 ---
 
 ## Склонение · ед. число
@@ -51,10 +51,15 @@ summary: Склонение, предлоги, числа — на одном л
 
 ↳ Смотрят на последнюю цифру: 2, 3, 4 — как 2–4, кроме 12–14. В других падежах форма меняется: *z dwoma kotami*.
 
-## Глагол być · настоящее время
+## Глагол · настоящее время
 
-| | ед. ч. | мн. ч. |
-|---|---|---|
-| **1 л.** | ja jestem | my jesteśmy |
-| **2 л.** | ty jesteś | wy jesteście |
-| **3 л.** | on, ona, ono jest | oni, one są |
+| | być · быть | mieć · иметь | rozumieć · понимать | pracować · работать | robić · делать |
+|---|---|---|---|---|---|
+| **ja** | jestem | m{am} | rozumi{em} | pracuj{ę} | rob{ię} |
+| **ty** | jesteś | m{asz} | rozumi{esz} | pracuj{esz} | rob{isz} *(после cz, sz, rz, ż: ucz{ysz})* |
+| **on, ona, ono** | jest | m{a} | rozumi{e} | pracuj{e} | rob{i} |
+| **my** | jesteśmy | m{amy} | rozumi{emy} | pracuj{emy} | rob{imy} |
+| **wy** | jesteście | m{acie} | rozumi{ecie} | pracuj{ecie} | rob{icie} |
+| **oni, one** | są | m{ają} | rozumi{eją} *(но jeść: jedz{ą}, wiedzieć: wiedz{ą})* | pracuj{ą} | rob{ią} |
+
+↳ Тип запоминают по формам *ja* и *ty*: *czytam, czytasz* — как *mam, masz*; *piszę, piszesz* — как *pracuję*; *uczę, uczysz* — как *robię*. Иногда в *ja* и *oni* другая согласная: *mogę, mogą*, но *możesz*; *idę, idą*, но *idziesz*; *jadę, jadą*, но *jedziesz*.

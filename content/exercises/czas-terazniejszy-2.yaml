@@ -1,0 +1,454 @@
+lesson: czas-terazniejszy-2
+exercises:
+  - id: ct2-01
+    type: fill-gap
+    instruction: Вставьте глагол в нужной форме
+    sentence: Teraz ___ w banku.
+    base: pracować
+    answers: [pracuję]
+    translation: Сейчас я работаю в банке.
+    explanation: "Глаголы на -ować обычно меняют -owa- на -uj-. Форма *ja* — на -ę: *pracować → pracuję*."
+    mistakes:
+      - answer: "pracuje"
+        explanation: "*pracuje* — форма *on, ona, ono*. «Я работаю» — с -ę: *pracuję*."
+      - answer: "pracowam"
+        explanation: "-am — у глаголов вроде *czytać*. У *pracować* -owa- меняется на -uj-, а форма *ja* — на -ę: *pracuję*."
+      - answer: "pracowuję"
+        explanation: "Окончание верное, но -owa- заменяется на -uj- целиком: *pracuję*."
+
+  - id: ct2-02
+    type: fill-gap
+    instruction: Вставьте глагол в нужной форме
+    sentence: Gdzie ___ chleb?
+    base: kupować
+    answers: [kupujesz]
+    translation: Где ты покупаешь хлеб?
+    explanation: "-owa- меняется на -uj-, форма *ty* — на -esz: *kupować → kupujesz*."
+    mistakes:
+      - answer: "kupowasz"
+        explanation: "-asz — у глаголов вроде *czytać*. У *kupować* -owa- меняется на -uj-: *kupujesz*."
+      - answer: "kupujisz"
+        explanation: "Основа верная, ошибка в окончании. После -uj- форма *ty* — на -esz: *kupujesz*."
+      - answer: "kupujecie"
+        explanation: "*kupujecie* — «вы покупаете». Спрашивают одного человека, на «ты»: *kupujesz*."
+
+  - id: ct2-03
+    type: fill-gap
+    instruction: Вставьте глагол в нужной форме
+    sentence: Dzisiaj razem ___ obiad.
+    base: gotować
+    answers: [gotujemy]
+    translation: Сегодня мы вместе готовим обед.
+    explanation: "-owa- меняется на -uj-, форма *my* — на -emy: *gotować → gotujemy*."
+    mistakes:
+      - answer: "gotujem"
+        explanation: "Форма *my* кончается на -y, не как в русском «готовим»: *gotujemy*."
+      - answer: "gotowamy"
+        explanation: "-amy — у глаголов вроде *czytać*. У *gotować* -owa- меняется на -uj-: *gotujemy*."
+      - answer: "gotujimy"
+        explanation: "Основа верная, ошибка в окончании. После -uj- форма *my* — на -emy: *gotujemy*."
+
+  - id: ct2-04
+    type: fill-gap
+    instruction: Вставьте глагол в нужной форме
+    sentence: Rano babcia ___ herbatę.
+    base: pić
+    answers: [pije]
+    translation: Утром бабушка пьёт чай.
+    explanation: "У *pić* перед окончанием появляется j, форма *ona* — на -e: *pije*."
+    mistakes:
+      - answer: "piję"
+        explanation: "*piję* — «я пью». С *babcia* глагол стоит в форме *ona*, с -e: *pije*."
+      - answer: "pi"
+        explanation: "-i — у глаголов вроде *robić*. *pić* другого типа, перед окончанием появляется j: *pije*."
+      - answer: "pie"
+        explanation: "Окончание верное, но перед ним нужна j: *pije*."
+
+  - id: ct2-05
+    type: fill-gap
+    instruction: Вставьте глагол в нужной форме
+    sentence: Dzieci ___ list do babci.
+    base: pisać
+    answers: [piszą]
+    translation: Дети пишут письмо бабушке.
+    explanation: "У *pisać* во всех лицах s → sz, а форма *oni, one* — на -ą: *piszą*."
+    mistakes:
+      - answer: "pisają"
+        explanation: "-ają — у глаголов вроде *czytać*. У *pisać* s → sz и окончание -ą: *piszą*."
+      - answer: "pisą"
+        explanation: "Окончание верное, но согласная перед ним меняется: s → sz, *piszą*."
+      - answer: "pisze"
+        explanation: "*pisze* — форма *on, ona, ono*. *dzieci* — мн. ч., нужна форма *oni, one*: *piszą*."
+
+  - id: ct2-06
+    type: fill-gap
+    instruction: Вставьте глагол в нужной форме
+    sentence: Co ___ w sobotę?
+    base: robić
+    answers: [robicie]
+    translation: Что вы делаете в субботу? (к друзьям)
+    explanation: "*robić* — тип -ę, -isz. Форма *wy* — на -icie: *robicie*."
+    mistakes:
+      - answer: "robiecie"
+        explanation: "-ecie — у глаголов вроде *pisać*. У *robić* форма *wy* — на -icie: *robicie*."
+      - answer: "robycie"
+        explanation: "-ycie пишется после cz, sz, rz, ż. После b — -icie: *robicie*."
+      - answer: "robisz"
+        explanation: "*robisz* — «ты делаешь». К друзьям, во мн. ч., — форма *wy*: *robicie*."
+
+  - id: ct2-07
+    type: fill-gap
+    instruction: Вставьте глагол в нужной форме
+    sentence: Oni dobrze ___ po polsku.
+    base: mówić
+    answers: [mówią]
+    translation: Они хорошо говорят по-польски.
+    explanation: "*mówić* — тип -ę, -isz. Форма *oni* — на -ią: *mówią*."
+    mistakes:
+      - answer: "mówą"
+        explanation: "Перед -ą пропущена i. Она есть и в *mówię*: *mówią*."
+      - answer: "mówiają"
+        explanation: "-ają — у глаголов вроде *czytać*. У *mówić* форма *oni* — на -ią: *mówią*."
+      - answer: "mówi"
+        explanation: "*mówi* — форма *on, ona, ono*. С *oni* — *mówią*."
+
+  - id: ct2-08
+    type: fill-gap
+    instruction: Вставьте глагол в нужной форме
+    sentence: Kasia nie ___ kawy.
+    base: lubić
+    answers: [lubi]
+    translation: Кася не любит кофе.
+    explanation: "*lubić* — тип -ę, -isz, как *robić*. Форма *ona* — на -i: *lubi*."
+    mistakes:
+      - answer: "lubię"
+        explanation: "*lubię* — «я люблю». С *Kasia* глагол стоит в форме *ona*: *lubi*."
+      - answer: "lubie"
+        explanation: "-e — у глаголов вроде *pisać*. У *lubić* форма *ona* — на -i: *lubi*."
+      - answer: "luby"
+        explanation: "-y пишется после cz, sz, rz, ż. После b — -i: *lubi*."
+
+  - id: ct2-09
+    type: fill-gap
+    instruction: Вставьте глагол в нужной форме
+    sentence: Dziadek źle ___.
+    base: słyszeć
+    answers: [słyszy]
+    translation: Дедушка плохо слышит.
+    explanation: "После sz пишется -y: *on słyszy*, как *uczy*."
+    mistakes:
+      - answer: "słyszi"
+        explanation: "После sz вместо -i пишется -y: *słyszy*."
+      - answer: "słysze"
+        explanation: "-e — у глаголов вроде *pisać* и *rozumieć*. У *słyszeć* форма *on* — на -y: *słyszy*."
+      - answer: "słyszę"
+        explanation: "*słyszę* — «я слышу». С *dziadek* глагол стоит в форме *on*: *słyszy*."
+
+  - id: ct2-10
+    type: fill-gap
+    instruction: Вставьте глагол в нужной форме
+    sentence: Na co ___?
+    base: patrzeć
+    answers: [patrzysz]
+    translation: На что ты смотришь?
+    explanation: "После rz форма *ty* — на -ysz: *patrzysz*."
+    mistakes:
+      - answer: "patrzisz"
+        explanation: "После rz вместо -i пишется -y: *patrzysz*."
+      - answer: "patrzesz"
+        explanation: "-esz — у глаголов вроде *pisać*. У *patrzeć* форма *ty* — на -ysz: *patrzysz*."
+      - answer: "patrzycie"
+        explanation: "*patrzycie* — «вы смотрите». Спрашивают одного человека, на «ты»: *patrzysz*."
+
+  - id: ct2-11
+    type: fill-gap
+    instruction: Вставьте глагол в нужной форме
+    sentence: Nie ___ autobusu.
+    base: widzieć
+    answers: [widzę]
+    translation: Я не вижу автобуса.
+    explanation: "Форма *ja* — на -ę, и i перед -ę не пишется: *widzę*. Но *ty widzisz*."
+    mistakes:
+      - answer: "widzię"
+        explanation: "Окончание -ę верное, но i перед ним не пишется: *widzę*. Буква i есть в *widzisz*."
+      - answer: "widziem"
+        explanation: "-em — у глаголов вроде *rozumieć*. У *widzieć* форма *ja* — на -ę: *widzę*."
+      - answer: "widzi"
+        explanation: "*widzi* — форма *on, ona, ono*. «Я вижу» — *widzę*."
+
+  - id: ct2-12
+    type: fill-gap
+    instruction: Вставьте глагол в нужной форме
+    sentence: Do pracy zwykle ___ autobusem.
+    base: jeździć
+    answers: [jeżdżę]
+    translation: На работу я обычно езжу на автобусе.
+    explanation: "*jeździć* — ездить, обычно не один раз. Форма *ja* — *jeżdżę*, но *ty jeździsz*."
+    mistakes:
+      - answer: "jeździę"
+        explanation: "Окончание -ę верное, но согласные в форме *ja* другие: *jeżdżę*."
+      - answer: "jadę"
+        explanation: "*jadę* — «еду», от *jechać*. Здесь нужен *jeździć*, «ездить»: *jeżdżę*."
+      - answer: "jeździm"
+        explanation: "У *jeździć* форма *ja* кончается на -ę, и согласные в ней другие: *jeżdżę*."
+
+  - id: ct2-13
+    type: fill-gap
+    instruction: Вставьте глагол в нужной форме
+    sentence: ___ Marek Nowak.
+    base: nazywać się
+    answers: [nazywam się]
+    translation: Меня зовут Марек Новак.
+    explanation: "*nazywać się* — по типу *czytać*: *nazywam się*. Слово *się* пишется отдельно и не открывает предложение."
+    mistakes:
+      - answer: "nazywam"
+        explanation: "Форма глагола верная, но пропущено *się*. Без него это «я называю». Верно: *nazywam się*."
+      - answer: "się nazywam"
+        explanation: "Слова верные, но с *się* предложение не начинают: *Nazywam się Marek Nowak*."
+      - answer: "nazywamsię"
+        explanation: "*się* похоже на русское «-ся», но пишется отдельно: *nazywam się*."
+
+  - id: ct2-14
+    type: multiple-choice
+    instruction: Выберите правильную форму
+    prompt: Kogo ___?
+    options: [uczisz, uczysz, uczesz]
+    answer: uczysz
+    translation: Кого ты учишь?
+    explanation: "После cz форма *ty* — на -ysz: *uczysz*."
+    mistakes:
+      - answer: "uczisz"
+        explanation: "После cz вместо -i пишется -y: *uczysz*."
+      - answer: "uczesz"
+        explanation: "-esz — у глаголов вроде *pisać*. У *uczyć* форма *ty* — на -ysz: *uczysz*."
+
+  - id: ct2-15
+    type: multiple-choice
+    instruction: Выберите правильную форму
+    prompt: Oni ___ kartą.
+    options: [płacią, płaczą, płacą]
+    answer: płacą
+    translation: Они платят картой.
+    explanation: "Форма *oni* — с c без i: *płacą*, как *ja płacę*. Но *ty płacisz*."
+    mistakes:
+      - answer: "płacią"
+        explanation: "Окончание -ą верное, но i перед ним не пишется: *płacą*, как *płacę*."
+      - answer: "płaczą"
+        explanation: "*płaczą* значит «плачут». «Платят» — с c: *płacą*."
+
+  - id: ct2-16
+    type: multiple-choice
+    instruction: Выберите правильную форму
+    prompt: Teraz dzieci ___ do parku.
+    options: [idą, chodzą, idzią]
+    answer: idą
+    translation: Сейчас дети идут в парк.
+    explanation: "Сейчас, один раз — *iść*. У форм *ja* и *oni, one* одна основа: *idę, idą*."
+    mistakes:
+      - answer: "chodzą"
+        explanation: "*chodzą* — «ходят», обычно. Здесь «идут» сейчас: *idą*."
+      - answer: "idzią"
+        explanation: "Основа idzi- — в *idziesz, idzie*. У *oni, one* — как у *ja*: *idę, idą*."
+
+  - id: ct2-17
+    type: multiple-choice
+    instruction: Выберите правильную форму
+    prompt: Rzadko ___ do kina.
+    options: [idziemy, chodziemy, chodzimy]
+    answer: chodzimy
+    translation: Мы редко ходим в кино.
+    explanation: "О том, что бывает не один раз, обычно говорят *chodzić*. Это тип -ę, -isz, форма *my* — на -imy: *chodzimy*."
+    mistakes:
+      - answer: "idziemy"
+        explanation: "*idziemy* — «идём». «Ходим» — *chodzimy*, от *chodzić*."
+      - answer: "chodziemy"
+        explanation: "Глагол верный, ошибка в окончании. У *chodzić* форма *my* — на -imy: *chodzimy*."
+
+  - id: ct2-18
+    type: multiple-choice
+    instruction: Выберите правильную форму
+    prompt: Tomek i Ania ___ autobusem.
+    options: [jedzą, jadą, jedą]
+    answer: jadą
+    translation: Томек и Аня едут на автобусе.
+    explanation: "*jechać* — ехать. У форм *ja* и *oni* одна основа: *jadę, jadą*."
+    mistakes:
+      - answer: "jedzą"
+        explanation: "*jedzą* — «едят», от *jeść*. «Едут» — *jadą*, от *jechać*."
+      - answer: "jedą"
+        explanation: "Окончание верное, ошибка в основе. У *oni* — как у *ja*: *jadę, jadą*."
+
+  - id: ct2-19
+    type: multiple-choice
+    instruction: Выберите правильную форму
+    prompt: Rano ___ chleb z serem.
+    options: [jadę, jedzę, jem]
+    answer: jem
+    translation: Утром я ем хлеб с сыром.
+    explanation: "«Я ем» — *jem*, от *jeść*. *jadę* — «я еду»."
+    mistakes:
+      - answer: "jadę"
+        explanation: "*jadę* — «я еду», от *jechać*. «Я ем» — *jem*, от *jeść*."
+      - answer: "jedzę"
+        explanation: "У *jeść* форма *ja* — *jem*. Основа jedz- есть только в форме *oni*: *jedzą*."
+
+  - id: ct2-20
+    type: multiple-choice
+    instruction: Выберите правильный вопрос
+    prompt: "___ — Nazywam się Ewa Nowak."
+    options: ["Się jak nazywasz?", "Jak się nazywasz?", "Jak nazywaszsię?"]
+    answer: "Jak się nazywasz?"
+    translation: Как тебя зовут? — Меня зовут Ева Новак.
+    explanation: "*się* может стоять перед глаголом, но не в начале предложения, и пишется отдельно: *Jak się nazywasz?*"
+    mistakes:
+      - answer: "Się jak nazywasz?"
+        explanation: "С *się* предложение не начинают. Здесь оно стоит после *jak*, перед глаголом: *Jak się nazywasz?*"
+      - answer: "Jak nazywaszsię?"
+        explanation: "*się* пишется отдельно, не как русское «-ся»: *Jak się nazywasz?*"
+
+  - id: ct2-21
+    type: multiple-choice
+    instruction: Выберите правильную форму
+    prompt: Uczę się ___ polskiego.
+    options: [język, językowi, języka]
+    answer: języka
+    translation: Я учу польский язык.
+    explanation: "После *uczyć się* — родительный: *języka*. *polskiego* тоже в родительном, прилагательные разберём отдельно."
+    mistakes:
+      - answer: "język"
+        explanation: "Это винительный, как в русском «учу язык». После *uczyć się* — родительный: *języka*."
+      - answer: "językowi"
+        explanation: "Это дательный, как в русском «учусь языку». После *uczyć się* — родительный: *języka*."
+
+  - id: ct2-22
+    type: translation
+    instruction: Переведите на польский
+    source: Мы учимся дома.
+    answers:
+      - "Uczymy się w domu."
+      - "My uczymy się w domu."
+      - "My się uczymy w domu."
+      - "W domu się uczymy."
+      - "W domu uczymy się."
+      - "My w domu się uczymy."
+      - "My w domu uczymy się."
+    explanation: "После cz форма *my* — на -ymy, *się* отдельно: *uczymy się*. «Дома» (где?) — *w domu*."
+    mistakes:
+      - answer: "Uczymy w domu."
+        corrected: "Uczymy się w domu."
+        explanation: "Пропущено *się*. *uczyć* без *się* — учить кого-то. «Учимся» — *uczymy się*."
+      - answer: "Uczimy się w domu."
+        corrected: "Uczymy się w domu."
+        explanation: "После cz вместо -i пишется -y: *uczymy się*."
+      - answer: "Się uczymy w domu."
+        corrected: "Uczymy się w domu."
+        explanation: "Слова верные, но с *się* предложение не начинают: *Uczymy się w domu*."
+      - answer: "Uczymysię w domu."
+        corrected: "Uczymy się w domu."
+        explanation: "*się* пишется отдельно, не как русское «-ся»: *uczymy się*."
+
+  - id: ct2-23
+    type: translation
+    instruction: Переведите на польский
+    source: Ты едешь домой? (на автобусе)
+    answers:
+      - "Jedziesz do domu?"
+      - "Czy jedziesz do domu?"
+      - "Ty jedziesz do domu?"
+      - "Czy ty jedziesz do domu?"
+      - "Jedziesz do domu autobusem?"
+      - "Czy jedziesz do domu autobusem?"
+      - "Ty jedziesz do domu autobusem?"
+      - "Czy ty jedziesz do domu autobusem?"
+      - "Jedziesz autobusem do domu?"
+      - "Czy jedziesz autobusem do domu?"
+      - "Do domu jedziesz?"
+      - "Czy do domu jedziesz?"
+    explanation: "*jechać*: *jadę*, но *jedziesz*. Вопрос — с *czy* или без него, «домой» — *do domu*."
+    mistakes:
+      - answer: "Jadesz do domu?"
+        corrected: "Jedziesz do domu?"
+        explanation: "Основа jad- — только в *jadę* и *jadą*. С *ty* — *jedziesz*."
+      - answer: "Jeździsz do domu?"
+        corrected: "Jedziesz do domu?"
+        explanation: "*jeździsz* — «ездишь», обычно. «Едешь» сейчас — *jedziesz*."
+      - answer: "Idziesz do domu?"
+        corrected: "Jedziesz do domu?"
+        explanation: "*idziesz* — «идёшь», пешком. На автобусе — *jedziesz*."
+      - answer: "Jesz do domu?"
+        corrected: "Jedziesz do domu?"
+        explanation: "*jesz* — «ешь», от *jeść*. «Едешь» — *jedziesz*, от *jechać*."
+
+  - id: ct2-24
+    type: translation
+    instruction: Переведите на польский
+    source: Я люблю маму.
+    answers:
+      - "Kocham mamę."
+      - "Ja kocham mamę."
+      - "Mamę kocham."
+      - "Kocham swoją mamę."
+      - "Ja kocham swoją mamę."
+      - "Kocham moją mamę."
+      - "Ja kocham moją mamę."
+    explanation: "О близких «люблю» — обычно *kocham*. Кого? — винительный: *mamę*."
+    mistakes:
+      - answer: "Lubię mamę."
+        verdict: almost
+        corrected: "Kocham mamę."
+        explanation: "Формы верные, но *lubię* — «мне нравится». О любви к близким обычно говорят *kocham*: *Kocham mamę*."
+      - answer: "Ja lubię mamę."
+        verdict: almost
+        corrected: "Ja kocham mamę."
+        explanation: "Формы верные, но *lubię* — «мне нравится». О любви к близким обычно говорят *kocham*: *Kocham mamę*."
+      - answer: "Kochaję mamę."
+        corrected: "Kocham mamę."
+        explanation: "*kochać* — по типу *czytać*, форма *ja* — на -am: *kocham*."
+      - answer: "Kocham mama."
+        corrected: "Kocham mamę."
+        explanation: "*mama* — именительный. Кого? — винительный: *mamę*."
+      - answer: "Kocham mamu."
+        corrected: "Kocham mamę."
+        explanation: "Окончание -у — из русского «маму». Винительный здесь — -ę: *mamę*."
+
+  - id: ct2-25
+    type: declension-table
+    instruction: Заполните таблицу
+    word: iść
+    translation: идти
+    rows:
+      - label: ja
+        answer: idę
+      - label: ty
+        answer: idziesz
+        given: true
+      - label: on, ona, ono
+        answer: idzie
+      - label: my
+        answer: idziemy
+      - label: wy
+        answer: idziecie
+      - label: oni, one
+        answer: idą
+    explanation: "У *ja* и *oni* одна основа: *idę, idą*. У остальных лиц другая: *idziesz, idzie, idziemy, idziecie*."
+
+  - id: ct2-26
+    type: declension-table
+    instruction: Заполните таблицу
+    word: prosić
+    translation: просить
+    rows:
+      - label: ja
+        answer: proszę
+        given: true
+      - label: ty
+        answer: prosisz
+      - label: on, ona, ono
+        answer: prosi
+      - label: my
+        answer: prosimy
+      - label: wy
+        answer: prosicie
+      - label: oni, one
+        answer: proszą
+    explanation: "В формах *ja* и *oni* — sz: *proszę, proszą*. В остальных — s и окончания на -i: *prosisz, prosi, prosimy, prosicie*."
