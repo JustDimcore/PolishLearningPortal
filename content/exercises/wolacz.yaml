@@ -1,0 +1,464 @@
+lesson: wolacz
+exercises:
+  - id: wol-01
+    type: fill-gap
+    instruction: Поставьте слово в звательный падеж
+    sentence: Dobranoc, ___!
+    base: mama
+    answers: [mamo]
+    translation: Спокойной ночи, мама!
+    explanation: "Обращение — звательный. Ж. р. на -a: окончание -o, *mama → mamo*."
+    mistakes:
+      - answer: "mama"
+        explanation: "*mama* — именительный. К маме обычно обращаются в звательном: *mamo*."
+      - answer: "mamie"
+        explanation: "*mamie* — дательный (и предложный). Обращение — звательный: *mamo*."
+      - answer: "mamu"
+        explanation: "Падеж верный, ошибка в окончании. -u — у ласкательных на -sia, -cia, -nia, -zia (*Kasiu*), а у *mama* — -o: *mamo*."
+
+  - id: wol-02
+    type: fill-gap
+    instruction: Поставьте слово в звательный падеж
+    sentence: ___, gdzie jest lekarz?
+    base: siostra
+    answers: [siostro]
+    translation: Сестра, где врач? (к медсестре)
+    explanation: "Обращение — звательный. Ж. р. на -a: окончание -o, согласная не меняется: *siostra → siostro*."
+    mistakes:
+      - answer: "siostrzo"
+        explanation: "Окончание верное, но согласная перед -o не меняется: *siostro*. r → rze бывает в дательном и предложном: *siostrze*."
+      - answer: "siostrze"
+        explanation: "*siostrze* — дательный (и предложный). Обращение — звательный: *siostro*."
+      - answer: "siostra"
+        explanation: "*siostra* — именительный. Обращение здесь нужно в звательном: *siostro*."
+
+  - id: wol-03
+    type: fill-gap
+    instruction: Поставьте слово в звательный падеж
+    sentence: Do widzenia, pani ___!
+    base: Anna
+    answers: [Anno]
+    translation: До свидания, пани Анна!
+    explanation: "*pani* не меняется, а имя после него — в звательном. Ж. р. на -a: *Anna → Anno*."
+    mistakes:
+      - answer: "Anna"
+        explanation: "*Anna* — именительный. После *pani* в обращении имя стоит в звательном: *pani Anno*."
+      - answer: "Annie"
+        explanation: "*Annie* — дательный (и предложный). Обращение — звательный: *pani Anno*."
+      - answer: "Annu"
+        explanation: "Падеж верный, ошибка в окончании. -u — у ласкательных вроде *Aniu*, а у *Anna* — -o: *pani Anno*."
+
+  - id: wol-04
+    type: fill-gap
+    instruction: Поставьте слово в звательный падеж
+    sentence: Cześć, ___!
+    base: Zosia
+    answers: [Zosiu]
+    translation: Привет, Зося!
+    explanation: "Ласкательное имя на -sia получает в звательном -u: *Zosia → Zosiu*, как *Kasiu*."
+    mistakes:
+      - answer: "Zosio"
+        explanation: "Падеж верный, ошибка в окончании. -o — у слов вроде *mama → mamo*, а ласкательные на -sia получают -u: *Zosiu*."
+      - answer: "Zosia"
+        explanation: "*Zosia* — именительный. В разговоре так тоже зовут, но в задании нужен звательный: *Zosiu*."
+      - answer: "Zosi"
+        explanation: "*Zosi* — дательный (и родительный, и предложный). Обращение — звательный: *Zosiu*."
+
+  - id: wol-05
+    type: fill-gap
+    instruction: Поставьте слово в звательный падеж
+    sentence: ___, idziemy do kina?
+    base: tata
+    answers: [tato]
+    translation: Папа, мы идём в кино?
+    explanation: "Мужские слова на -a получают в звательном -o, как женские: *tata → tato*."
+    mistakes:
+      - answer: "tata"
+        explanation: "*tata* — именительный. К папе обычно обращаются в звательном: *tato*."
+      - answer: "tacie"
+        explanation: "*tacie* — дательный (и предложный). Обращение — звательный: *tato*."
+      - answer: "tatu"
+        explanation: "Падеж верный, ошибка в окончании. -u — у мужских слов на согласную вроде *Marek → Marku*. У слов на -a — -o: *tato*."
+
+  - id: wol-06
+    type: fill-gap
+    instruction: Поставьте слово в звательный падеж
+    sentence: Dziękuję, ___!
+    base: kolega
+    answers: [kolego]
+    translation: Спасибо, приятель!
+    explanation: "Запятая показывает обращение — нужен звательный. Мужские слова на -a получают -o, как женские: *kolega → kolego*."
+    mistakes:
+      - answer: "koledze"
+        explanation: "*koledze* — дательный: *Dziękuję koledze* («благодарю приятеля») пишут без запятой. Здесь запятая и обращение — звательный: *kolego*."
+      - answer: "kolega"
+        explanation: "*kolega* — именительный. Обращение здесь нужно в звательном: *kolego*."
+      - answer: "kolegu"
+        explanation: "Падеж верный, ошибка в окончании. -u после g — у мужских слов на согласную. У *kolega* на конце -a, поэтому -o: *kolego*."
+
+  - id: wol-07
+    type: fill-gap
+    instruction: Поставьте слово в звательный падеж
+    sentence: Panie ___, mam pytanie.
+    base: doktor
+    answers: [doktorze]
+    translation: Доктор, у меня вопрос. (к мужчине)
+    explanation: "После *panie* должность — тоже в звательном. М. р.: окончание -e, r → rze: *doktor → doktorze*."
+    mistakes:
+      - answer: "doktor"
+        explanation: "*doktor* — именительный. В обращении к мужчине меняются оба слова: *panie doktorze*. Без изменения — только *pani doktor*, к женщине."
+      - answer: "doktore"
+        explanation: "Окончание -e верное, но согласная перед ним меняется: r → rze, *doktorze*."
+      - answer: "doktorowi"
+        explanation: "*doktorowi* — дательный. Обращение — звательный: *panie doktorze*."
+
+  - id: wol-08
+    type: fill-gap
+    instruction: Поставьте слово в звательный падеж
+    sentence: ___, masz klucz?
+    base: Tomek
+    answers: [Tomku]
+    translation: Томек, у тебя есть ключ?
+    explanation: "М. р. после k: окончание -u, и e выпадает: *Tomek → Tomku*."
+    mistakes:
+      - answer: "Tomek"
+        explanation: "*Tomek* — именительный. В разговоре так тоже зовут, но в задании нужен звательный: *Tomku*."
+      - answer: "Tomeku"
+        explanation: "Окончание верное, но e выпадает, как в *Marek → Marku*: *Tomku*."
+      - answer: "Tomkowi"
+        explanation: "*Tomkowi* — дательный. Обращение — звательный: *Tomku*."
+
+  - id: wol-09
+    type: fill-gap
+    instruction: Поставьте слово в звательный падеж
+    sentence: ___, obiad!
+    base: syn
+    answers: [synu]
+    translation: Сын, обед!
+    explanation: "У *syn* звательный как предложный: *o synu — synu*. Эту форму запоминают."
+    mistakes:
+      - answer: "synie"
+        explanation: "По общему правилу было бы -ie, но у *syn* звательный как предложный *o synu*: *synu*."
+      - answer: "synowi"
+        explanation: "*synowi* — дательный. Обращение — звательный: *synu*."
+      - answer: "syn"
+        explanation: "*syn* — именительный. Обращение здесь нужно в звательном: *synu*."
+
+  - id: wol-10
+    type: fill-gap
+    instruction: Поставьте слово в звательный падеж
+    sentence: ___, gdzie jest mama?
+    base: dziecko
+    answers: [dziecko]
+    translation: Детка, где мама?
+    explanation: "У слов среднего рода звательный совпадает с именительным: *dziecko*."
+    mistakes:
+      - answer: "dziecku"
+        explanation: "*dziecku* — дательный (и предложный). У слов среднего рода звательный как именительный: *dziecko*."
+      - answer: "dzieci"
+        explanation: "*dzieci* — мн. ч., «дети». Обращаются к одному ребёнку: *dziecko*."
+
+  - id: wol-11
+    type: fill-gap
+    instruction: Поставьте слово в звательный падеж
+    sentence: O ___, nie mam klucza!
+    base: Bóg
+    answers: [Boże]
+    translation: О боже, у меня нет ключа!
+    explanation: "*Bóg → Boże* — особая форма, её запоминают. В русском осталась похожая: «Боже!»"
+    mistakes:
+      - answer: "Bóg"
+        explanation: "*Bóg* — именительный. В восклицании нужен звательный, у него особая форма: *Boże*."
+      - answer: "Bogu"
+        explanation: "*Bogu* — дательный и предложный (*o Bogu* — «о Боге»). У *Bóg* звательный с предложным не совпадает: *Boże*."
+      - answer: "Bogo"
+        explanation: "Окончание -o — у слов на -a (*mama → mamo*). У *Bóg* особая форма звательного: *Boże*."
+
+  - id: wol-12
+    type: fill-gap
+    instruction: Поставьте слово в звательный падеж
+    sentence: ___, gdzie mieszkasz?
+    base: chłopiec
+    answers: [chłopcze]
+    translation: Мальчик, где ты живёшь?
+    explanation: "*chłopiec → chłopcze* — особая форма, её запоминают."
+    mistakes:
+      - answer: "chłopcu"
+        explanation: "*chłopcu* — дательный и предложный. У *chłopiec* звательный с предложным не совпадает, форма особая: *chłopcze*."
+      - answer: "chłopiec"
+        explanation: "*chłopiec* — именительный. Обращение здесь нужно в звательном, форма особая: *chłopcze*."
+      - answer: "chłopce"
+        explanation: "e перед c выпала верно, но c меняется на cz: *chłopcze*. Эту форму запоминают."
+
+  - id: wol-13
+    type: multiple-choice
+    instruction: Выберите правильное обращение
+    prompt: ___, kawa czy herbata?
+    options: [Panie Marek, Panu Marku, Panie Marku]
+    answer: Panie Marku
+    translation: Пан Марек, кофе или чай?
+    explanation: "В обращении оба слова стоят в звательном: *pan → panie, Marek → Marku*."
+    mistakes:
+      - answer: "Panie Marek"
+        explanation: "*Panie* — верно, но имя осталось в именительном. В звательном стоят оба слова: *Panie Marku*."
+      - answer: "Panu Marku"
+        explanation: "*panu Marku* — предложный (*o panu Marku*). У *Marek* звательный такой же, а у *pan* — другой: *panie*. Верно: *Panie Marku*."
+
+  - id: wol-14
+    type: multiple-choice
+    instruction: Выберите правильную форму
+    prompt: Panie ___, gdzie jest bank?
+    options: [Tomaszu, Tomaszowi, Tomasz]
+    answer: Tomaszu
+    translation: Пан Томаш, где банк?
+    explanation: "После *panie* имя — в звательном. М. р. после sz: окончание -u, *Tomasz → Tomaszu*."
+    mistakes:
+      - answer: "Tomaszowi"
+        explanation: "*Tomaszowi* — дательный. Обращение — звательный: *panie Tomaszu*."
+      - answer: "Tomasz"
+        explanation: "*Tomasz* — именительный. После *panie* имя стоит в звательном: *panie Tomaszu*."
+
+  - id: wol-15
+    type: multiple-choice
+    instruction: Выберите правильное обращение
+    prompt: Dzień dobry, ___!
+    options: [pani doktorze, pani doktor, pani doktoro]
+    answer: pani doktor
+    translation: Здравствуйте, доктор! (к женщине)
+    explanation: "К женщине: *pani* и должность на согласную не меняются — *pani doktor*."
+    mistakes:
+      - answer: "pani doktorze"
+        explanation: "*doktorze* говорят мужчине: *panie doktorze*. После *pani* должность на согласную не меняется: *pani doktor*."
+      - answer: "pani doktoro"
+        explanation: "-o получают слова на -a (*pani Anno*). Должность на согласную после *pani* не меняется: *pani doktor*."
+
+  - id: wol-16
+    type: multiple-choice
+    instruction: Выберите правильную форму
+    prompt: Dziękuję, ___.
+    options: [Kasi, Kasiu, Kasio]
+    answer: Kasiu
+    translation: Спасибо, Кася.
+    explanation: "Запятая показывает обращение — нужен звательный. Ласкательное имя на -sia получает -u: *Kasia → Kasiu*."
+    mistakes:
+      - answer: "Kasi"
+        explanation: "*Kasi* — дательный: *Dziękuję Kasi* («благодарю Касю») пишут без запятой. Здесь обращение: *Dziękuję, Kasiu*."
+      - answer: "Kasio"
+        explanation: "Падеж верный, ошибка в окончании: ласкательные на -sia получают -u, *Kasiu*."
+
+  - id: wol-17
+    type: multiple-choice
+    instruction: Выберите правильную форму
+    prompt: Dziękuję ___ za obiad.
+    options: [Kasiu, Kasię, Kasi]
+    answer: Kasi
+    translation: Я благодарю Касю за обед.
+    explanation: "Здесь не обращение: запятой нет, а *dziękować* (кому?) требует дательного — *Kasi*."
+    mistakes:
+      - answer: "Kasiu"
+        explanation: "*Kasiu* — звательный, обращение с запятой: *Dziękuję, Kasiu*. Здесь Касю называют, а после *dziękować* — дательный: *Kasi*."
+      - answer: "Kasię"
+        explanation: "*Kasię* — винительный, как в русском «благодарю Касю». *dziękować* требует дательного: *Kasi*."
+
+  - id: wol-18
+    type: multiple-choice
+    instruction: Выберите правильную форму
+    prompt: To jest ___.
+    options: [mamo, mama, mamą]
+    answer: mama
+    translation: Это мама.
+    explanation: "Здесь маму не зовут, а называют. После *to jest* — именительный: *mama*."
+    mistakes:
+      - answer: "mamo"
+        explanation: "*mamo* — звательный, так маму зовут: *Mamo!* После *to jest* — именительный: *mama*."
+      - answer: "mamą"
+        explanation: "*mamą* — творительный, он стоит после *jest* без *to*. После *to jest* — именительный: *mama*."
+
+  - id: wol-19
+    type: multiple-choice
+    instruction: Выберите правильное обращение
+    prompt: ___, zaczynamy!
+    options: [Paniom i panom, Pani i pan, Panie i panowie]
+    answer: Panie i panowie
+    translation: Дамы и господа, начинаем!
+    explanation: "Во множественном числе звательный совпадает с именительным: *panie* (от *pani*), *panowie* (от *pan*)."
+    mistakes:
+      - answer: "Pani i pan"
+        explanation: "*pani, pan* — ед. ч. К публике обращаются во мн. ч.: *Panie i panowie*."
+      - answer: "Paniom i panom"
+        explanation: "*paniom, panom* — дательный мн. ч. Обращение — звательный, во мн. ч. он как именительный: *Panie i panowie*."
+
+  - id: wol-20
+    type: multiple-choice
+    instruction: Выберите правильную форму
+    prompt: ___, masz czas?
+    options: [Kubie, Kubo, Kubu]
+    answer: Kubo
+    translation: Куба, у тебя есть время? (Куба — мужское имя)
+    explanation: "*Kuba* — мужское имя на -a. Такие слова получают в звательном -o, как женские: *Kubo*."
+    mistakes:
+      - answer: "Kubie"
+        explanation: "*Kubie* — дательный (и предложный). Обращение — звательный: *Kubo*."
+      - answer: "Kubu"
+        explanation: "Падеж верный, ошибка в окончании. -u — у имён вроде *Marek → Marku*, а у мужских на -a — -o: *Kubo*."
+
+  - id: wol-21
+    type: translation
+    instruction: Переведите на польский
+    source: Здравствуйте, пан профессор!
+    answers:
+      - "Dzień dobry, panie profesorze!"
+      - "Panie profesorze, dzień dobry!"
+    explanation: "В обращении оба слова — в звательном: *pan → panie, profesor → profesorze* (r → rze)."
+    mistakes:
+      - answer: "Dzień dobry, pan profesor!"
+        corrected: "Dzień dobry, panie profesorze!"
+        explanation: "*pan profesor* — именительный. В обращении оба слова стоят в звательном: *panie profesorze*."
+      - answer: "Dzień dobry, panie profesor!"
+        corrected: "Dzień dobry, panie profesorze!"
+        explanation: "*panie* — верно, но второе слово осталось в именительном: *panie profesorze*."
+      - answer: "Dzień dobry, panie profesore!"
+        corrected: "Dzień dobry, panie profesorze!"
+        explanation: "Окончание -e верное, но согласная перед ним меняется: r → rze, *profesorze*."
+      - answer: "Dzień dobry, profesorze!"
+        verdict: almost
+        corrected: "Dzień dobry, panie profesorze!"
+        explanation: "Форма *profesorze* верная, но без *panie* это звучит фамильярно. Вежливо — *panie profesorze*."
+
+  - id: wol-22
+    type: translation
+    instruction: Переведите на польский
+    source: Спасибо, Аня.
+    answers:
+      - "Dziękuję, Aniu."
+      - "Aniu, dziękuję."
+      - "Dziękuję ci, Aniu."
+      - "Aniu, dziękuję ci."
+      - "Dzięki, Aniu."
+      - "Aniu, dzięki."
+      - "Dziękuję, Ania."
+      - "Ania, dziękuję."
+      - "Dziękuję ci, Ania."
+      - "Ania, dziękuję ci."
+      - "Dzięki, Ania."
+      - "Ania, dzięki."
+    explanation: "Это обращение. Ласкательное имя на -nia получает в звательном -u: *Ania → Aniu*. В разговоре возможен и именительный: *Dziękuję, Ania*."
+    mistakes:
+      - answer: "Dziękuję Ani."
+        corrected: "Dziękuję, Aniu."
+        explanation: "*Ani* — дательный: *Dziękuję Ani* значит «я благодарю Аню». В задании обращение: *Dziękuję, Aniu*."
+      - answer: "Dziękuję, Anio."
+        corrected: "Dziękuję, Aniu."
+        explanation: "Падеж верный, ошибка в окончании: ласкательные на -nia получают -u, *Aniu*."
+      - answer: "Dzięki Ani."
+        corrected: "Dzięki, Aniu."
+        explanation: "*dzięki Ani* с дательным значит «благодаря Ане». В задании обращение: *Dzięki, Aniu*."
+
+  - id: wol-23
+    type: translation
+    instruction: Переведите на польский
+    source: Бабушка, где кот?
+    answers:
+      - "Babciu, gdzie jest kot?"
+      - "Gdzie jest kot, babciu?"
+      - "Babciu, gdzie kot?"
+      - "Gdzie kot, babciu?"
+    explanation: "К бабушке обычно обращаются в звательном. Ласкательное на -cia получает -u: *babcia → babciu*."
+    mistakes:
+      - answer: "Babcia, gdzie jest kot?"
+        verdict: almost
+        corrected: "Babciu, gdzie jest kot?"
+        explanation: "*Babcia* — именительный. В разговоре так можно услышать, но обычно к бабушке обращаются в звательном: *babciu*."
+      - answer: "Gdzie jest kot, babcia?"
+        verdict: almost
+        corrected: "Gdzie jest kot, babciu?"
+        explanation: "*babcia* — именительный. В разговоре так можно услышать, но обычно к бабушке обращаются в звательном: *babciu*."
+      - answer: "Babcio, gdzie jest kot?"
+        corrected: "Babciu, gdzie jest kot?"
+        explanation: "Падеж верный, ошибка в окончании: ласкательные на -cia получают -u, *babciu*."
+      - answer: "Babci, gdzie jest kot?"
+        corrected: "Babciu, gdzie jest kot?"
+        explanation: "*babci* — дательный (и родительный, и предложный). Обращение — звательный: *babciu*."
+
+  - id: wol-24
+    type: translation
+    instruction: Переведите на польский
+    source: Дети, где вы?
+    answers:
+      - "Dzieci, gdzie jesteście?"
+      - "Gdzie jesteście, dzieci?"
+      - "Dzieci, gdzie wy jesteście?"
+      - "Gdzie wy jesteście, dzieci?"
+    explanation: "Во множественном числе звательный совпадает с именительным: *dzieci*. К нескольким людям — *jesteście*."
+    mistakes:
+      - answer: "Dzieci, gdzie wy?"
+        verdict: almost
+        corrected: "Dzieci, gdzie jesteście?"
+        explanation: "Обращение верное, но *gdzie wy?* без глагола — калька с русского. «Вы» здесь выражает глагол: *gdzie jesteście?*"
+      - answer: "Dzieci, gdzie jesteś?"
+        corrected: "Dzieci, gdzie jesteście?"
+        explanation: "Обращение верное, но *jesteś* — «ты». К нескольким людям — *jesteście*."
+      - answer: "Dziecko, gdzie jesteś?"
+        corrected: "Dzieci, gdzie jesteście?"
+        explanation: "Это обращение к одному ребёнку. «Дети» — мн. ч.: *Dzieci, gdzie jesteście?*"
+
+  - id: wol-25
+    type: translation
+    instruction: Переведите на польский
+    source: Пан Адам, это пани Мария.
+    answers:
+      - "Panie Adamie, to jest pani Maria."
+      - "Panie Adamie, to pani Maria."
+      - "To jest pani Maria, panie Adamie."
+      - "To pani Maria, panie Adamie."
+    explanation: "К Адаму обращаются — звательный: *panie Adamie* (m → mie). Марию называют: после *to jest* — именительный, *pani Maria*."
+    mistakes:
+      - answer: "Pan Adam, to jest pani Maria."
+        corrected: "Panie Adamie, to jest pani Maria."
+        explanation: "*pan Adam* — именительный. В обращении оба слова стоят в звательном: *panie Adamie*."
+      - answer: "Panie Adam, to jest pani Maria."
+        corrected: "Panie Adamie, to jest pani Maria."
+        explanation: "*Panie* — верно, но имя осталось в именительном: *panie Adamie*."
+      - answer: "Panie Adame, to jest pani Maria."
+        corrected: "Panie Adamie, to jest pani Maria."
+        explanation: "Окончание -e верное, но согласная перед ним меняется: m → mie, *Adamie*."
+      - answer: "Panie Adamie, to jest pani Mario."
+        corrected: "Panie Adamie, to jest pani Maria."
+        explanation: "*panie Adamie* — верно. Но к Марии не обращаются, её называют: после *to jest* — именительный, *pani Maria*."
+
+  - id: wol-26
+    type: declension-table
+    instruction: Заполните таблицу
+    word: student
+    translation: студент
+    rows:
+      - label: Именительный · ед. ч.
+        answer: student
+        given: true
+      - label: Дательный · ед. ч.
+        answer: studentowi
+      - label: Предложный · ед. ч.
+        answer: studencie
+      - label: Звательный · ед. ч.
+        answer: studencie
+    explanation: "У *student* звательный как предложный: -e, t → cie, *studencie*. Дательный другой: *studentowi*."
+
+  - id: wol-27
+    type: declension-table
+    instruction: Заполните таблицу
+    word: siostra
+    translation: сестра
+    rows:
+      - label: Именительный · ед. ч.
+        answer: siostra
+        given: true
+      - label: Дательный · ед. ч.
+        answer: siostrze
+      - label: Звательный · ед. ч.
+        answer: siostro
+      - label: Именительный · мн. ч.
+        answer: siostry
+        given: true
+      - label: Звательный · мн. ч.
+        answer: siostry
+    explanation: "В дательном r → rze: *siostrze*, в звательном согласная не меняется: *siostro*. Во мн. ч. звательный как именительный: *siostry*."

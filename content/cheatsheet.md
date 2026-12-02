@@ -13,7 +13,7 @@ summary: Склонение, предлоги, числа — на одном л
 | **Biernik** винительный · kogo? co? | student{a} *(= родительный)* | sklep | kobiet{ę} | okn{o} |
 | **Narzędnik** творительный · kim? czym? | student{em} *(после k, g: Polak{iem})* | sklep{em} | kobiet{ą} | okn{em} *(mlek{iem})* |
 | **Miejscownik** предложный · o kim? o czym? | studenc{ie} | sklep{ie} *(после k, g, ch, мягких: park{u}, pokoj{u}; и dom{u})* | kobiec{ie} *(k → c: matc{e}; но ulic{y})* | okn{ie} |
-| **Wołacz** звательный · o! | studenc{ie}! | sklep{ie}! | kobiet{o}! | okn{o}! |
+| **Wołacz** звательный · o! | studenc{ie}! *(после k, g, ch, мягких: Mark{u}!)* | sklep{ie}! | kobiet{o}! *(ласкательные: Kasi{u}!)* | okn{o}! |
 
 ↳ Перед -ie / -e твёрдая согласная меняется: t → c, k → c (*student → studencie, kobieta → kobiecie, matka → matce*). Таблица замен — в уроке Miejscownik. Окончания с «но» пока запоминают вместе со словом.
 
