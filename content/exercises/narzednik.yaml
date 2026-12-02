@@ -1,0 +1,383 @@
+lesson: narzednik
+exercises:
+  - id: narz-01
+    type: fill-gap
+    instruction: Вставьте слово в нужной форме
+    sentence: Tomek jest ___.
+    base: kelner
+    answers: [kelnerem]
+    translation: Томек — официант.
+    explanation: "После *jest* профессия — в творительном. М. р.: *kelner → kelnerem*."
+    mistakes:
+      - answer: "kelner"
+        explanation: "В русском глагола нет: «Томек — официант». В польском после *jest* профессия стоит в творительном: *kelnerem*. Именительный был бы с *to*: *Tomek to kelner*."
+      - answer: "kelnera"
+        explanation: "*kelnera* — родительный (и винительный). После *jest* профессия — в творительном: *kelnerem*."
+      - answer: "kelnerom"
+        explanation: "Окончание -ом — из русского «официантом». В польском у м. р. в творительном -em: *kelnerem*."
+
+  - id: narz-02
+    type: fill-gap
+    instruction: Вставьте слово в нужной форме
+    sentence: Piotr jest ___.
+    base: Polak
+    answers: [Polakiem]
+    translation: Пётр — поляк.
+    explanation: "Национальность после *jest* — в творительном. После k окончание -iem: *Polak → Polakiem*."
+    mistakes:
+      - answer: "Polakem"
+        explanation: "Падеж верный, ошибка в окончании: после k и g пишется -iem: *Polakiem*."
+      - answer: "Polak"
+        explanation: "После *jest* национальность стоит в творительном, а не в именительном: *Polakiem*."
+      - answer: "Polaka"
+        explanation: "*Polaka* — родительный (и винительный). После *jest* — творительный: *Polakiem*."
+
+  - id: narz-03
+    type: fill-gap
+    instruction: Вставьте слово в нужной форме
+    sentence: Kasia jest ___.
+    base: aktorka
+    answers: [aktorką]
+    translation: Кася — актриса.
+    explanation: "После *jest* профессия — в творительном. Ж. р. на -a: *aktorka → aktorką*."
+    mistakes:
+      - answer: "aktorka"
+        explanation: "*aktorka* — именительный. После *jest* профессия стоит в творительном, окончание -ą: *aktorką*. Именительный был бы с *to*: *Kasia to aktorka*."
+      - answer: "aktorkę"
+        explanation: "*aktorkę* — винительный, он нужен после *mam, widzę*. После *jest* — творительный, окончание -ą: *aktorką*."
+
+  - id: narz-04
+    type: fill-gap
+    instruction: Вставьте слово в нужной форме
+    sentence: Pan Nowak jest ___.
+    base: kierowca
+    answers: [kierowcą]
+    translation: Пан Новак — водитель.
+    explanation: "После *jest* — творительный. *kierowca* — мужское слово на -a, оно меняется как женские: *kierowcą*."
+    mistakes:
+      - answer: "kierowca"
+        explanation: "*kierowca* — именительный. После *jest* — творительный, а мужские слова на -a получают -ą, как женские: *kierowcą*."
+      - answer: "kierowcem"
+        explanation: "Слово мужского рода, но оканчивается на -a и меняется как женские: окончание -ą, *kierowcą*."
+      - answer: "kierowcę"
+        explanation: "*kierowcę* — винительный. После *jest* — творительный: *kierowcą*."
+
+  - id: narz-05
+    type: fill-gap
+    instruction: Вставьте слово в нужной форме
+    sentence: Mieszkam z ___.
+    base: brat
+    answers: [bratem]
+    translation: Я живу с братом.
+    explanation: "*z* в значении «вместе с» — творительный. М. р.: *brat → bratem*."
+    mistakes:
+      - answer: "brata"
+        explanation: "*brata* — родительный, он нужен после *z* в значении «откуда» (*z domu*). «Вместе с кем» — творительный: *bratem*."
+      - answer: "bratom"
+        explanation: "Окончание -ом — из русского «братом». В польском у м. р. в творительном -em: *bratem*."
+      - answer: "brat"
+        explanation: "После *z* в значении «вместе с» — творительный, а не именительный: *bratem*."
+
+  - id: narz-06
+    type: fill-gap
+    instruction: Вставьте слово в нужной форме
+    sentence: Piję herbatę z ___.
+    base: cytryna
+    answers: [cytryną]
+    translation: Я пью чай с лимоном.
+    explanation: "*z* в значении «с чем» — творительный. Ж. р. на -a: *cytryna → cytryną*."
+    mistakes:
+      - answer: "cytryna"
+        explanation: "*cytryna* — именительный. После *z* в значении «с чем» — творительный, окончание -ą: *cytryną*."
+      - answer: "cytrynem"
+        explanation: "Русское «лимон» — м. р., а польское *cytryna* — ж. р. на -a. Окончание -ą: *cytryną*."
+      - answer: "cytryny"
+        explanation: "*cytryny* — родительный, он нужен после *z* в значении «откуда». «С чем» — творительный: *cytryną*."
+
+  - id: narz-07
+    type: fill-gap
+    instruction: Вставьте слово в нужной форме
+    sentence: Pierogi z ___.
+    base: mięso
+    answers: [mięsem]
+    translation: Вареники с мясом.
+    explanation: "*z* в значении «с чем» — творительный. Ср. р.: *mięso → mięsem*."
+    mistakes:
+      - answer: "mięsom"
+        explanation: "Окончание -ом — из русского «мясом». В польском у ср. р. в творительном -em: *mięsem*."
+      - answer: "mięsa"
+        explanation: "*mięsa* — родительный, он нужен после *z* в значении «откуда». «С чем» — творительный: *mięsem*."
+      - answer: "mięso"
+        explanation: "После *z* в значении «с чем» — творительный, а не именительный: *mięsem*."
+
+  - id: narz-08
+    type: fill-gap
+    instruction: Вставьте слово в нужной форме
+    sentence: Wracam z ___.
+    base: praca
+    answers: [pracy]
+    translation: Я возвращаюсь с работы.
+    explanation: "Здесь *z* значит «откуда» — нужен родительный, как в уроке Dopełniacz: *praca → pracy*."
+    mistakes:
+      - answer: "pracą"
+        explanation: "*pracą* — творительный, он нужен, когда *z* значит «вместе с». «С работы» — откуда, поэтому родительный: *pracy*."
+      - answer: "praci"
+        explanation: "Падеж верный, ошибка в окончании: после c остаётся -y: *pracy*."
+
+  - id: narz-09
+    type: fill-gap
+    instruction: Вставьте слово в нужной форме
+    sentence: Jutro jadę ___.
+    base: pociąg
+    answers: [pociągiem]
+    translation: Завтра я еду на поезде.
+    explanation: "Транспорт после *jadę* — творительный без предлога. После g окончание -iem: *pociągiem*."
+    mistakes:
+      - answer: "pociągem"
+        explanation: "Падеж верный, ошибка в окончании: после k и g пишется -iem: *pociągiem*."
+      - answer: "na pociągu"
+        explanation: "Это калька с русского «на поезде». В польском транспорт после *jadę* — творительный без предлога: *pociągiem*."
+      - answer: "pociąg"
+        explanation: "Транспорт после *jadę* стоит в творительном: *pociągiem*."
+
+  - id: narz-10
+    type: fill-gap
+    instruction: Вставьте слово в нужной форме
+    sentence: Kot śpi pod ___.
+    base: łóżko
+    answers: [łóżkiem]
+    translation: Кот спит под кроватью.
+    explanation: "*pod* в значении «где» требует творительного. Ср. р., после k окончание -iem: *łóżkiem*."
+    mistakes:
+      - answer: "łóżkem"
+        explanation: "Падеж верный, ошибка в окончании: после k пишется -iem: *łóżkiem*."
+      - answer: "łóżko"
+        explanation: "*łóżko* — именительный (у ср. р. так же выглядит винительный: он нужен, когда *pod* значит «куда»). Кот спит где? — творительный: *łóżkiem*."
+
+  - id: narz-11
+    type: fill-gap
+    instruction: Вставьте слово в нужной форме
+    sentence: Idę do kina z ___.
+    base: koleżanki
+    answers: [koleżankami]
+    translation: Я иду в кино с подругами.
+    explanation: "*z* в значении «вместе с» — творительный. Во мн. ч. у всех родов окончание -ami: *koleżankami*."
+    mistakes:
+      - answer: "koleżanką"
+        explanation: "*koleżanką* — творительный ед. ч. («с подругой»). Здесь подруг несколько, во мн. ч. — -ami: *koleżankami*."
+      - answer: "koleżanki"
+        explanation: "После *z* в значении «вместе с» — творительный, а не именительный: *koleżankami*."
+
+  - id: narz-12
+    type: multiple-choice
+    instruction: Выберите правильную форму
+    prompt: "Kto to jest? — To jest ___."
+    options: [lekarzem, lekarz, lekarza]
+    answer: lekarz
+    translation: Кто это? — Это врач.
+    explanation: "После *to jest* — именительный, как в уроке Mianownik: *To jest lekarz*."
+    mistakes:
+      - answer: "lekarzem"
+        explanation: "Творительный ставят после *jest* без *to*: *Marek jest lekarzem*. После *to jest* — именительный: *lekarz*."
+      - answer: "lekarza"
+        explanation: "*lekarza* — родительный (и винительный). После *to jest* — именительный: *lekarz*."
+
+  - id: narz-13
+    type: multiple-choice
+    instruction: Выберите правильную форму
+    prompt: "Kim jest Adam? — Adam jest ___."
+    options: [lekarz, lekarzem, lekarza]
+    answer: lekarzem
+    translation: Кто Адам по профессии? — Адам — врач.
+    explanation: "После *jest* профессия — в творительном: *lekarzem*. Вопрос *kim?* — тоже творительный."
+    mistakes:
+      - answer: "lekarz"
+        explanation: "Нужен либо *jest* с творительным (*Adam jest lekarzem*), либо *to* с именительным (*Adam to lekarz*). Смешивать нельзя: не «Adam jest lekarz»."
+      - answer: "lekarza"
+        explanation: "*lekarza* — родительный (и винительный). После *jest* — творительный: *lekarzem*."
+
+  - id: narz-14
+    type: multiple-choice
+    instruction: Выберите правильную форму
+    prompt: Dzień dobry, jestem ___.
+    options: [Ewą, Ewę, Ewa]
+    answer: Ewa
+    translation: Здравствуйте, я Ева.
+    explanation: "Имя после *jestem* — в именительном: *Jestem Ewa*. Творительный — для профессии: *Jestem lekarką*."
+    mistakes:
+      - answer: "Ewą"
+        verdict: almost
+        explanation: "*Ewą* — творительный. Так сказать можно, но, когда знакомятся, имя обычно ставят в именительном: *Jestem Ewa*. Творительный — для профессии: *Jestem lekarką*."
+      - answer: "Ewę"
+        explanation: "*Ewę* — винительный, он нужен после *mam, widzę*. Имя после *jestem* — в именительном: *Ewa*."
+
+  - id: narz-15
+    type: multiple-choice
+    instruction: Выберите правильную форму
+    prompt: Pracuję jako ___.
+    options: [kelnerem, kelner, kelnera]
+    answer: kelner
+    translation: Я работаю официантом.
+    explanation: "После *jako* — именительный: *Pracuję jako kelner*."
+    mistakes:
+      - answer: "kelnerem"
+        explanation: "«Pracuję kelnerem» — калька с русского «работаю официантом». После *jako* — именительный: *Pracuję jako kelner*."
+      - answer: "kelnera"
+        explanation: "*kelnera* — родительный (и винительный). После *jako* — именительный: *kelner*."
+
+  - id: narz-16
+    type: multiple-choice
+    instruction: Выберите правильную форму
+    prompt: Rozmawiam z ___.
+    options: [mężczyzny, mężczyznem, mężczyzną]
+    answer: mężczyzną
+    translation: Я разговариваю с мужчиной.
+    explanation: "*z* в значении «вместе с» — творительный. *mężczyzna* — мужское слово на -a, оно меняется как женские: *mężczyzną*."
+    mistakes:
+      - answer: "mężczyzny"
+        explanation: "*mężczyzny* — родительный, он нужен после *z* в значении «откуда». «С кем» — творительный: *mężczyzną*."
+      - answer: "mężczyznem"
+        explanation: "Слово мужского рода, но оканчивается на -a и меняется как женские: окончание -ą, *mężczyzną*."
+
+  - id: narz-17
+    type: multiple-choice
+    instruction: Выберите правильную форму
+    prompt: Do szkoły jadę ___.
+    options: [na autobusie, autobusem, autobus]
+    answer: autobusem
+    translation: В школу я еду на автобусе.
+    explanation: "Транспорт после *jadę* — творительный без предлога: *autobusem*."
+    mistakes:
+      - answer: "na autobusie"
+        explanation: "Это калька с русского «на автобусе». В польском транспорт после *jadę* — творительный без предлога: *Jadę autobusem*."
+      - answer: "autobus"
+        explanation: "Транспорт после *jadę* стоит в творительном, а не в именительном: *autobusem*."
+
+  - id: narz-18
+    type: multiple-choice
+    instruction: Выберите правильную форму
+    prompt: Pracuję z ___.
+    options: [dzieciami, dzieci, dziećmi]
+    answer: dziećmi
+    translation: Я работаю с детьми.
+    explanation: "Во мн. ч. обычно -ami, но *dzieci* — из немногих слов на -mi: *dziećmi*. Его запоминают."
+    mistakes:
+      - answer: "dzieciami"
+        explanation: "По общему правилу было бы -ami, но *dzieci* — исключение: *dziećmi*."
+      - answer: "dzieci"
+        explanation: "*dzieci* — именительный мн. ч. После *z* в значении «вместе с» — творительный: *dziećmi*."
+
+  - id: narz-19
+    type: declension-table
+    instruction: Заполните таблицу
+    word: kot
+    translation: кот
+    rows:
+      - label: Именительный · ед. ч.
+        answer: kot
+        given: true
+      - label: Творительный · ед. ч.
+        answer: kotem
+      - label: Именительный · мн. ч.
+        answer: koty
+        given: true
+      - label: Творительный · мн. ч.
+        answer: kotami
+    explanation: "Творительный м. р. в ед. ч. — -em (*kotem*), во мн. ч. у всех родов — -ami (*kotami*)."
+
+  - id: narz-20
+    type: declension-table
+    instruction: Заполните таблицу
+    word: noc
+    translation: ночь
+    rows:
+      - label: Именительный · ед. ч.
+        answer: noc
+        given: true
+      - label: Родительный · ед. ч.
+        answer: nocy
+      - label: Винительный · ед. ч.
+        answer: noc
+      - label: Творительный · ед. ч.
+        answer: nocą
+    explanation: "*noc* — женское слово на согласную. Родительный — *nocy*, винительный совпадает с именительным (*noc*), творительный, как у всех женских, — -ą: *nocą*."
+
+  - id: narz-21
+    type: translation
+    instruction: Переведите на польский
+    source: Я студент.
+    answers: [Jestem studentem., Ja jestem studentem., Jestem studentką., Ja jestem studentką.]
+    explanation: "После *jestem* профессия или роль — в творительном: *Jestem studentem*. *jestem* не опускают, а *ja* обычно опускают."
+    mistakes:
+      - answer: "Jestem student."
+        corrected: "Jestem studentem."
+        explanation: "После *jestem* — творительный, а не именительный: *Jestem studentem*."
+      - answer: "Ja jestem student."
+        corrected: "Ja jestem studentem."
+        explanation: "После *jestem* — творительный, а не именительный: *Ja jestem studentem*."
+      - answer: "Jestem studentka."
+        corrected: "Jestem studentką."
+        explanation: "*studentka* — именительный. После *jestem* — творительный, окончание -ą: *Jestem studentką*."
+      - answer: "Ja jestem studentka."
+        corrected: "Ja jestem studentką."
+        explanation: "*studentka* — именительный. После *jestem* — творительный, окончание -ą: *Ja jestem studentką*."
+      - answer: "Ja student."
+        corrected: "Jestem studentem."
+        explanation: "Это калька с русского «Я студент». В польском *jestem* не опускают, и после него — творительный: *Jestem studentem*."
+
+  - id: narz-22
+    type: translation
+    instruction: Переведите на польский
+    source: Я еду на работу на трамвае.
+    answers: [Jadę do pracy tramwajem., Ja jadę do pracy tramwajem., Jadę tramwajem do pracy., Ja jadę tramwajem do pracy., Do pracy jadę tramwajem., Tramwajem jadę do pracy.]
+    explanation: "Транспорт после *jadę* — творительный без предлога: *tramwajem*. «На работу» — *do pracy*, как в уроке Dopełniacz."
+    mistakes:
+      - answer: "Jadę do pracy na tramwaju."
+        corrected: "Jadę do pracy tramwajem."
+        explanation: "«На трамвае» — калька с русского. В польском транспорт после *jadę* — творительный без предлога: *tramwajem*."
+      - answer: "Ja jadę do pracy na tramwaju."
+        corrected: "Ja jadę do pracy tramwajem."
+        explanation: "«На трамвае» — калька с русского. В польском транспорт после *jadę* — творительный без предлога: *tramwajem*."
+      - answer: "Jadę na pracę tramwajem."
+        corrected: "Jadę do pracy tramwajem."
+        explanation: "Транспорт верно, *tramwajem*. Но «на работу» — *do pracy*, а не «na pracę»: после *do* — родительный."
+      - answer: "Jadę na pracę na tramwaju."
+        corrected: "Jadę do pracy tramwajem."
+        explanation: "Обе части — кальки с русского. «На работу» — *do pracy*, «на трамвае» — творительный без предлога: *tramwajem*."
+
+  - id: narz-23
+    type: translation
+    instruction: Переведите на польский
+    source: Анна — учительница.
+    answers: [Anna jest nauczycielką., Anna to nauczycielka., Anna to jest nauczycielka.]
+    explanation: "После *jest* профессия — в творительном: *Anna jest nauczycielką*. С *to* — именительный: *Anna to nauczycielka*."
+    mistakes:
+      - answer: "Anna jest nauczycielka."
+        corrected: "Anna jest nauczycielką."
+        explanation: "*nauczycielka* — именительный. После *jest* — творительный, окончание -ą: *Anna jest nauczycielką*. Именительный — только с *to*: *Anna to nauczycielka*."
+      - answer: "Anna nauczycielka."
+        corrected: "Anna jest nauczycielką."
+        explanation: "Это калька с русского «Анна — учительница». В польском нужен *jest* (и тогда творительный: *Anna jest nauczycielką*) или *to* (и тогда именительный: *Anna to nauczycielka*)."
+      - answer: "Anna to nauczycielką."
+        corrected: "Anna to nauczycielka."
+        explanation: "После *to* — именительный: *Anna to nauczycielka*. Творительный — после *jest*: *Anna jest nauczycielką*."
+      - answer: "Anna jest nauczycielem."
+        verdict: almost
+        corrected: "Anna jest nauczycielką."
+        explanation: "Так тоже говорят: некоторые профессии о женщине называют мужским словом (*Ona jest lekarzem*). Но в задании «учительница», поэтому точнее *nauczycielką*."
+
+  - id: narz-24
+    type: fill-gap
+    instruction: Вставьте слово в нужной форме
+    sentence: Czekam przed ___.
+    base: dom
+    answers: [domem]
+    translation: Я жду перед домом.
+    explanation: "*przed* в значении «где» требует творительного. М. р. — окончание -em: *domem*."
+    mistakes:
+      - answer: "dom"
+        explanation: "*dom* — именительный (и винительный: он нужен, когда *przed* значит «куда»). Жду где? — творительный: *domem*."
+      - answer: "domu"
+        explanation: "*domu* — родительный, как в *do domu, z domu*. После *przed* в значении «где» — творительный: *domem*."
+      - answer: "domom"
+        explanation: "Падеж верный, но окончание русское (-ом). В польском м. р. получает -em: *domem*."

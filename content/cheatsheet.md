@@ -11,7 +11,7 @@ summary: Склонение, предлоги, числа — на одном л
 | **Dopełniacz** родительный · kogo? czego? | student{a} | sklep{u} / chleb{a} *(-u или -a — запоминают со словом)* | kobiet{y} *(после k, g, мягких: nog{i}, ziem{i})* | okn{a} |
 | **Celownik** дательный · komu? czemu? | student{owi} *(но kot{u})* | sklep{owi} | kobiec{ie} *(k → c: matc{e}; но ulic{y})* | okn{u} |
 | **Biernik** винительный · kogo? co? | student{a} *(= родительный)* | sklep | kobiet{ę} | okn{o} |
-| **Narzędnik** творительный · kim? czym? | student{em} | sklep{em} | kobiet{ą} | okn{em} |
+| **Narzędnik** творительный · kim? czym? | student{em} *(после k, g: Polak{iem})* | sklep{em} | kobiet{ą} | okn{em} *(mlek{iem})* |
 | **Miejscownik** предложный · o kim? o czym? | studenc{ie} | sklep{ie} *(после k, g, ch, мягких: park{u}, pokoj{u}; и dom{u})* | kobiec{ie} *(k → c: matc{e}; но ulic{y})* | okn{ie} |
 | **Wołacz** звательный · o! | studenc{ie}! | sklep{ie}! | kobiet{o}! | okn{o}! |
 

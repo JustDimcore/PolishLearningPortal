@@ -286,7 +286,7 @@ exercises:
       - answer: "Jestem Anną."
         verdict: almost
         corrected: "Jestem Anna."
-        explanation: "*Anną* с ą — это творительный падеж. Его ставят после *jestem* для профессии (*Jestem studentem*), а имя, когда знакомятся, — в именительном, без ą: *Jestem Anna.*"
+        explanation: "*Anną* с ą — это творительный падеж. Так сказать можно, но, когда знакомятся, имя обычно ставят в именительном, без ą: *Jestem Anna.* Творительный — для профессии: *Jestem studentem.*"
       - answer: "Ja jest Anna."
         corrected: "Jestem Anna."
         explanation: "*jest* — форма для «он, она»; для «я» — *jestem*: *Jestem Anna.*"
