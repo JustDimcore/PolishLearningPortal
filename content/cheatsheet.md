@@ -15,7 +15,7 @@ summary: Склонение, предлоги, числа — на одном л
 | **Miejscownik** предложный · o kim? o czym? | studenc{ie} | sklep{ie} *(после k, g, ch, мягких: park{u}, pokoj{u}; и dom{u})* | kobiec{ie} *(k → c: matc{e}; но ulic{y})* | okn{ie} |
 | **Wołacz** звательный · o! | studenc{ie}! | sklep{ie}! | kobiet{o}! | okn{o}! |
 
-↳ Перед -ie / -e согласная часто меняется: t → c, k → c (*student → studencie, kobieta → kobiecie, matka → matce*). Чередования и окончания с «но» разберём в отдельных уроках; пока их запоминают вместе со словом.
+↳ Перед -ie / -e твёрдая согласная меняется: t → c, k → c (*student → studencie, kobieta → kobiecie, matka → matce*). Таблица замен — в уроке Miejscownik. Окончания с «но» пока запоминают вместе со словом.
 
 ## Предлог → падеж
 

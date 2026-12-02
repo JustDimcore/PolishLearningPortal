@@ -1,0 +1,446 @@
+lesson: miejscownik
+exercises:
+  - id: miej-01
+    type: fill-gap
+    instruction: Вставьте слово в нужной форме
+    sentence: Jestem w ___.
+    base: sklep
+    answers: [sklepie]
+    translation: Я в магазине.
+    explanation: "«Где?» — *w* с предложным. М. р.: окончание -e, согласная перед ним меняется: p → pie, *sklep → sklepie*."
+    mistakes:
+      - answer: "sklepe"
+        explanation: "Русское «в магазине» подсказывает -е, но в польском согласная перед -e меняется: p → pie, *sklepie*."
+      - answer: "sklepu"
+        explanation: "*sklepu* — родительный, как в *Idę do sklepu* («куда»). Я где? — предложный: *sklepie*."
+      - answer: "sklep"
+        explanation: "*sklep* — именительный (и винительный). «Где?» после *w* — предложный: *Jestem w sklepie*."
+
+  - id: miej-02
+    type: fill-gap
+    instruction: Вставьте слово в нужной форме
+    sentence: Pracuję na ___.
+    base: poczta
+    answers: [poczcie]
+    translation: Я работаю на почте.
+    explanation: "«Где?» — *na* с предложным. Ж. р.: окончание -e, согласная перед ним меняется: t → cie, *poczta → poczcie*."
+    mistakes:
+      - answer: "poczte"
+        explanation: "Окончание -e верное, но согласная перед ним меняется: t → cie, *poczcie*, а не «poczte»."
+      - answer: "pocztę"
+        explanation: "*pocztę* — винительный, он нужен в *Idę na pocztę* («куда»). Работаю где? — предложный: *poczcie*."
+      - answer: "poczta"
+        explanation: "*poczta* — именительный. «Где?» после *na* — предложный: *poczcie*."
+
+  - id: miej-03
+    type: fill-gap
+    instruction: Вставьте слово в нужной форме
+    sentence: Mieszkam w ___.
+    base: Kraków
+    answers: [Krakowie]
+    translation: Я живу в Кракове.
+    explanation: "«Где?» — *w* с предложным. М. р.: окончание -e, w → wie, а ó переходит в o: *Kraków → Krakowie*. Эту форму запоминают."
+    mistakes:
+      - answer: "Krakowa"
+        explanation: "*Krakowa* — родительный, как в *Jadę do Krakowa* («куда»). Живу где? — предложный: *Krakowie*."
+      - answer: "Krakówie"
+        explanation: "Окончание верное, но ó перед ним переходит в o: *Krakowie*. Эту форму запоминают."
+      - answer: "Krakowe"
+        explanation: "Русское «в Кракове» подсказывает -е, но в польском согласная перед -e меняется: w → wie, *Krakowie*."
+      - answer: "Kraków"
+        explanation: "*Kraków* — именительный. «Где?» после *w* — предложный: *Krakowie*."
+
+  - id: miej-04
+    type: fill-gap
+    instruction: Вставьте слово в нужной форме
+    sentence: Marek jest teraz w ___.
+    base: Polska
+    answers: [Polsce]
+    translation: Марек сейчас в Польше.
+    explanation: "«Где?» — предложный. Ж. р.: окончание -e, k → ce: *Polska → Polsce*."
+    mistakes:
+      - answer: "Polske"
+        explanation: "Окончание -e верное, но согласная перед ним меняется: у ж. р. k → ce, *Polsce*."
+      - answer: "Polski"
+        explanation: "*Polski* — родительный, как в *Jadę do Polski* («куда»). Марек где? — предложный: *Polsce*."
+      - answer: "Polskę"
+        explanation: "*Polskę* — винительный. «Где?» после *w* — предложный: *Polsce*."
+
+  - id: miej-05
+    type: fill-gap
+    instruction: Вставьте слово в нужной форме
+    sentence: Dzieci są w ___.
+    base: szkoła
+    answers: [szkole]
+    translation: Дети в школе.
+    explanation: "«Где?» — предложный. Ж. р.: окончание -e, ł → le: *szkoła → szkole*."
+    mistakes:
+      - answer: "szkołe"
+        explanation: "Окончание -e верное, но согласная перед ним меняется: ł → le, *szkole*. Это не опечатка: перед -e ł меняется на l, как *stół → stole*."
+      - answer: "szkoły"
+        explanation: "*szkoły* — родительный, как в *Idę do szkoły* («куда»). Дети где? — предложный: *szkole*."
+
+  - id: miej-06
+    type: fill-gap
+    instruction: Вставьте слово в нужной форме
+    sentence: Czekam w ___.
+    base: dom
+    answers: [domu]
+    translation: Я жду дома.
+    explanation: "«Дома» — *w domu*. По общему правилу у м. р. было бы -e, но у *dom* окончание -u, его запоминают."
+    mistakes:
+      - answer: "domie"
+        explanation: "По общему правилу м. р. получает -e, но *dom* — исключение: *w domu*."
+      - answer: "doma"
+        explanation: "*doma* — перенос русского «дома»; в литературном польском такой формы нет. «Дома» — *w domu*."
+      - answer: "dom"
+        explanation: "*dom* — именительный. «Где?» — предложный, у *dom* он на -u: *w domu*."
+
+  - id: miej-07
+    type: fill-gap
+    instruction: Вставьте слово в нужной форме
+    sentence: Dziś jesteśmy w ___.
+    base: miasto
+    answers: [mieście]
+    translation: Сегодня мы в городе.
+    explanation: "«Где?» — предложный. Ср. р. меняется как м. р.: st → ście, и a переходит в e: *miasto → mieście*. Эту форму запоминают."
+    mistakes:
+      - answer: "miaście"
+        explanation: "Согласные изменены верно, но у *miasto* меняется и гласная: a → e, *mieście*. Такую форму запоминают со словом."
+      - answer: "miaste"
+        explanation: "Перед -e согласные меняются: st → ście, а у *miasto* ещё и a → e: *mieście*."
+      - answer: "miasto"
+        explanation: "*miasto* — именительный. «Где?» после *w* — предложный: *mieście*."
+
+  - id: miej-08
+    type: fill-gap
+    instruction: Вставьте слово в нужной форме
+    sentence: Myślę o ___.
+    base: siostra
+    answers: [siostrze]
+    translation: Я думаю о сестре.
+    explanation: "*o* («о ком?») требует предложного. Ж. р.: окончание -e, r → rze: *siostra → siostrze*."
+    mistakes:
+      - answer: "siostre"
+        explanation: "Окончание -e верное, но согласная перед ним меняется: r → rze, *siostrze*. В русском «о сестре» пишется та же р, а в польском r → rze: *siostrze*."
+      - answer: "siostrę"
+        explanation: "*siostrę* — винительный, как в *Mam siostrę*. После *o* («о ком?») — предложный: *siostrze*."
+      - answer: "siostry"
+        explanation: "*siostry* — родительный. После *o* («о ком?») — предложный: *siostrze*."
+
+  - id: miej-09
+    type: fill-gap
+    instruction: Вставьте слово в нужной форме
+    sentence: Spacerujemy w ___.
+    base: park
+    answers: [parku]
+    translation: Мы гуляем в парке.
+    explanation: "«Где?» — предложный. После k у м. р. окончание -u: *park → parku*."
+    mistakes:
+      - answer: "parke"
+        explanation: "Русское «в парке» подсказывает -е, но после k у м. р. в предложном -u: *parku*."
+      - answer: "parkie"
+        explanation: "-e со сменой согласной — у слов вроде *sklep → sklepie*. После k у м. р. окончание -u: *parku*."
+      - answer: "park"
+        explanation: "*park* — именительный. «Где?» после *w* — предложный: *parku*."
+
+  - id: miej-10
+    type: fill-gap
+    instruction: Вставьте слово в нужной форме
+    sentence: Latem pływam w ___.
+    base: morze
+    answers: [morzu]
+    translation: Летом я плаваю в море.
+    explanation: "«Где?» — предложный. Ср. р. меняется как м. р.: после rz окончание -u, *morze → morzu*."
+    mistakes:
+      - answer: "morze"
+        explanation: "Русское «в море» совпадает с именительным, но польское *morze* меняется: после rz у ср. р. в предложном -u, *w morzu*."
+      - answer: "morzie"
+        explanation: "-e получают слова вроде *okno → oknie*. После rz у ср. р. окончание -u: *morzu*."
+      - answer: "morzem"
+        explanation: "*morzem* — творительный, как в *nad morzem* (у моря). «В море» — *w* с предложным: *morzu*."
+
+  - id: miej-11
+    type: fill-gap
+    instruction: Вставьте слово в нужной форме
+    sentence: Kot śpi na ___.
+    base: stół
+    answers: [stole]
+    translation: Кот спит на столе.
+    explanation: "«Где?» — *na* с предложным. Окончание -e, ł → le, а ó переходит в o: *stół → stole*. Эту форму запоминают."
+    mistakes:
+      - answer: "stołe"
+        explanation: "Окончание -e верное, но согласная перед ним меняется: ł → le, *stole*. Это не опечатка: перед -e ł меняется на l, как *szkoła → szkole*."
+      - answer: "stółe"
+        explanation: "Здесь меняются две буквы: ó → o и ł → l, *stole*."
+      - answer: "stół"
+        explanation: "*stół* — именительный и винительный: *Kot wchodzi na stół* («куда»). Кот спит где? — предложный: *stole*."
+      - answer: "stołem"
+        explanation: "*stołem* — творительный, как в *pod stołem*. После *na* в значении «где» — предложный: *stole*."
+
+  - id: miej-12
+    type: fill-gap
+    instruction: Вставьте слово в нужной форме
+    sentence: To jest film o ___.
+    base: kierowca
+    answers: [kierowcy]
+    translation: Это фильм о водителе.
+    explanation: "*o* («о ком?») требует предложного. *kierowca* — мужское слово на -a, оно меняется как женские: после c окончание -y, *kierowcy*."
+    mistakes:
+      - answer: "kierowcie"
+        explanation: "Слово мужского рода, но оканчивается на -a и меняется как женские. После c у них -y: *kierowcy*."
+      - answer: "kierowcu"
+        explanation: "*kierowca* — мужское слово на -a, а такие меняются как женские, не как *hotel → hotelu*: после c — -y, *kierowcy*."
+      - answer: "kierowce"
+        explanation: "Окончание -e здесь не подходит: после c у женских слов и мужских на -a — -y, как *ulica → ulicy*: *kierowcy*."
+      - answer: "kierowcę"
+        explanation: "*kierowcę* — винительный, как в *Widzę kierowcę*. После *o* («о ком?») — предложный: *kierowcy*."
+
+  - id: miej-13
+    type: fill-gap
+    instruction: Вставьте слово в нужной форме
+    sentence: Odpoczywamy w ___.
+    base: góry
+    answers: [górach]
+    translation: Мы отдыхаем в горах.
+    explanation: "«Где?» — предложный. Во мн. ч. у слов всех родов окончание -ach: *góry → górach*."
+    mistakes:
+      - answer: "góry"
+        explanation: "*góry* — винительный мн. ч., как в *Jadę w góry* («куда»). Отдыхаем где? — предложный: *górach*."
+      - answer: "górami"
+        explanation: "*górami* — творительный мн. ч. Предложный мн. ч. — -ach: *górach*."
+
+  - id: miej-14
+    type: multiple-choice
+    instruction: Выберите правильную форму
+    prompt: Idę ___.
+    options: [w sklepie, do sklepu, w sklep]
+    answer: do sklepu
+    translation: Я иду в магазин.
+    explanation: "*idę* — «куда»: *do* с родительным, *do sklepu*. «Где» было бы *w sklepie*: *Jestem w sklepie*."
+    mistakes:
+      - answer: "w sklepie"
+        explanation: "*w sklepie* — «где»: *Jestem w sklepie*. После *idę* — «куда»: *do sklepu*."
+      - answer: "w sklep"
+        explanation: "Это калька с русского «в магазин». «Куда» здесь — *do* с родительным: *do sklepu*."
+
+  - id: miej-15
+    type: multiple-choice
+    instruction: Выберите правильную форму
+    prompt: Kasia jest ___.
+    options: [na pocztę, w poczcie, na poczcie]
+    answer: na poczcie
+    translation: Кася на почте.
+    explanation: "*jest* — «где»: *na* с предложным, *na poczcie*. С *poczta* и «куда», и «где» — *na*."
+    mistakes:
+      - answer: "na pocztę"
+        explanation: "*na pocztę* — «куда», винительный: *Idę na pocztę*. Кася где? — предложный: *na poczcie*."
+      - answer: "w poczcie"
+        explanation: "Форма слова верная, а предлог — нет. С *poczta* говорят *na*: *Idę na pocztę* — *Jestem na poczcie*. Предлог запоминают со словом."
+
+  - id: miej-16
+    type: multiple-choice
+    instruction: Выберите правильную форму
+    prompt: Studiuję w ___.
+    options: [Gdańsku, Gdańsce, Gdańska]
+    answer: Gdańsku
+    translation: Я учусь в Гданьске.
+    explanation: "«Где?» — предложный. После k у м. р. окончание -u: *Gdańsk → Gdańsku*."
+    mistakes:
+      - answer: "Gdańsce"
+        explanation: "k → ce — только у ж. р.: *Polska → Polsce*. *Gdańsk* — м. р., после k у него -u: *Gdańsku*."
+      - answer: "Gdańska"
+        explanation: "*Gdańska* — родительный, как в *Jadę do Gdańska* («куда»). Учусь где? — предложный: *Gdańsku*."
+
+  - id: miej-17
+    type: multiple-choice
+    instruction: Выберите правильную форму
+    prompt: Babcia często mówi o ___.
+    options: [dzieciach, dzieci, dziećmi]
+    answer: dzieciach
+    translation: Бабушка часто говорит о детях.
+    explanation: "*o* («о ком?») требует предложного. Во мн. ч. у слов всех родов окончание -ach: *dzieci → dzieciach*."
+    mistakes:
+      - answer: "dzieci"
+        explanation: "*dzieci* — именительный мн. ч. После *o* («о ком?») — предложный: *dzieciach*."
+      - answer: "dziećmi"
+        explanation: "*dziećmi* — творительный мн. ч., как в *z dziećmi*. После *o* — предложный: *dzieciach*."
+
+  - id: miej-18
+    type: multiple-choice
+    instruction: Выберите правильную форму
+    prompt: Mama pracuje w ___.
+    options: [aptekie, apteki, aptece]
+    answer: aptece
+    translation: Мама работает в аптеке.
+    explanation: "«Где?» — предложный. Ж. р.: окончание -e, k → ce: *apteka → aptece*."
+    mistakes:
+      - answer: "aptekie"
+        explanation: "Перед -e согласная меняется, а у ж. р. k → ce: *w aptece*, а не «w aptekie»."
+      - answer: "apteki"
+        explanation: "*apteki* — родительный, как в *Idę do apteki* («куда»). Работает где? — предложный: *aptece*."
+
+  - id: miej-19
+    type: multiple-choice
+    instruction: Выберите правильную форму
+    prompt: Tata jest w ___.
+    options: [pokój, pokoju, pokoje]
+    answer: pokoju
+    translation: Папа в комнате.
+    explanation: "«Где?» — предложный. После j у м. р. окончание -u, а ó переходит в o: *pokój → pokoju*."
+    mistakes:
+      - answer: "pokoje"
+        explanation: "Русское «в комнате» подсказывает -е, но после j у м. р. — -u: *pokoju*. *pokoje* — это мн. ч., «комнаты»."
+      - answer: "pokój"
+        explanation: "*pokój* — именительный (и винительный). «Где?» после *w* — предложный: *pokoju*."
+
+  - id: miej-20
+    type: multiple-choice
+    instruction: Выберите правильную форму
+    prompt: Jutro jadę ___.
+    options: [w Krakowie, w Kraków, do Krakowa]
+    answer: do Krakowa
+    translation: Завтра я еду в Краков.
+    explanation: "*jadę* — «куда»: *do* с родительным, *do Krakowa*. «Где» было бы *w Krakowie*: *Mieszkam w Krakowie*."
+    mistakes:
+      - answer: "w Krakowie"
+        explanation: "*w Krakowie* — «где»: *Mieszkam w Krakowie*. После *jadę* — «куда»: *do Krakowa*."
+      - answer: "w Kraków"
+        explanation: "Это калька с русского «в Краков». «Куда» в город — *do* с родительным: *do Krakowa*."
+
+  - id: miej-21
+    type: translation
+    instruction: Переведите на польский
+    source: Мама на кухне.
+    answers: [Mama jest w kuchni.]
+    explanation: "«На кухне» — *w kuchni*: с *kuchnia* говорят *w*. Ж. р. после мягкой согласной — -i, как в родительном: *kuchni*."
+    mistakes:
+      - answer: "Mama jest na kuchni."
+        corrected: "Mama jest w kuchni."
+        explanation: "Русское «на» здесь не *na*: «на кухне» — *w kuchni*. Форма *kuchni* верная."
+      - answer: "Mama jest w kuchnie."
+        corrected: "Mama jest w kuchni."
+        explanation: "Русское «на кухне» подсказывает -е, но у ж. р. после мягкой согласной — -i: *w kuchni*."
+      - answer: "Mama jest na kuchnie."
+        corrected: "Mama jest w kuchni."
+        explanation: "Обе части — перенос с русского. «На кухне» — *w kuchni*: предлог *w*, окончание -i."
+      - answer: "Mama w kuchni."
+        verdict: almost
+        corrected: "Mama jest w kuchni."
+        explanation: "Форма верная. В коротком ответе так бывает, но в полном предложении *jest* не опускают: *Mama jest w kuchni*."
+
+  - id: miej-22
+    type: translation
+    instruction: Переведите на польский
+    source: Я на работе, а брат дома.
+    answers:
+      - "Jestem w pracy, a brat jest w domu."
+      - "Jestem w pracy, a brat w domu."
+      - "Ja jestem w pracy, a brat jest w domu."
+      - "Ja jestem w pracy, a brat w domu."
+    explanation: "«Где?» — предложный. *w pracy*: с *praca* говорят *w* (как *do pracy* для «куда»), после c — -y. *w domu* — исключение на -u."
+    mistakes:
+      - answer: "Jestem na pracy, a brat jest w domu."
+        corrected: "Jestem w pracy, a brat jest w domu."
+        explanation: "«На работе» — калька с русского. С *praca* говорят *w*: «куда» — *do pracy*, «где» — *w pracy*."
+      - answer: "Jestem w prace, a brat jest w domu."
+        corrected: "Jestem w pracy, a brat jest w domu."
+        explanation: "Русское «на работе» подсказывает -е, но после c у ж. р. в предложном -y: *w pracy*."
+      - answer: "Jestem w pracy, a brat jest doma."
+        corrected: "Jestem w pracy, a brat jest w domu."
+        explanation: "*doma* — перенос русского «дома»; в литературном польском такой формы нет. «Дома» — *w domu*."
+      - answer: "Jestem w pracy, a brat jest w domie."
+        corrected: "Jestem w pracy, a brat jest w domu."
+        explanation: "По общему правилу м. р. получает -e, но *dom* — исключение: *w domu*."
+      - answer: "Jestem na pracy, a brat jest doma."
+        corrected: "Jestem w pracy, a brat jest w domu."
+        explanation: "Обе части — кальки с русского. «На работе» — *w pracy*, «дома» — *w domu*."
+
+  - id: miej-23
+    type: translation
+    instruction: Переведите на польский
+    source: Я сижу у окна.
+    answers: [Siedzę przy oknie., Ja siedzę przy oknie., Siedzę koło okna., Siedzę obok okna., Ja siedzę koło okna., Ja siedzę obok okna.]
+    explanation: "«У окна» — *przy oknie*: после *przy* — предложный. Ср. р.: окончание -e, n → nie: *okno → oknie*."
+    mistakes:
+      - answer: "Siedzę przy okna."
+        corrected: "Siedzę przy oknie."
+        explanation: "*okna* — родительный, как после русского «у». После *przy* — предложный: *oknie*."
+      - answer: "Siedzę przy okne."
+        corrected: "Siedzę przy oknie."
+        explanation: "Окончание -e верное, но согласная перед ним меняется: n → nie, *oknie*."
+      - answer: "Siedzę przy okno."
+        corrected: "Siedzę przy oknie."
+        explanation: "*okno* — именительный. После *przy* — предложный: *oknie*."
+      - answer: "Siedzę u okna."
+        verdict: almost
+        corrected: "Siedzę przy oknie."
+        explanation: "Так говорили раньше, сейчас это звучит книжно. Обычно «у окна» — *przy oknie*, с предложным."
+
+  - id: miej-24
+    type: declension-table
+    instruction: Заполните таблицу
+    word: woda
+    translation: вода
+    rows:
+      - label: Именительный · ед. ч.
+        answer: woda
+        given: true
+      - label: Родительный · ед. ч.
+        answer: wody
+      - label: Винительный · ед. ч.
+        answer: wodę
+      - label: Предложный · ед. ч.
+        answer: wodzie
+    explanation: "Ж. р. на -a: родительный *wody*, винительный *wodę*. В предложном окончание -e, и d → dzie: *wodzie*."
+
+  - id: miej-25
+    type: declension-table
+    instruction: Заполните таблицу
+    word: student
+    translation: студент
+    rows:
+      - label: Именительный · ед. ч.
+        answer: student
+        given: true
+      - label: Родительный · ед. ч.
+        answer: studenta
+      - label: Творительный · ед. ч.
+        answer: studentem
+      - label: Предложный · ед. ч.
+        answer: studencie
+      - label: Предложный · мн. ч.
+        answer: studentach
+    explanation: "В предложном ед. ч. окончание -e, и t → cie: *studencie*. Во мн. ч. у всех родов -ach, без смены согласной: *studentach*."
+
+  - id: miej-26
+    type: fill-gap
+    instruction: Вставьте слово в нужной форме
+    sentence: Po ___ idziemy na kawę.
+    base: koncert
+    answers: [koncercie]
+    translation: После концерта мы идём на кофе.
+    explanation: "*po* в значении «после» требует предложного. М. р.: окончание -e, t → cie: *koncert → koncercie*."
+    mistakes:
+      - answer: "koncertu"
+        explanation: "Русское «после концерта» подсказывает родительный, но после *po* — предложный: *po koncercie*."
+      - answer: "koncerte"
+        explanation: "Окончание -e верное, но согласная перед ним меняется: t → cie, *koncercie*."
+      - answer: "koncert"
+        explanation: "*koncert* — именительный. После *po* («после») — предложный: *koncercie*."
+
+  - id: miej-27
+    type: fill-gap
+    instruction: Вставьте слово в нужной форме
+    sentence: Rozmawiamy o ___.
+    base: syn
+    answers: [synu]
+    translation: Мы говорим о сыне.
+    explanation: "*o* («о ком?») требует предложного. По общему правилу м. р. получает -e, но *syn* — исключение: *o synu*."
+    mistakes:
+      - answer: "synie"
+        explanation: "По общему правилу было бы -e, но *syn* — исключение, как *dom* и *pan*: *o synu*."
+      - answer: "syna"
+        explanation: "*syna* — родительный (и винительный). После *o* («о ком?») — предложный: *synu*."
+      - answer: "syn"
+        explanation: "*syn* — именительный. После *o* — предложный: *synu*."
