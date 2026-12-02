@@ -640,7 +640,7 @@ function Table({ exercise, values, onChange, checks, disabled, input }: TablePro
     exercise.rows[i].given === null ? exercise.rows.slice(0, i).filter((r) => r.given === null).length : null,
   )
   return (
-    <table className="w-full max-w-[560px] border-collapse text-xl">
+    <table className="table-grid w-full max-w-[560px] text-xl">
       <caption className="pb-4 text-left">
         <span className="tape inline-flex -rotate-1 items-baseline gap-1.5 px-4 py-1.5 text-[15px] text-muted">
           {t.session.base}{' '}
@@ -655,10 +655,10 @@ function Table({ exercise, values, onChange, checks, disabled, input }: TablePro
           const index = answerIndex[i] ?? 0
           return (
             <tr key={row.label}>
-              <th scope="row" className="w-2/5 py-2.5 pr-4 text-left align-middle text-base font-normal text-muted">
+              <th scope="row" className="w-2/5 px-3 py-2.5 text-left align-middle text-base font-normal text-muted">
                 {row.label}
               </th>
-              <td lang="pl" className="py-2.5">
+              <td lang="pl" className="px-3 py-2.5">
                 {row.given !== null ? (
                   row.given
                 ) : checks ? (

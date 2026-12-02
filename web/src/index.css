@@ -168,6 +168,16 @@
   background: var(--pen-line) no-repeat left bottom / 100% 6px;
 }
 
+/* Tables are the one place with ruled lines: every cell is outlined, so forms are easy to trace. */
+@utility table-grid {
+  border-collapse: collapse;
+
+  & th,
+  & td {
+    border: 1px solid var(--color-hairline);
+  }
+}
+
 /* A strip of kraft tape with ragged ends: marks the current item and labels. */
 @utility tape {
   background-color: var(--color-kraft);

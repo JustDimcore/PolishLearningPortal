@@ -101,15 +101,14 @@ function Examples({ block }: { block: ContentBlockExamplesBlock }) {
 function Table({ block, id }: { block: ContentBlockTableBlock; id: (row: number, column: number) => string }) {
   // Italic in a data cell is an aside ("(but chleba)"): muted and smaller than the forms themselves.
   const cell =
-    'scroll-mt-24 px-2 py-2.5 align-top first:pl-0 target:bg-kraft target:bg-[image:var(--pen-box-bold)] target:bg-[length:100%_100%] target:bg-no-repeat [&_i]:text-sm [&_i]:text-muted'
+    'scroll-mt-24 px-3 py-2.5 align-top target:bg-kraft target:bg-[image:var(--pen-box-bold)] target:bg-[length:100%_100%] target:bg-no-repeat [&_i]:text-sm [&_i]:text-muted'
   return (
     <div className="overflow-x-auto">
-      <table className="w-full min-w-[520px] border-collapse text-base">
+      <table className="table-grid w-full min-w-[520px] text-base">
         <thead>
-          {/* One hand-drawn line under the head; rows are separated by space, not rules. */}
-          <tr className="bg-[image:var(--pen-line)] bg-[length:100%_6px] bg-bottom bg-no-repeat text-left font-display text-[13px] tracking-[0.08em] text-muted uppercase">
+          <tr className="text-left font-display text-[13px] tracking-[0.08em] text-muted uppercase">
             {block.header.cells.map((c, i) => (
-              <th key={i} scope="col" className="px-2 pt-1 pb-3 font-bold first:pl-0">
+              <th key={i} scope="col" className="px-3 py-2.5 font-bold">
                 <RichText spans={c.content} />
               </th>
             ))}
@@ -120,7 +119,7 @@ function Table({ block, id }: { block: ContentBlockTableBlock; id: (row: number,
             <tr key={r}>
               {row.cells.map((c, i) =>
                 block.hasRowHeaders && i === 0 ? (
-                  <th key={i} scope="row" className="py-2.5 pr-4 text-left align-top text-[15px] font-normal text-muted [&_b]:block [&_b]:font-display [&_b]:text-base [&_b]:text-ink">
+                  <th key={i} scope="row" className="px-3 py-2.5 text-left align-top text-[15px] font-normal text-muted [&_b]:block [&_b]:font-display [&_b]:text-base [&_b]:text-ink">
                     <RichText spans={c.content} />
                   </th>
                 ) : (
