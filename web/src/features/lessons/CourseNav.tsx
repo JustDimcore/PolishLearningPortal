@@ -22,7 +22,7 @@ export function CourseNav({ course, currentSlug, sections }: Props) {
   return (
     <nav
       aria-label={t.lessons.courseNav}
-      className="pen-edge-b flex flex-wrap items-center gap-2.5 px-4 py-3 md:pen-edge-r md:max-w-[280px] md:flex-[1_1_240px] md:flex-col md:flex-nowrap md:items-stretch md:gap-6 md:pt-8 md:pr-6 md:pb-10 md:pl-10"
+      className="pen-edge-b flex flex-wrap items-center gap-2.5 px-4 py-3 md:pen-edge-r md:max-w-[280px] md:min-w-0 md:flex-[1_1_240px] md:flex-col md:flex-nowrap md:items-stretch md:gap-6 md:pt-8 md:pr-6 md:pb-10 md:pl-10"
     >
       <Link
         to="/lessons"

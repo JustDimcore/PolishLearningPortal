@@ -1,5 +1,6 @@
 import { SheetNav } from '../../features/cheatsheet/SheetNav.tsx'
 import { ContentBlocks } from '../../features/content/ContentBlocks.tsx'
+import { SideColumnPlaceholder } from '../../features/content/SideColumnPlaceholder.tsx'
 import { RichText } from '../../features/content/RichText.tsx'
 import { t } from '../../i18n/index.ts'
 import { useGetCheatSheet } from '../../shared/api/generated/cheat-sheet/cheat-sheet.ts'
@@ -12,7 +13,7 @@ export function CheatSheetPage() {
 
   return (
     <div className="mx-auto flex max-w-[1440px] flex-col md:flex-row">
-      {sheet.data && <SheetNav sections={sheet.data.sections} />}
+      {sheet.data ? <SheetNav sections={sheet.data.sections} /> : sheet.isPending && <SideColumnPlaceholder />}
       <main className="min-w-0 md:flex-[999_1_640px]">
         <div className="mx-auto flex max-w-[880px] flex-col gap-12 px-4 pt-8 pb-18 md:px-10 print:max-w-none print:gap-6 print:p-0">
           {sheet.isPending && <p className="text-muted">{t.cheatsheet.loading}</p>}

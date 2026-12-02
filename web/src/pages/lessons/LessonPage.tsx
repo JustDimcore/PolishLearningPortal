@@ -1,6 +1,8 @@
+import { keepPreviousData } from '@tanstack/react-query'
 import { Link, useParams } from 'react-router'
 import { CourseNav } from '../../features/lessons/CourseNav.tsx'
 import { ContentBlocks } from '../../features/content/ContentBlocks.tsx'
+import { SideColumnPlaceholder } from '../../features/content/SideColumnPlaceholder.tsx'
 import { RichText } from '../../features/content/RichText.tsx'
 import { format, t } from '../../i18n/index.ts'
 import { ApiError } from '../../shared/api/fetcher.ts'
@@ -13,7 +15,8 @@ const sectionNumber = (n: number) => String(n).padStart(2, '0')
 
 export function LessonPage() {
   const { slug = '' } = useParams()
-  const lesson = useGetLesson(slug)
+  // The open lesson stays on screen until the next one has loaded, so the page changes once.
+  const lesson = useGetLesson(slug, { query: { placeholderData: keepPreviousData } })
   const course = useGetCourse()
 
   if (lesson.error instanceof ApiError && lesson.error.status === 404) {
@@ -22,7 +25,11 @@ export function LessonPage() {
 
   return (
     <div className="mx-auto flex max-w-[1440px] flex-col md:flex-row">
-      {course.data && <CourseNav course={course.data} currentSlug={slug} sections={lesson.data?.sections} />}
+      {course.data ? (
+        <CourseNav course={course.data} currentSlug={lesson.data?.slug ?? slug} sections={lesson.data?.sections} />
+      ) : (
+        course.isPending && <SideColumnPlaceholder />
+      )}
       <main className="min-w-0 md:flex-[999_1_640px]">
         {lesson.isPending && <p className="px-4 py-10 text-muted md:px-10">{t.lessons.loading}</p>}
         {lesson.isError && (

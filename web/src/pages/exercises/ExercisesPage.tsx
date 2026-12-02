@@ -52,7 +52,8 @@ export function ExercisesPage() {
         </ol>
       )}
 
-      <DataSection />
+      {/* Waits for the list, which would otherwise push it down. */}
+      {!sets.isPending && <DataSection />}
     </main>
   )
 }

@@ -3,7 +3,7 @@
 /* Design tokens for "JużMówię" (see CLAUDE.md, design section): a paper collage. Content sits on the paper,
    separated by space; the few lines left are drawn by hand (inline SVG strokes), never ruled borders or shadows. */
 @theme {
-  --color-paper: #f4efe6;
+  --color-paper: #faf7f1;
   --color-surface: #ebe4d8;
   --color-card: #fbf8f2;
   --color-kraft: #e4d9c4;
@@ -27,7 +27,7 @@
 :root {
   --pen-box: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 200 50' preserveAspectRatio='none'%3E%3Cpath d='M3 5 C 50 3, 130 6, 197 3 M195 1 C 197 16, 196 33, 198 48 M199 46 C 140 48, 70 45, 2 48 M5 49 C 3 34, 5 17, 2 2' fill='none' stroke='%23181818' stroke-width='1.8' stroke-linecap='round' vector-effect='non-scaling-stroke'/%3E%3C/svg%3E");
   --pen-box-bold: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 200 50' preserveAspectRatio='none'%3E%3Cpath d='M3 5 C 50 3, 130 6, 197 3 M195 1 C 197 16, 196 33, 198 48 M199 46 C 140 48, 70 45, 2 48 M5 49 C 3 34, 5 17, 2 2' fill='none' stroke='%23181818' stroke-width='2.8' stroke-linecap='round' vector-effect='non-scaling-stroke'/%3E%3C/svg%3E");
-  --pen-box-paper: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 200 50' preserveAspectRatio='none'%3E%3Cpath d='M3 5 C 50 3, 130 6, 197 3 M195 1 C 197 16, 196 33, 198 48 M199 46 C 140 48, 70 45, 2 48 M5 49 C 3 34, 5 17, 2 2' fill='none' stroke='%23f4efe6' stroke-width='1.8' stroke-linecap='round' vector-effect='non-scaling-stroke'/%3E%3C/svg%3E");
+  --pen-box-paper: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 200 50' preserveAspectRatio='none'%3E%3Cpath d='M3 5 C 50 3, 130 6, 197 3 M195 1 C 197 16, 196 33, 198 48 M199 46 C 140 48, 70 45, 2 48 M5 49 C 3 34, 5 17, 2 2' fill='none' stroke='%23faf7f1' stroke-width='1.8' stroke-linecap='round' vector-effect='non-scaling-stroke'/%3E%3C/svg%3E");
   --pen-line: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 500 8' preserveAspectRatio='none'%3E%3Cpath d='M1 4 C 80 2, 160 6, 250 3 S 420 5, 499 3' fill='none' stroke='%23181818' stroke-width='1.6' stroke-linecap='round' vector-effect='non-scaling-stroke'/%3E%3C/svg%3E");
   --pen-line-bold: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 500 8' preserveAspectRatio='none'%3E%3Cpath d='M1 4 C 80 2, 160 6, 250 3 S 420 5, 499 3' fill='none' stroke='%23181818' stroke-width='2.4' stroke-linecap='round' vector-effect='non-scaling-stroke'/%3E%3C/svg%3E");
   --pen-line-cobalt: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 500 8' preserveAspectRatio='none'%3E%3Cpath d='M1 4 C 80 2, 160 6, 250 3 S 420 5, 499 3' fill='none' stroke='%231d4ed8' stroke-width='2.4' stroke-linecap='round' vector-effect='non-scaling-stroke'/%3E%3C/svg%3E");
@@ -38,6 +38,8 @@
 @layer base {
   html {
     color-scheme: light;
+    /* Short and loading pages keep the same width as long ones. */
+    scrollbar-gutter: stable;
   }
 
   body {

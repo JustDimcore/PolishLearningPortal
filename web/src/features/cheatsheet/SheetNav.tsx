@@ -22,7 +22,7 @@ export function SheetNav({ sections }: { sections: readonly ContentSection[] }) 
     <nav
       aria-label={t.cheatsheet.sideLabel}
       data-print="hide"
-      className="pen-edge-b px-4 py-3 md:pen-edge-r md:max-w-[280px] md:flex-[1_1_240px] md:pt-8 md:pr-6 md:pb-10 md:pl-10"
+      className="pen-edge-b px-4 py-3 md:pen-edge-r md:max-w-[280px] md:min-w-0 md:flex-[1_1_240px] md:pt-8 md:pr-6 md:pb-10 md:pl-10"
     >
       {/* The column divider spans the page; its content stays in view while the sheet scrolls. */}
       <div className="flex flex-col gap-3 md:sticky md:top-8 md:max-h-[calc(100vh-4rem)] md:gap-6 md:overflow-y-auto">

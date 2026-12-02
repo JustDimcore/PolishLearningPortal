@@ -1,5 +1,6 @@
 import { useState } from 'react'
 import { useParams, useSearchParams } from 'react-router'
+import { SideColumnPlaceholder } from '../../features/content/SideColumnPlaceholder.tsx'
 import { ExerciseCard } from '../../features/exercises/ExerciseCard.tsx'
 import { firstOpen } from '../../features/exercises/exercise.ts'
 import { SessionNav } from '../../features/exercises/SessionNav.tsx'
@@ -37,9 +38,17 @@ export function SessionPage() {
   }
   if (session.isPending || !session.data) {
     return (
-      <p role={session.isError ? 'alert' : undefined} className={`px-4 py-10 md:px-10 ${session.isError ? 'text-vermilion-dark' : 'text-muted'}`}>
-        {session.isError ? t.session.startError : t.exercises.loading}
-      </p>
+      <div className="mx-auto flex max-w-[1440px] flex-col md:flex-row">
+        <SideColumnPlaceholder />
+        <main className="min-w-0 md:flex-[999_1_640px]">
+          <p
+            role={session.isError ? 'alert' : undefined}
+            className={`mx-auto my-0 max-w-[880px] px-4 pt-8 md:px-10 ${session.isError ? 'text-vermilion-dark' : 'text-muted'}`}
+          >
+            {session.isError ? t.session.startError : t.exercises.loading}
+          </p>
+        </main>
+      </div>
     )
   }
 
