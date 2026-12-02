@@ -4,6 +4,7 @@ using PolishApp.Api.Features.Claude;
 using PolishApp.Api.Features.Exercises;
 using PolishApp.Api.Features.Lessons;
 using PolishApp.Api.Infrastructure;
+using PolishApp.Api.Infrastructure.Data;
 using Scalar.AspNetCore;
 using Serilog;
 
@@ -25,6 +26,7 @@ try
     builder.Services.AddHealthChecks();
     builder.Services.AddLessons(builder.Configuration);
     builder.Services.AddCheatSheet(builder.Configuration);
+    builder.Services.AddAppData(builder.Configuration);
     builder.Services.AddClaude(builder.Configuration);
     builder.Services.AddExercises(builder.Configuration);
 
@@ -35,7 +37,7 @@ try
     app.Services.GetRequiredService<CheatSheetStore>();
     app.Services.GetRequiredService<ExerciseBank>();
     app.Services.GetRequiredService<PromptLibrary>();
-    await app.Services.MigrateClaudeCacheAsync();
+    await app.Services.MigrateAppDataAsync();
 
     app.UseExceptionHandler();
     app.UseStatusCodePages();

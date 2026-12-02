@@ -12,10 +12,10 @@ namespace PolishApp.Api.Features.Claude;
 /// </summary>
 internal sealed partial class PromptLibrary
 {
-    public const string ExplainMore = "explain-more";
+    public const string AnswerDetails = "answer-details";
     public const string TranslationCheck = "translation-check";
 
-    private static readonly string[] Required = [ExplainMore, TranslationCheck];
+    private static readonly string[] Required = [AnswerDetails, TranslationCheck];
 
     private static readonly IDeserializer Yaml = new DeserializerBuilder()
         .WithNamingConvention(CamelCaseNamingConvention.Instance)
@@ -39,7 +39,7 @@ internal sealed partial class PromptLibrary
         return new ClaudePrompt(Fill(template.System), Fill(template.User));
     }
 
-    /// <summary>A short fingerprint of a template, so cached answers expire when the prompt changes.</summary>
+    /// <summary>A short fingerprint of a template, stored with each review so reviews of an older prompt can be refreshed.</summary>
     public string Version(string name) => _templates[name].Version;
 
     /// <exception cref="ContentValidationException">A required prompt is missing or malformed.</exception>

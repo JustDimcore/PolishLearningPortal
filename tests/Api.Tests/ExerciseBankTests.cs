@@ -133,19 +133,31 @@ public sealed class ExerciseBankTests : IDisposable
         """;
 
     [Fact]
-    public void Known_mistakes_get_their_own_explanation_without_claude()
+    public void Known_mistakes_add_their_details_to_the_general_explanation_without_claude()
     {
         var bank = Load(WithMistakes);
 
         var gap = bank.Check("gap", ["Sklepa."], out var gapSettled);
         Assert.Equal((Verdict.Wrong, "sklepu", true), (gap.Verdict, Assert.Single(gap.Answers).Expected, gapSettled));
-        Assert.Contains(gap.Explanation, s => s.Text == "sklep" && s.Marks.Contains(InlineMark.Italic));
+        Assert.Equal("General note.", Assert.Single(gap.Explanation).Text);
+        Assert.Contains(gap.Details!, s => s.Text == "sklep" && s.Marks.Contains(InlineMark.Italic));
+        Assert.False(gap.CanExplain);
 
         var translation = bank.Check("tr", ["nie mam mleko"], out var trSettled);
         Assert.Equal((Verdict.Almost, true), (translation.Verdict, trSettled));
 
-        bank.Check("tr", ["Mleka nie mam"], out var unknownSettled);
+        var unknown = bank.Check("tr", ["Mleka nie mam"], out var unknownSettled);
         Assert.False(unknownSettled);
+        Assert.Null(unknown.Details);
+    }
+
+    [Fact]
+    public void Exercise_version_changes_with_the_exercise_but_not_with_its_typical_mistakes()
+    {
+        var version = Load(WithMistakes).Version("gap");
+
+        Assert.Equal(version, Load(WithMistakes.Replace("*sklep* takes -u.", "Other text.", StringComparison.Ordinal)).Version("gap"));
+        Assert.NotEqual(version, Load(WithMistakes.Replace("General note.", "New note.", StringComparison.Ordinal)).Version("gap"));
     }
 
     [Theory]

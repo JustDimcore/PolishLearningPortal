@@ -5,6 +5,7 @@ using Microsoft.AspNetCore.Mvc;
 using PolishApp.Api.Features.Claude;
 using PolishApp.Api.Features.Content;
 using PolishApp.Api.Features.Lessons;
+using PolishApp.Api.Infrastructure.Data;
 
 namespace PolishApp.Api.Features.Exercises;
 
@@ -14,6 +15,15 @@ internal static class ExercisesEndpoints
     {
         services.AddSingleton(sp => ExerciseBank.Load(ContentPaths.Root(configuration), sp.GetRequiredService<LessonCatalog>()));
         services.AddSingleton<ExerciseTutor>();
+        if (AppDataSetup.HasDatabase(configuration))
+        {
+            services.AddSingleton<IAnswerReviews, PostgresAnswerReviews>();
+        }
+        else
+        {
+            services.AddSingleton<IAnswerReviews, InMemoryAnswerReviews>();
+        }
+
         services.AddSingleton<IFakeClaudeAnswers, ExerciseFakeAnswers>();
         return services;
     }
@@ -58,29 +68,12 @@ internal static class ExercisesEndpoints
                     return problem;
                 }
 
-                var result = bank.Check(id, request.Answers, out var settled);
-
-                // A free translation the bank does not know (no reference, no known mistake, not just diacritics)
-                // may still be right: Claude decides.
-                if (!settled)
-                {
-                    try
-                    {
-                        result = await tutor.JudgeTranslationAsync(id, request.Answers[0], cancellationToken);
-                    }
-                    catch (ClaudeException ex)
-                    {
-                        return ClaudeProblem(ex);
-                    }
-                }
-
-                return TypedResults.Ok(result);
+                return TypedResults.Ok(await tutor.CheckAsync(id, request.Answers, cancellationToken));
             })
             .WithName("CheckAnswer")
-            .WithSummary("Check answers; closed formats deterministically, free translations with Claude. An empty list means \"I don't know\"")
+            .WithSummary("Check answers: closed formats by the bank, with details of the answer when known; translations unlike the references are judged by Claude (at once on a local run, later on the site). An empty list means \"I don't know\"")
             .ProducesProblem(StatusCodes.Status400BadRequest)
-            .ProducesProblem(StatusCodes.Status404NotFound)
-            .ProducesProblem(StatusCodes.Status503ServiceUnavailable);
+            .ProducesProblem(StatusCodes.Status404NotFound);
 
         exercises.MapGet("/{id}/explanation", Results<ServerSentEventsResult<string>, ProblemHttpResult> (
                 string id, [FromQuery(Name = "answer")] string[]? answers, ExerciseBank bank, ExerciseTutor tutor, CancellationToken cancellationToken) =>
@@ -91,21 +84,37 @@ internal static class ExercisesEndpoints
                     return problem;
                 }
 
+                if (given.Length == 0)
+                {
+                    return TypedResults.Problem(statusCode: StatusCodes.Status400BadRequest, title: "Pass the answer to explain");
+                }
+
                 return TypedResults.ServerSentEvents(Stream(tutor.ExplainAsync(id, given, cancellationToken), cancellationToken));
             })
             .WithName("ExplainExercise")
-            .WithSummary("\"Explain more\": Claude's explanation streamed as server-sent events ('start', text chunks, then 'done' or 'error'); the same mistake is explained once and replayed from the cache")
+            .WithSummary("\"Explain more\" (local runs only): details of a wrong answer streamed as server-sent events ('start', text chunks, then 'done' or 'error'); stored as the answer's review, which later requests replay")
             .ProducesProblem(StatusCodes.Status400BadRequest)
             .ProducesProblem(StatusCodes.Status404NotFound);
 
         return routes;
     }
 
+    /// <summary>Longest answer accepted: a sentence at A1–A2 is far shorter; anything longer is not an answer.</summary>
+    internal const int MaxAnswerLength = 200;
+
     private static ProblemHttpResult? Validate(ExerciseBank bank, string id, IReadOnlyList<string> answers)
     {
         if (!bank.TryGet(id, out var gaps))
         {
             return TypedResults.Problem(statusCode: StatusCodes.Status404NotFound, title: "Exercise not found");
+        }
+
+        if (answers.Any(a => a.Length > MaxAnswerLength))
+        {
+            return TypedResults.Problem(
+                statusCode: StatusCodes.Status400BadRequest,
+                title: "Answer too long",
+                detail: $"An answer may have at most {MaxAnswerLength} characters.");
         }
 
         return answers.Count != 0 && answers.Count != gaps
@@ -115,13 +124,6 @@ internal static class ExercisesEndpoints
                 detail: $"This exercise expects {gaps} answer(s), or none to skip it.")
             : null;
     }
-
-    private static ProblemHttpResult ClaudeProblem(ClaudeException ex) =>
-        TypedResults.Problem(
-            statusCode: StatusCodes.Status503ServiceUnavailable,
-            title: "Claude is unavailable",
-            detail: ex.Message,
-            extensions: new Dictionary<string, object?> { ["failure"] = ex.Failure.ToString() });
 
     /// <summary>
     /// "start" at once (so the response begins before Claude writes anything — the CLI takes seconds to start),

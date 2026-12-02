@@ -1,4 +1,3 @@
-using Microsoft.EntityFrameworkCore;
 using System.Diagnostics;
 using Microsoft.Extensions.Diagnostics.HealthChecks;
 using Microsoft.Extensions.Options;
@@ -7,39 +6,20 @@ namespace PolishApp.Api.Features.Claude;
 
 internal static class ClaudeSetup
 {
-    public const string CacheConnection = "Cache";
-
-    /// <summary>Applies pending migrations of the cache database, if one is configured.</summary>
-    public static async Task MigrateClaudeCacheAsync(this IServiceProvider services, CancellationToken cancellationToken = default)
-    {
-        if (services.GetService<IDbContextFactory<ClaudeCacheDbContext>>() is { } factory)
-        {
-            await using var db = await factory.CreateDbContextAsync(cancellationToken);
-            await db.Database.MigrateAsync(cancellationToken);
-        }
-    }
-
     public static IServiceCollection AddClaude(this IServiceCollection services, IConfiguration configuration)
     {
-        services.Configure<ClaudeOptions>(configuration.GetSection(ClaudeOptions.Section));
-        var useFake = configuration.GetValue<bool>($"{ClaudeOptions.Section}:{nameof(ClaudeOptions.UseFake)}");
+        var section = configuration.GetSection(ClaudeOptions.Section);
+        services.Configure<ClaudeOptions>(section);
+        var settings = section.Get<ClaudeOptions>() ?? new ClaudeOptions();
 
         services.AddSingleton(sp => PromptLibrary.Load(Content.ContentPaths.Root(configuration)));
 
-        // The cache lives in Postgres when a connection string is set (compose, production); otherwise in memory.
-        if (configuration.GetConnectionString(CacheConnection) is { Length: > 0 } connectionString)
+        if (settings.Mode == ClaudeMode.Offline)
         {
-            services.AddDbContextFactory<ClaudeCacheDbContext>(options => options.UseNpgsql(connectionString));
-            services.AddSingleton(TimeProvider.System);
-            services.AddSingleton<IClaudeCache, PostgresClaudeCache>();
-            services.AddHealthChecks().AddDbContextCheck<ClaudeCacheDbContext>("cache-db", tags: ["ready"]);
+            // The hosted site: no CLI, no health check for it.
+            services.AddSingleton<IClaudeClient, DisabledClaudeClient>();
         }
-        else
-        {
-            services.AddSingleton<IClaudeCache, InMemoryClaudeCache>();
-        }
-
-        if (useFake)
+        else if (settings.UseFake)
         {
             // Features contribute canned answers for their own answer types.
             services.AddSingleton(sp =>

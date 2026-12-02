@@ -37,6 +37,8 @@ const check = (verdict: CheckResponse['verdict']): CheckResponse => ({
   verdict,
   answers: [{ given: 'given', expected: 'expected', verdict, letters: [] }],
   explanation: [],
+  details: null,
+  canExplain: false,
 })
 
 async function finish(lesson: string, results: Record<string, CheckResponse['verdict']>) {

@@ -38,11 +38,22 @@ const wrong: CheckResponse = {
   verdict: 'wrong',
   answers: [{ given: 'sklepa', expected: 'sklepu', verdict: 'wrong', letters: [] }],
   explanation: text('Because.'),
+  details: null,
+  canExplain: true,
 }
 const right: CheckResponse = {
   verdict: 'correct',
   answers: [{ given: 'czasu', expected: 'czasu', verdict: 'correct', letters: [] }],
   explanation: text('Yes.'),
+  details: null,
+  canExplain: false,
+}
+const pending: CheckResponse = {
+  verdict: 'pending',
+  answers: [{ given: 'Mleka nie mam', expected: 'Nie mam mleka.', verdict: 'pending', letters: [] }],
+  explanation: text('Genitive after nie.'),
+  details: null,
+  canExplain: false,
 }
 
 function stubServer() {
@@ -51,9 +62,8 @@ function stubServer() {
       url.startsWith('/api/exercises/session') ? session
       : url === '/api/exercises/e1/check' ? wrong
       : url === '/api/exercises/e2/check' ? right
-      : url === '/api/exercises/t1/check' ? null
+      : url === '/api/exercises/t1/check' ? pending
       : { groups: [] }
-    if (body === null) return Promise.resolve(new Response(JSON.stringify({ title: 'Claude is unavailable' }), { status: 503 }))
     return Promise.resolve(new Response(JSON.stringify(body)))
   })
   vi.stubGlobal('fetch', fetchMock)
@@ -186,7 +196,31 @@ describe('SessionPage', () => {
     expect(fetchMock.mock.calls.filter(([url]) => String(url).includes('/explanation'))).toHaveLength(0)
   })
 
-  it('keeps the translation and offers a retry when Claude is unavailable', async () => {
+  it('shows the details of the answer and no "Explain more" when the server has them', async () => {
+    const fetchMock = stubServer()
+    const explained = { ...wrong, details: text('Wrong ending for sklep.'), canExplain: false }
+    fetchMock.mockImplementation((url: string) =>
+      Promise.resolve(
+        new Response(
+          JSON.stringify(
+            url.startsWith('/api/exercises/session') ? session
+            : url === '/api/exercises/e1/check' ? explained
+            : { groups: [] },
+          ),
+        ),
+      ),
+    )
+    renderSession()
+
+    fireEvent.change(await screen.findByLabelText(t.session.answerLabel), { target: { value: 'sklepa' } })
+    fireEvent.click(screen.getByRole('button', { name: t.session.check }))
+
+    expect(await screen.findByText('Wrong ending for sklep.')).toBeInTheDocument()
+    expect(screen.getByText('Because.')).toBeInTheDocument()
+    expect(screen.queryByRole('button', { name: t.session.explainMore })).not.toBeInTheDocument()
+  })
+
+  it('shows a translation that cannot be judged yet as pending, with the reference', async () => {
     stubServer()
     session.exercises.unshift({
       type: 'translation',
@@ -203,9 +237,10 @@ describe('SessionPage', () => {
       fireEvent.change(input, { target: { value: 'Mleka nie mam' } })
       fireEvent.click(screen.getByRole('button', { name: t.session.check }))
 
-      expect(await screen.findByText(t.session.claudeUnavailable)).toBeInTheDocument()
-      expect(input).toHaveValue('Mleka nie mam')
-      expect(screen.getByRole('button', { name: t.session.check })).toBeEnabled()
+      expect(await screen.findByText(t.session.resultPending)).toBeInTheDocument()
+      expect(screen.getByText(t.session.pendingNote)).toBeInTheDocument()
+      expect(screen.getByText('Nie mam mleka.')).toBeInTheDocument()
+      expect(screen.queryByRole('button', { name: t.session.explainMore })).not.toBeInTheDocument()
     } finally {
       session.exercises.shift()
     }

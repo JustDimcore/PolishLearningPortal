@@ -1,6 +1,7 @@
 using System.Runtime.CompilerServices;
 using System.Text;
 using System.Text.Json.Serialization;
+using Microsoft.Extensions.Options;
 using PolishApp.Api.Features.Claude;
 using PolishApp.Api.Features.Content;
 
@@ -17,32 +18,132 @@ public enum JudgedVerdict
 /// <summary>What Claude returns when checking a translation.</summary>
 public sealed record TranslationJudgement(JudgedVerdict Verdict, string Corrected, string Explanation);
 
-/// <summary>A finished "explain more" text, kept in the cache.</summary>
-public sealed record CachedExplanation(string Text);
-
 /// <summary>
-/// The parts of exercise checking that need Claude: explaining on request (streamed) and judging free translations.
-/// A wrong answer in a closed format just shows the correct one; Claude is asked only when the learner wants more.
-/// Answers are cached by exercise, normalized answer and prompt version, so the same mistake is explained once
-/// for everyone and later requests replay the stored text.
+/// Checks answers and adds what is known about the particular answer. The bank decides closed formats; a wrong
+/// answer gets the bank's general explanation plus details: a typical mistake from the bank, or a stored review by
+/// Claude. An answer without details is queued for review. Claude itself runs only where <see cref="ClaudeMode.Live"/>
+/// (a local run): it judges unknown translations at once and writes details on "Explain more". On the hosted site
+/// (<see cref="ClaudeMode.Offline"/>) the local worker reviews the queue later.
 /// </summary>
-internal sealed class ExerciseTutor(ExerciseBank bank, IClaudeClient claude, IClaudeCache cache, PromptLibrary prompts)
+internal sealed partial class ExerciseTutor(
+    ExerciseBank bank,
+    IClaudeClient claude,
+    IAnswerReviews reviews,
+    PromptLibrary prompts,
+    IOptions<ClaudeOptions> options,
+    ILogger<ExerciseTutor> logger)
 {
+    private bool Live => options.Value.Mode == ClaudeMode.Live;
+
+    public async Task<CheckResponse> CheckAsync(string id, IReadOnlyList<string> answers, CancellationToken cancellationToken)
+    {
+        var result = bank.Check(id, answers, out var settled);
+        if (!settled)
+        {
+            return await CheckTranslationAsync(id, answers[0], result, cancellationToken);
+        }
+
+        // Only a plain "wrong" lacks details: "almost" names the letters, a typical mistake brings its own.
+        if (result.Verdict != Verdict.Wrong || result.Details is not null)
+        {
+            return result;
+        }
+
+        var version = bank.Version(id);
+        var review = await reviews.FindAsync(id, AnswerReview.KeyOf(answers), cancellationToken);
+        if (review?.FreshResult(version) is { } done)
+        {
+            return result with { Details = RichText(done.Details) };
+        }
+
+        await reviews.RequestAsync(id, answers, version, cancellationToken);
+        return result with { CanExplain = Live };
+    }
+
+    /// <summary>
+    /// A translation the bank does not know: a stored review if there is one; garbage is wrong at once; otherwise
+    /// Claude judges it now (local run) or later (the site: "pending").
+    /// </summary>
+    private async Task<CheckResponse> CheckTranslationAsync(string id, string answer, CheckResponse byBank, CancellationToken cancellationToken)
+    {
+        var version = bank.Version(id);
+        var review = await reviews.FindAsync(id, AnswerReview.KeyOf([answer]), cancellationToken);
+        if (review?.FreshResult(version) is { Verdict: { } verdict } done)
+        {
+            return Judged(byBank, answer, verdict, done.Corrected, done.Details);
+        }
+
+        var references = bank.References(id);
+        if (!TranslationAttempt.IsAttempt(answer, references))
+        {
+            LogNotAnAttempt(id);
+            return byBank;
+        }
+
+        if (Live)
+        {
+            try
+            {
+                var judgement = await claude.CompleteAsync<TranslationJudgement>(Prompt(PromptLibrary.TranslationCheck, id, [answer]), cancellationToken);
+                await reviews.SaveAsync(
+                    id,
+                    [answer],
+                    new ReviewResult(judgement.Verdict, judgement.Corrected, judgement.Explanation, version, prompts.Version(PromptLibrary.TranslationCheck)),
+                    cancellationToken);
+                return Judged(byBank, answer, judgement.Verdict, judgement.Corrected, judgement.Explanation);
+            }
+            catch (ClaudeException ex)
+            {
+                // The answer is not lost: it waits in the queue like on the site.
+                LogClaudeFailed(ex, id, ex.Failure);
+            }
+        }
+
+        await reviews.RequestAsync(id, [answer], version, cancellationToken);
+        return byBank with
+        {
+            Verdict = Verdict.Pending,
+            Answers = [new AnswerCheck(answer, references[0], Verdict.Pending, [])],
+        };
+    }
+
+    private static CheckResponse Judged(CheckResponse byBank, string answer, JudgedVerdict judged, string? corrected, string details)
+    {
+        var verdict = judged switch
+        {
+            JudgedVerdict.Correct => Verdict.Correct,
+            JudgedVerdict.Almost => Verdict.Almost,
+            _ => Verdict.Wrong,
+        };
+        var expected = verdict == Verdict.Correct || string.IsNullOrWhiteSpace(corrected) ? answer : corrected.Trim();
+        return byBank with
+        {
+            Verdict = verdict,
+            Answers = [new AnswerCheck(answer, expected, verdict, [])],
+            Details = RichText(details),
+        };
+    }
+
+    /// <summary>
+    /// "Explain more" on a local run: the details of this answer, streamed as Claude writes them and stored as its
+    /// review, so the site shows them too once synced. A stored review is replayed instead.
+    /// </summary>
     public async IAsyncEnumerable<string> ExplainAsync(
         string id,
         IReadOnlyList<string> answers,
         [EnumeratorCancellation] CancellationToken cancellationToken)
     {
-        var key = ClaudeCacheExtensions.Key([prompts.Version(PromptLibrary.ExplainMore), id, .. Normalized(answers)]);
-        if (await cache.GetAsync<CachedExplanation>(PromptLibrary.ExplainMore, key, cancellationToken) is { } cached)
+        var version = bank.Version(id);
+        var review = await reviews.FindAsync(id, AnswerReview.KeyOf(answers), cancellationToken);
+        if (review?.FreshResult(version) is { } done)
         {
-            yield return cached.Text;
+            yield return done.Details;
             yield break;
         }
 
-        // Stored only after Claude finished: a failed or abandoned stream throws before reaching the cache.
+        // Stored only after Claude finished: a failed or abandoned stream throws before reaching the store.
         var text = new StringBuilder();
-        await foreach (var chunk in claude.StreamAsync(Prompt(PromptLibrary.ExplainMore, id, answers), cancellationToken))
+        await foreach (var chunk in claude.StreamAsync(Prompt(PromptLibrary.AnswerDetails, id, answers), cancellationToken))
         {
             text.Append(chunk);
             yield return chunk;
@@ -50,43 +151,32 @@ internal sealed class ExerciseTutor(ExerciseBank bank, IClaudeClient claude, ICl
 
         if (text.Length > 0)
         {
-            await cache.SetAsync(PromptLibrary.ExplainMore, key, new CachedExplanation(text.ToString()), cancellationToken);
+            await reviews.SaveAsync(
+                id,
+                answers,
+                new ReviewResult(null, null, text.ToString().Trim(), version, prompts.Version(PromptLibrary.AnswerDetails)),
+                cancellationToken);
         }
-    }
-
-    /// <summary>Judges a translation that matched no reference. The verdict replaces the deterministic one.</summary>
-    public async Task<CheckResponse> JudgeTranslationAsync(string id, string answer, CancellationToken cancellationToken)
-    {
-        var key = ClaudeCacheExtensions.Key([prompts.Version(PromptLibrary.TranslationCheck), id, .. Normalized([answer])]);
-        var judgement = await cache.GetOrCreateAsync(
-            PromptLibrary.TranslationCheck,
-            key,
-            ct => claude.CompleteAsync<TranslationJudgement>(Prompt(PromptLibrary.TranslationCheck, id, [answer]), ct),
-            cancellationToken);
-
-        var verdict = judgement.Verdict switch
-        {
-            JudgedVerdict.Correct => Verdict.Correct,
-            JudgedVerdict.Almost => Verdict.Almost,
-            _ => Verdict.Wrong,
-        };
-        var expected = string.IsNullOrWhiteSpace(judgement.Corrected) ? answer : judgement.Corrected.Trim();
-        return new CheckResponse(verdict, [new AnswerCheck(answer, verdict == Verdict.Correct ? answer : expected, verdict, [])], RichText(judgement.Explanation));
     }
 
     private ClaudePrompt Prompt(string name, string id, IReadOnlyList<string> answers) =>
         prompts.Render(name, new Dictionary<string, string> { ["exercise"] = bank.Describe(id, answers) });
 
-    /// <summary>Same normalization as matching: the same answer typed with another case or final dot shares the cache entry.</summary>
-    private static string[] Normalized(IReadOnlyList<string> answers) => [.. answers.Select(PolishText.AnswerKey)];
-
     /// <summary>Claude may use *italic* for Polish words; anything else falls back to plain text.</summary>
     private static IReadOnlyList<InlineSpan> RichText(string text)
     {
+        // Details are shown as one paragraph.
+        var flat = string.Join(' ', text.Split((char[]?)null, StringSplitOptions.RemoveEmptyEntries));
         var errors = new List<ContentError>();
-        var spans = MarkdownContentParser.ParseInline("claude", 0, text.Trim(), errors);
-        return errors.Count == 0 ? spans : [new InlineSpan(text.Trim(), [])];
+        var spans = MarkdownContentParser.ParseInline("claude", 0, flat, errors);
+        return errors.Count == 0 ? spans : [new InlineSpan(flat, [])];
     }
+
+    [LoggerMessage(Level = LogLevel.Information, Message = "Translation for {ExerciseId} is not an attempt; marked wrong without review")]
+    private partial void LogNotAnAttempt(string exerciseId);
+
+    [LoggerMessage(Level = LogLevel.Warning, Message = "Claude failed to judge a translation for {ExerciseId} ({Failure}); queued instead")]
+    private partial void LogClaudeFailed(Exception exception, string exerciseId, ClaudeFailure failure);
 }
 
 /// <summary>Canned answers for Claude:UseFake=true (CI, machines without the CLI).</summary>

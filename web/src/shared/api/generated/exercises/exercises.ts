@@ -293,7 +293,7 @@ export const getCheckAnswerUrl = (id: string,) => {
 }
 
 /**
- * @summary Check answers; closed formats deterministically, free translations with Claude. An empty list means "I don't know"
+ * @summary Check answers: closed formats by the bank, with details of the answer when known; translations unlike the references are judged by Claude (at once on a local run, later on the site). An empty list means "I don't know"
  */
 export const checkAnswer = async (id: string,
     checkRequest: CheckRequest, options?: Parameters<typeof apiFetch>[1]): Promise<CheckResponse> => {
@@ -345,7 +345,7 @@ const {mutation: mutationOptions, request: requestOptions} = options ?
     export type CheckAnswerMutationError = ErrorType<ProblemDetails>
     export type CheckAnswerMutationVariables = {id: string;data: CheckRequest}
 
-    /** @summary Check answers; closed formats deterministically, free translations with Claude. An empty list means "I don't know" */
+    /** @summary Check answers: closed formats by the bank, with details of the answer when known; translations unlike the references are judged by Claude (at once on a local run, later on the site). An empty list means "I don't know" */
 export const useCheckAnswer = <TError = ErrorType<ProblemDetails>,
     TContext = unknown>(options?: { mutation?:UseMutationOptions<Awaited<ReturnType<typeof checkAnswer>>, TError,CheckAnswerMutationVariables, TContext>, request?: SecondParameter<typeof apiFetch>}
  , queryClient?: QueryClient): UseMutationResult<
@@ -379,7 +379,7 @@ export const useCheckAnswer = <TError = ErrorType<ProblemDetails>,
 }
 
 /**
- * @summary "Explain more": Claude's explanation streamed as server-sent events ('start', text chunks, then 'done' or 'error'); the same mistake is explained once and replayed from the cache
+ * @summary "Explain more" (local runs only): details of a wrong answer streamed as server-sent events ('start', text chunks, then 'done' or 'error'); stored as the answer's review, which later requests replay
  */
 export const explainExercise = async (id: string,
     params?: ExplainExerciseParams, options?: Parameters<typeof apiFetch>[1]): Promise<SseItemOfstring> => {
@@ -428,7 +428,7 @@ export type ExplainExerciseQueryResult = NonNullable<Awaited<ReturnType<typeof e
 export type ExplainExerciseQueryError = ErrorType<ProblemDetails>
 
 
-/** @summary "Explain more": Claude's explanation streamed as server-sent events ('start', text chunks, then 'done' or 'error'); the same mistake is explained once and replayed from the cache */
+/** @summary "Explain more" (local runs only): details of a wrong answer streamed as server-sent events ('start', text chunks, then 'done' or 'error'); stored as the answer's review, which later requests replay */
 export function useExplainExercise<TData = Awaited<ReturnType<typeof explainExercise>>, TError = ErrorType<ProblemDetails>>(
  id: string,
     params: undefined |  ExplainExerciseParams, options: { query:Partial<UseQueryOptions<Awaited<ReturnType<typeof explainExercise>>, TError, TData>> & Pick<
@@ -440,7 +440,7 @@ export function useExplainExercise<TData = Awaited<ReturnType<typeof explainExer
       >, request?: SecondParameter<typeof apiFetch>}
  , queryClient?: QueryClient
   ):  DefinedUseQueryResult<TData, TError> & { queryKey: DataTag<QueryKey, TData, TError> }
-/** @summary "Explain more": Claude's explanation streamed as server-sent events ('start', text chunks, then 'done' or 'error'); the same mistake is explained once and replayed from the cache */
+/** @summary "Explain more" (local runs only): details of a wrong answer streamed as server-sent events ('start', text chunks, then 'done' or 'error'); stored as the answer's review, which later requests replay */
 export function useExplainExercise<TData = Awaited<ReturnType<typeof explainExercise>>, TError = ErrorType<ProblemDetails>>(
  id: string,
     params?: ExplainExerciseParams, options?: { query?:Partial<UseQueryOptions<Awaited<ReturnType<typeof explainExercise>>, TError, TData>> & Pick<
@@ -452,13 +452,13 @@ export function useExplainExercise<TData = Awaited<ReturnType<typeof explainExer
       >, request?: SecondParameter<typeof apiFetch>}
  , queryClient?: QueryClient
   ):  UseQueryResult<TData, TError> & { queryKey: DataTag<QueryKey, TData, TError> }
-/** @summary "Explain more": Claude's explanation streamed as server-sent events ('start', text chunks, then 'done' or 'error'); the same mistake is explained once and replayed from the cache */
+/** @summary "Explain more" (local runs only): details of a wrong answer streamed as server-sent events ('start', text chunks, then 'done' or 'error'); stored as the answer's review, which later requests replay */
 export function useExplainExercise<TData = Awaited<ReturnType<typeof explainExercise>>, TError = ErrorType<ProblemDetails>>(
  id: string,
     params?: ExplainExerciseParams, options?: { query?:Partial<UseQueryOptions<Awaited<ReturnType<typeof explainExercise>>, TError, TData>>, request?: SecondParameter<typeof apiFetch>}
  , queryClient?: QueryClient
   ):  UseQueryResult<TData, TError> & { queryKey: DataTag<QueryKey, TData, TError> }
-/** @summary "Explain more": Claude's explanation streamed as server-sent events ('start', text chunks, then 'done' or 'error'); the same mistake is explained once and replayed from the cache */
+/** @summary "Explain more" (local runs only): details of a wrong answer streamed as server-sent events ('start', text chunks, then 'done' or 'error'); stored as the answer's review, which later requests replay */
 export function useExplainExercise<TData = Awaited<ReturnType<typeof explainExercise>>, TError = ErrorType<ProblemDetails>>(
  id: string,
     params?: ExplainExerciseParams, options?: { query?:Partial<UseQueryOptions<Awaited<ReturnType<typeof explainExercise>>, TError, TData>>, request?: SecondParameter<typeof apiFetch>}

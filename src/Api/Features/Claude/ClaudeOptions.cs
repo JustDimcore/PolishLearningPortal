@@ -1,5 +1,18 @@
 namespace PolishApp.Api.Features.Claude;
 
+/// <summary>Whether this server may run Claude.</summary>
+public enum ClaudeMode
+{
+    /// <summary>A local run with the CLI: translations are judged at once, "Explain more" asks Claude.</summary>
+    Live,
+
+    /// <summary>
+    /// The hosted site: Claude never runs. Only reviews already stored are shown; other answers wait in the queue
+    /// for the local worker.
+    /// </summary>
+    Offline,
+}
+
 /// <summary>Settings from the <c>Claude</c> configuration section.</summary>
 public sealed class ClaudeOptions
 {
@@ -17,8 +30,10 @@ public sealed class ClaudeOptions
     /// <summary>How many CLI processes may run at once.</summary>
     public int MaxConcurrency { get; set; } = 2;
 
-    /// <summary>Use canned answers instead of the CLI (tests, CI, machines without Claude).</summary>
+    /// <summary>Use canned answers instead of the CLI (tests, CI, machines without Claude). Only in <see cref="ClaudeMode.Live"/>.</summary>
     public bool UseFake { get; set; }
+
+    public ClaudeMode Mode { get; set; } = ClaudeMode.Live;
 
     public string ResolveExecutable()
     {

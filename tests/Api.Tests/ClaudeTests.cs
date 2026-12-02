@@ -58,27 +58,9 @@ public sealed class ClaudeTests
     {
         var library = PromptLibrary.Load(Path.Combine(AppContext.BaseDirectory, "content"));
 
-        var prompt = library.Render(PromptLibrary.ExplainMore, new Dictionary<string, string> { ["exercise"] = "EXERCISE" });
+        var prompt = library.Render(PromptLibrary.AnswerDetails, new Dictionary<string, string> { ["exercise"] = "EXERCISE" });
 
         Assert.EndsWith("EXERCISE", prompt.User, StringComparison.Ordinal);
         Assert.NotEmpty(prompt.System);
-    }
-
-    [Fact]
-    public async Task Cache_asks_once_per_key()
-    {
-        var cache = new InMemoryClaudeCache();
-        var calls = 0;
-        Task<TranslationJudgement> Create(CancellationToken _)
-        {
-            calls++;
-            return Task.FromResult(new TranslationJudgement(JudgedVerdict.Correct, "s", "e"));
-        }
-
-        await cache.GetOrCreateAsync("kind", "k", Create, TestContext.Current.CancellationToken);
-        var second = await cache.GetOrCreateAsync("kind", "k", Create, TestContext.Current.CancellationToken);
-
-        Assert.Equal(1, calls);
-        Assert.Equal(new TranslationJudgement(JudgedVerdict.Correct, "s", "e"), second);
     }
 }

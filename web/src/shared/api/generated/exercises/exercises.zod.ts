@@ -87,7 +87,7 @@ export const StartSessionResponse = zod.object({
 })
 
 /**
- * @summary Check answers; closed formats deterministically, free translations with Claude. An empty list means "I don't know"
+ * @summary Check answers: closed formats by the bank, with details of the answer when known; translations unlike the references are judged by Claude (at once on a local run, later on the site). An empty list means "I don't know"
  */
 export const CheckAnswerParams = zod.object({
   "id": zod.string()
@@ -98,11 +98,11 @@ export const CheckAnswerBody = zod.object({
 })
 
 export const CheckAnswerResponse = zod.object({
-  "verdict": zod.enum(['correct', 'almost', 'wrong', 'skipped']),
+  "verdict": zod.enum(['correct', 'almost', 'wrong', 'skipped', 'pending']),
   "answers": zod.array(zod.object({
   "given": zod.string(),
   "expected": zod.string(),
-  "verdict": zod.enum(['correct', 'almost', 'wrong', 'skipped']),
+  "verdict": zod.enum(['correct', 'almost', 'wrong', 'skipped', 'pending']),
   "letters": zod.array(zod.object({
   "expected": zod.string(),
   "given": zod.string()
@@ -111,11 +111,16 @@ export const CheckAnswerResponse = zod.object({
   "explanation": zod.array(zod.object({
   "text": zod.string(),
   "marks": zod.array(zod.enum(['bold', 'italic', 'ending']))
-}))
+})),
+  "details": zod.array(zod.object({
+  "text": zod.string(),
+  "marks": zod.array(zod.enum(['bold', 'italic', 'ending']))
+})).nullable(),
+  "canExplain": zod.boolean()
 })
 
 /**
- * @summary "Explain more": Claude's explanation streamed as server-sent events ('start', text chunks, then 'done' or 'error'); the same mistake is explained once and replayed from the cache
+ * @summary "Explain more" (local runs only): details of a wrong answer streamed as server-sent events ('start', text chunks, then 'done' or 'error'); stored as the answer's review, which later requests replay
  */
 export const ExplainExerciseParams = zod.object({
   "id": zod.string()

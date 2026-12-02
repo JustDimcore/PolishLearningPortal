@@ -43,7 +43,8 @@ public sealed record DeclensionTableExercise(
 
 /// <summary>
 /// Translate <see cref="Source"/> (Russian) into Polish. An answer matching a reference is accepted at once;
-/// anything else is judged by Claude, so equally correct translations are accepted too.
+/// anything else that looks like an attempt is judged by Claude (at once on a local run, later on the site),
+/// so equally correct translations are accepted too.
 /// </summary>
 public sealed record TranslationExercise(string Id, string Lesson, string Instruction, string? Translation, string Source)
     : Exercise(Id, Lesson, Instruction, Translation);
@@ -71,6 +72,9 @@ public enum Verdict
 
     /// <summary>The learner chose "I don't know".</summary>
     [JsonStringEnumMemberName("skipped")] Skipped,
+
+    /// <summary>A translation unlike the references that only Claude can judge, and Claude does not run here yet.</summary>
+    [JsonStringEnumMemberName("pending")] Pending,
 }
 
 /// <summary>A letter typed without its diacritic, or with another one: ę expected, e given.</summary>
@@ -81,4 +85,16 @@ public sealed record LetterSlip(string Expected, string Given);
 public sealed record AnswerCheck(string Given, string Expected, Verdict Verdict, IReadOnlyList<LetterSlip> Letters);
 
 /// <param name="Verdict">Overall verdict: correct only when every answer is correct.</param>
-public sealed record CheckResponse(Verdict Verdict, IReadOnlyList<AnswerCheck> Answers, IReadOnlyList<InlineSpan> Explanation);
+/// <param name="Explanation">The general explanation of the exercise, written with it.</param>
+/// <param name="Details">
+/// What is wrong with this particular answer, when known: a typical mistake from the bank or a review by Claude.
+/// </param>
+/// <param name="CanExplain">
+/// "Explain more" may be offered: the answer is wrong, has no details yet and this server runs Claude.
+/// </param>
+public sealed record CheckResponse(
+    Verdict Verdict,
+    IReadOnlyList<AnswerCheck> Answers,
+    IReadOnlyList<InlineSpan> Explanation,
+    IReadOnlyList<InlineSpan>? Details,
+    bool CanExplain);

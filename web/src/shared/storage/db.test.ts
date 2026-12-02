@@ -28,6 +28,8 @@ const check = (verdict: CheckResponse['verdict']): CheckResponse => ({
   verdict,
   answers: [{ given: 'x', expected: 'sklepu', verdict, letters: [] }],
   explanation: [],
+  details: null,
+  canExplain: false,
 })
 
 function session(results: Record<string, CheckResponse['verdict']>): PracticeSession {

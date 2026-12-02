@@ -10,12 +10,13 @@ type Props = {
 }
 
 // One muted mark per outcome: the list is a map of the session, not a second verdict, so no red here.
-const mark = { correct: '✓', almost: '≈', skipped: '–', wrong: '✕' } as const
+const mark = { correct: '✓', almost: '≈', skipped: '–', wrong: '✕', pending: '?' } as const
 const status = {
   correct: t.session.statusCorrect,
   almost: t.session.statusAlmost,
   skipped: t.session.statusSkipped,
   wrong: t.session.statusWrong,
+  pending: t.session.statusPending,
 } as const
 
 /** Left column of a session: exit link and the list of exercises with their results. */

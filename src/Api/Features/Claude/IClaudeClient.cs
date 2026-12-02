@@ -31,6 +31,21 @@ public enum ClaudeFailure
 
     /// <summary>Claude reported an error.</summary>
     Failed,
+
+    /// <summary>This server does not run Claude (<see cref="ClaudeMode.Offline"/>).</summary>
+    Disabled,
+}
+
+/// <summary>The client of an offline server: every call fails with <see cref="ClaudeFailure.Disabled"/>.</summary>
+internal sealed class DisabledClaudeClient : IClaudeClient
+{
+    public Task<T> CompleteAsync<T>(ClaudePrompt prompt, CancellationToken cancellationToken) =>
+        throw Disabled();
+
+    public IAsyncEnumerable<string> StreamAsync(ClaudePrompt prompt, CancellationToken cancellationToken) =>
+        throw Disabled();
+
+    private static ClaudeException Disabled() => new(ClaudeFailure.Disabled, "Claude does not run on this server");
 }
 
 public sealed class ClaudeException(ClaudeFailure failure, string message, Exception? inner = null)

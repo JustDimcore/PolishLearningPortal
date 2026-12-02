@@ -63,10 +63,17 @@ internal sealed class ExerciseBank
         return gaps > 0;
     }
 
+    /// <summary>A fingerprint of the exercise (task, answers, explanation): a review written for another one is outdated.</summary>
+    public string Version(string id) => _byId[id].Version;
+
+    /// <summary>The reference translations of a translation exercise; empty for other types.</summary>
+    public IReadOnlyList<string> References(string id) =>
+        _byId[id] is { View: TranslationExercise } definition ? definition.Accepted[0] : [];
+
     /// <summary>
     /// Checks answers deterministically. Case, extra spaces, commas and a final dot are ignored; diacritics are not.
-    /// Order: an accepted answer; a known mistake from the bank (with its own explanation); the right word with
-    /// wrong diacritics ("almost", naming the letters); otherwise wrong.
+    /// Order: an accepted answer; a known mistake from the bank (its explanation becomes the details, after the
+    /// general one); the right word with wrong diacritics ("almost", naming the letters); otherwise wrong.
     /// </summary>
     /// <param name="settled">
     /// False only when the verdict is a plain "wrong" for an open-ended exercise: the answer is unknown to the bank
@@ -81,13 +88,20 @@ internal sealed class ExerciseBank
             return new CheckResponse(
                 Verdict.Skipped,
                 [.. definition.Accepted.Select(a => new AnswerCheck("", a[0], Verdict.Skipped, []))],
-                definition.Explanation);
+                definition.Explanation,
+                null,
+                false);
         }
 
         // A known mistake is only defined for single-answer exercises.
         if (answers.Count == 1 && definition.Mistakes.FirstOrDefault(m => m.Key == PolishText.AnswerKey(answers[0])) is { } known)
         {
-            return new CheckResponse(known.Verdict, [new AnswerCheck(answers[0], known.Corrected, known.Verdict, [])], known.Explanation);
+            return new CheckResponse(
+                known.Verdict,
+                [new AnswerCheck(answers[0], known.Corrected, known.Verdict, [])],
+                definition.Explanation,
+                known.Explanation,
+                false);
         }
 
         var checks = definition.Accepted.Select((accepted, i) => CheckOne(answers[i], accepted)).ToList();
@@ -95,7 +109,7 @@ internal sealed class ExerciseBank
             : checks.Any(c => c.Verdict == Verdict.Wrong) ? Verdict.Wrong
             : Verdict.Almost;
         settled = verdict != Verdict.Wrong || definition.View is not TranslationExercise;
-        return new CheckResponse(verdict, checks, definition.Explanation);
+        return new CheckResponse(verdict, checks, definition.Explanation, null, false);
     }
 
     /// <summary>
@@ -504,6 +518,18 @@ internal sealed class ExerciseBank
     internal sealed record Definition(Exercise View, IReadOnlyList<IReadOnlyList<string>> Accepted, IReadOnlyList<InlineSpan> Explanation)
     {
         public IReadOnlyList<KnownMistake> Mistakes { get; init; } = [];
+
+        /// <summary>
+        /// A hash of what a review depends on: the task, the accepted answers and the general explanation.
+        /// Typical mistakes are left out, so adding one does not outdate the reviews of other answers.
+        /// </summary>
+        public string Version { get; } = Fingerprint(View, Accepted, Explanation);
+
+        private static string Fingerprint(Exercise view, IReadOnlyList<IReadOnlyList<string>> accepted, IReadOnlyList<InlineSpan> explanation)
+        {
+            var json = System.Text.Json.JsonSerializer.Serialize(new { view, accepted, explanation });
+            return Convert.ToHexString(System.Security.Cryptography.SHA256.HashData(Encoding.UTF8.GetBytes(json)))[..12];
+        }
     }
 
     /// <summary>A typical wrong answer: matched by <see cref="PolishText.AnswerKey"/>, explained by the bank.</summary>

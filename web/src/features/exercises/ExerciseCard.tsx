@@ -8,7 +8,6 @@ import type {
   GapText,
   ExerciseMultipleChoiceExercise,
 } from '../../shared/api/generated/model'
-import { ApiError } from '../../shared/api/fetcher.ts'
 import type { ExerciseResult } from '../../shared/storage/db.ts'
 import { RichText } from '../content/RichText.tsx'
 import { ExplanationStream } from './ExplanationStream.tsx'
@@ -28,8 +27,7 @@ export function ExerciseCard({ exercise, result, onSubmit, onNext, isLast }: Pro
   // The card is keyed by exercise id, so the draft starts empty for every exercise.
   const [draft, setDraft] = useState<string[]>(() => Array.from({ length: gapCount(exercise) }, () => ''))
   const [pending, setPending] = useState(false)
-  // Why the last check failed: Claude unavailable (translations) or anything else.
-  const [failed, setFailed] = useState<'claude' | 'other' | null>(null)
+  const [failed, setFailed] = useState(false)
   const [explaining, setExplaining] = useState(false)
   const pendingCheck = useRef<AbortController | null>(null)
   const checked = result?.check
@@ -46,11 +44,11 @@ export function ExerciseCard({ exercise, result, onSubmit, onNext, isLast }: Pro
     const controller = new AbortController()
     pendingCheck.current = controller
     setPending(true)
-    setFailed(null)
+    setFailed(false)
     try {
       await onSubmit(answers, controller.signal)
-    } catch (error) {
-      if (!controller.signal.aborted) setFailed(error instanceof ApiError && error.status === 503 ? 'claude' : 'other')
+    } catch {
+      if (!controller.signal.aborted) setFailed(true)
     } finally {
       pendingCheck.current = null
       setPending(false)
@@ -173,9 +171,16 @@ export function ExerciseCard({ exercise, result, onSubmit, onNext, isLast }: Pro
             <>
               <VerdictLabel verdict={checked.verdict} />
               <LetterSlips checks={checked.answers} />
+              {checked.verdict === 'pending' && <p className="m-0 text-base text-muted">{t.session.pendingNote}</p>}
               <p className="m-0 text-base leading-relaxed">
                 <RichText spans={checked.explanation} />
               </p>
+              {/* What is wrong with this particular answer, after the general rule. Older saved results have none. */}
+              {checked.details && (
+                <p className="m-0 text-base leading-relaxed">
+                  <RichText spans={checked.details} />
+                </p>
+              )}
             </>
           )}
         </div>
@@ -194,7 +199,7 @@ export function ExerciseCard({ exercise, result, onSubmit, onNext, isLast }: Pro
         )}
         {failed && (
           <p role="alert" className="m-0 text-vermilion-dark">
-            {failed === 'claude' ? t.session.claudeUnavailable : t.session.checkError}
+            {t.session.checkError}
           </p>
         )}
         {missing && !checked && (
@@ -208,7 +213,8 @@ export function ExerciseCard({ exercise, result, onSubmit, onNext, isLast }: Pro
               <button ref={nextButton} type="submit" className={primaryButton}>
                 {isLast ? t.session.finish : t.session.next}
               </button>
-              {!explaining && (
+              {/* Offered only where Claude runs (a local run) and the answer has no details yet. */}
+              {checked.canExplain && !explaining && (
                 <button type="button" onClick={() => setExplaining(true)} className={tertiaryButton}>
                   {t.session.explainMore}
                 </button>
@@ -258,6 +264,8 @@ function VerdictLabel({ verdict }: { verdict: AnswerCheck['verdict'] }) {
       return <span className={`${badge} bg-vermilion-dark text-paper`}>{t.session.resultWrong}</span>
     case 'skipped':
       return <span className={`${badge} ${outlined} text-muted`}>{t.session.resultSkipped}</span>
+    case 'pending':
+      return <span className={`${badge} ${outlined} text-muted`}>{t.session.resultPending}</span>
   }
 }
 
@@ -286,6 +294,20 @@ function LetterSlips({ checks }: { checks: AnswerCheck[] }) {
 
 /** The learner's answer and the correction, or the confirmed answer when it was right. */
 export function Correction({ check }: { check: AnswerCheck }) {
+  if (check.verdict === 'pending') {
+    // Not judged yet: the answer stands as typed, the reference beside it for comparison, nothing struck out.
+    return (
+      <span className="flex flex-col">
+        <span lang="pl" className="font-semibold text-ink">
+          <span className="sr-only">{t.session.yourAnswer} </span>
+          {check.given}
+        </span>
+        <span className="text-[0.8em] text-muted">
+          {t.session.reference} <span lang="pl">{check.expected}</span>
+        </span>
+      </span>
+    )
+  }
   if (check.verdict === 'correct') {
     return (
       <ins lang="pl" className="font-semibold text-ink no-underline">

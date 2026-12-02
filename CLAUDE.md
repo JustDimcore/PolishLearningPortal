@@ -13,7 +13,7 @@ This file provides guidance to Claude Code (claude.ai/code) when working with co
 
 ## Статус проекта
 
-Есть каркас (API с health/version/OpenAPI/логами/трассировкой, React-клиент, Docker, compose, CI) и фичи волны 1: **уроки** (Mianownik, Dopełniacz, Biernik), **шпаргалка** с поиском формы и печатью A4, **задания** (закрытые форматы и перевод; сессия из 10, итог, повтор ошибок, прогресс в IndexedDB с экспортом/импортом), **Claude** (проверка перевода, «Объясни подробнее» потоком по запросу, кэш ответов в Postgres). **Мои ошибки** (ошибки по урокам, исправленные отдельно, повтор в один клик). Волна 1 собрана, включая Claude CLI внутри Docker-образа. Дизайн согласован в макетах (Artifact «Polish App — направления дизайна», страница «Раунд 5 · коллаж»). Пометка «план» — то, чего в коде ещё нет; при реализации убирай её.
+Есть каркас (API с health/version/OpenAPI/логами/трассировкой, React-клиент, Docker, compose, CI) и фичи волны 1: **уроки** (Mianownik, Dopełniacz, Biernik), **шпаргалка** с поиском формы и печатью A4, **задания** (закрытые форматы и перевод; сессия из 10, итог, повтор ошибок, прогресс в IndexedDB с экспортом/импортом), **разборы ответов** (детали к неверному ответу из банка или от Claude, очередь ответов без разбора, режимы Claude `Live`/`Offline`, предпроверка переводов на мусор, разборы в Postgres). **Мои ошибки** (ошибки по урокам, исправленные отдельно, повтор в один клик). Волна 1 собрана, включая Claude CLI внутри Docker-образа. Дизайн согласован в макетах (Artifact «Polish App — направления дизайна», страница «Раунд 5 · коллаж»). Пометка «план» — то, чего в коде ещё нет; при реализации убирай её.
 
 ## Команды
 
@@ -25,9 +25,10 @@ npm run dev --prefix web              # клиент на http://127.0.0.1:5173,
 # Бэкенд
 dotnet build                          # заодно перегенерирует web/openapi.json
 dotnet test                           # xUnit v3 на Microsoft.Testing.Platform (см. global.json)
-dotnet test --project tests/Api.Tests -- --filter-method "*Version*"   # один тест (тесты кэша поднимают Postgres через Docker)
+dotnet test --project tests/Api.Tests -- --filter-method "*Version*"   # один тест (тесты хранилища разборов поднимают Postgres через Docker)
 dotnet run --project src/Api -- --Claude:UseFake=true                # без Claude CLI: фейковые ответы
-dotnet tool run dotnet-ef migrations add <Имя> --project src/Api --output-dir Features/Claude/Migrations
+dotnet run --project src/Api -- --Claude:Mode=Offline                # как на сайте: Claude не запускается
+dotnet tool run dotnet-ef migrations add <Имя> --project src/Api --output-dir Infrastructure/Data/Migrations
 
 # Клиент (из web/)
 npm run lint                          # oxlint
@@ -55,11 +56,12 @@ docker compose up --build             # приложение: http://127.0.0.1:8
 - **Frontend:** React 19 + Vite + TypeScript, Tailwind v4 (токены дизайна в `web/src/index.css` → `@theme`), React Router, TanStack Query, oxlint, Vitest + Testing Library. TS-клиент (хуки TanStack Query) и Zod-схемы генерирует Orval из `web/openapi.json` в `web/src/shared/api/generated/` — руками не правится. Контракт меняется так: правка C# → `dotnet build` → `npm run api:generate` → коммит обоих файлов; CI падает, если они устарели.
 - **Хранилище:**
   - Пользовательское состояние (прогресс, ошибки, результаты сессий, позже — интервальное повторение) — **на клиенте** (IndexedDB), с экспортом/импортом JSON. Сервер пользовательских данных не хранит.
-  - На сервере — только то, что не относится к пользователю: кэш ответов Claude (PostgreSQL + EF Core, таблица `claude_cache`, миграции применяются при старте; без строки подключения `ConnectionStrings:Cache` — кэш в памяти). Сгенерированные задания — план.
-- **Тесты:** xUnit v3 + WebApplicationFactory (`ApiFactory` включает фейковый Claude), Testcontainers (настоящий Postgres в Docker для кэша). Playwright — план.
+  - На сервере — только то, что не относится к пользователю: разборы ответов (PostgreSQL + EF Core, `AppDbContext` в `Infrastructure/Data`, таблица `answer_reviews`, миграции применяются при старте; без строки подключения `ConnectionStrings:App` — в памяти). Сущности и их маппинг лежат в своей фиче (`IEntityTypeConfiguration`). Сгенерированные задания — план.
+  - План (решено 2026-12-01): публичный сайт с входом; анонимный прогресс — в IndexedDB, у вошедших — на сервере; при первом входе локальный прогресс переносится в пустой аккаунт, иначе локальная база очищается. Экспорт/импорт JSON тогда удаляется.
+- **Тесты:** xUnit v3 + WebApplicationFactory (`ApiFactory` включает фейковый Claude, `OfflineApiFactory` — режим сайта), Testcontainers (настоящий Postgres в Docker для хранилища разборов). Playwright — план.
 - **Инфраструктура:**
   - `Dockerfile` — стадии: node собирает `web/dist` → sdk публикует API, кладя клиент в `wwwroot` → официальный установщик ставит Claude Code CLI закреплённой версии (`ARG CLAUDE_CODE_VERSION`) → aspnet-рантайм (Ubuntu), пользователь `$APP_UID`, CLI в `/usr/local/bin/claude`, автообновление выключено. Токена в образе нет.
-  - `compose.yaml` — api + Postgres (кэш Claude, порт наружу не публикуется) + Aspire Dashboard.
+  - `compose.yaml` — api + Postgres (разборы ответов, порт наружу не публикуется) + Aspire Dashboard.
   - `.github/workflows/ci.yml` — jobs `api`, `web`, `image`; образ публикуется в GHCR только при push в main.
   - Dependabot — nuget, npm, actions, docker. release-please — план.
 
@@ -72,9 +74,10 @@ src/Api/
   Features/Content/   общий разбор Markdown в разделы и блоки, ошибки контента
   Features/Lessons/   урок (front-matter), каталог курса, GET /api/lessons[/{slug}]
   Features/CheatSheet/ шпаргалка, индекс форм по ячейкам таблиц, GET /api/cheatsheet[/search?q=]
-  Features/Exercises/ банк заданий, сессия, проверка (POST /{id}/check), «подробнее» (GET /{id}/explanation, SSE, из кэша для той же ошибки)
-  Features/Claude/    IClaudeClient: ClaudeCliClient и FakeClaudeClient; промпты, кэш (память или Postgres), health check CLI
-  Infrastructure/     логи, трассировка, health (/health/live, /health/ready)
+  Features/Exercises/ банк заданий, сессия, проверка (POST /{id}/check), разборы ответов и очередь (IAnswerReviews: память или Postgres),
+                      предпроверка переводов (TranslationAttempt), «подробнее» (GET /{id}/explanation, SSE, только Live)
+  Features/Claude/    IClaudeClient: ClaudeCliClient, FakeClaudeClient, DisabledClaudeClient (Offline); промпты, health check CLI
+  Infrastructure/     логи, трассировка, health (/health/live, /health/ready), Data/ — AppDbContext и миграции
 tests/Api.Tests/      тесты API: парсер, каталог, эндпоинты (на настоящем content/)
 web/src/
   app/                роутер и общий layout (шапка с разделами)
@@ -88,8 +91,11 @@ web/src/
 ```
 
 - **Браузер никогда не вызывает Claude напрямую.** CLI запускает только сервер, вся работа с ним — в одном модуле (`IClaudeClient` / `ClaudeCliClient`, фейк для CI).
+- **Claude работает только локально.** `Claude:Mode=Live` (по умолчанию) — локальный запуск с CLI; `Offline` — сайт: Claude не запускается, показываются только готовые разборы, остальное ждёт в очереди. Разбирать очередь сайта будет локальный воркер (план, этап 4).
 - **Задания — discriminated union по `type`** (`fill-gap`, `multiple-choice`, `declension-table`, `translation`, `find-error`). Новый формат = ветка схемы + рендерер на клиенте + (опционально) промпт генерации. Статические и сгенерированные задания проходят одну валидацию.
-- **Проверка ответов:** закрытые форматы — детерминированно на сервере, без Claude; ответы в браузер не уходят. Регистр, пробелы, запятые и финальная точка не важны (`PolishText.AnswerKey`, тот же ключ — для кэша Claude). Диакритика важна: ответ, отличающийся только ею, получает «почти» со списком перепутанных букв — без Claude, в том числе в переводах. Типовые ошибки (`mistakes` в банке) объясняются заранее написанным пояснением, тоже без Claude; генерируя задания, сразу пиши к ним типовые ошибки. Claude — для свободных ответов (перевод) и только по кнопке «Объясни подробнее»: неверный ответ в закрытом задании сам по себе показывает лишь правильный ответ и пояснение из банка. Объяснение одной и той же ошибки (задание + нормализованный ответ + версия промпта) генерируется один раз и дальше отдаётся из кэша всем. Ответ Claude — JSON по схеме; невалидный ответ = ошибка, а не показ «как есть».
+- **Проверка ответов:** закрытые форматы — детерминированно на сервере, без Claude; ответы в браузер не уходят. Регистр, пробелы, запятые и финальная точка не важны (`PolishText.AnswerKey`, тот же ключ — для разборов). Диакритика важна: ответ, отличающийся только ею, получает «почти» со списком перепутанных букв — без Claude, в том числе в переводах. Ответ длиннее 200 символов — 400.
+- **Разбор неверного ответа:** правильный ответ + общее пояснение задания (`explanation`) + **детали** этого ответа, если они есть: типовая ошибка из банка (`mistakes`, пишется заранее — генерируя задания, сразу пиши типовые ошибки) или разбор Claude из `answer_reviews`. Нет деталей — ответ ставится в очередь (`status = Pending`, `requests` считает повторы), а в `Live` клиент предлагает «Объясни подробнее» (`canExplain`): Claude пишет детали потоком, и они сохраняются для всех. Разбор привязан к версии задания (хеш задания без `mistakes`): задание изменилось — разбор не показывается и снова уходит в очередь. Версия промпта хранится отдельной колонкой и в ключ не входит.
+- **Переводы вне эталона:** сначала готовый разбор; затем предпроверка `TranslationAttempt` (латиница, длина, доля общих слов по началу слова ≥ 0,5) — мусор сразу «неверно» без очереди; иначе в `Live` судит Claude (ответ — JSON по схеме, невалидный = ошибка), а в `Offline` или при сбое Claude — вердикт `pending` («на проверке») с образцом, ответ в очереди.
 - **Контент грузится из файлов при старте**, не из БД. Сервер разбирает Markdown в типизированные блоки (discriminated union по `type`), клиент только рендерит. Любая ошибка формата останавливает запуск с файлом и строкой; неизвестная разметка — ошибка, а не «как есть».
 
 ## Набор фич
@@ -106,9 +112,9 @@ web/src/
 - Запуск в пустом временном каталоге, без инструментов и MCP; `SemaphoreSlim` на число параллельных вызовов, `CancellationToken` с таймаутом, `Process.Kill(entireProcessTree: true)`.
 - **Не задавай `ANTHROPIC_API_KEY`** — иначе CLI перейдёт на оплату по API. `--bare` не использовать (игнорирует OAuth). В Docker — `CLAUDE_CODE_OAUTH_TOKEN` из `claude setup-token` (токен подписки, ~1 год) в `.env` (шаблон — `.env.example`); compose передаёт его в контейнер. Токен — доступ к подписке: только в `.env`, не в образ, репозиторий или секреты CI.
 - Windows: запускай `claude.exe` по полному пути, а не `claude.cmd`.
-- Health check — `claude --version` (статус Degraded, а не Unhealthy: уроки и закрытые задания работают без Claude). Авторизацию он не проверяет: истёкшая сессия видна как 503 на первом запросе. Войти: `claude` → `/login`.
-- Промпты — в `content/prompts/*.md` (проверяет `polish-content-reviewer`), в `{{exercise}}` сервер подставляет описание задания с темой урока и пройденными уроками. Ответы кэшируются по заданию, ответу и версии промпта.
-- Ошибка Claude → 503 ProblemDetails с полем `failure`; в SSE — событие `error`. Фейк: `Claude:UseFake=true` (тесты, CI).
+- Health check — `claude --version` (статус Degraded, а не Unhealthy: уроки и закрытые задания работают без Claude; в `Offline` не регистрируется). Авторизацию он не проверяет: истёкшая сессия видна как `pending` вместо вердикта и ошибка в логах. Войти: `claude` → `/login`.
+- Промпты — в `content/prompts/*.md` (проверяет `polish-content-reviewer`): `answer-details` — детали неверного ответа, `translation-check` — вердикт перевода. В `{{exercise}}` сервер подставляет описание задания с темой урока и пройденными уроками.
+- Ошибка Claude при проверке перевода → `pending` и очередь, а не 503; в SSE «подробнее» — событие `error` (в `Offline` — `Disabled`). Фейк: `Claude:UseFake=true` (тесты, CI).
 
 ## Контент
 

@@ -224,7 +224,7 @@
         "tags": [
           "Exercises"
         ],
-        "summary": "Check answers; closed formats deterministically, free translations with Claude. An empty list means \"I don't know\"",
+        "summary": "Check answers: closed formats by the bank, with details of the answer when known; translations unlike the references are judged by Claude (at once on a local run, later on the site). An empty list means \"I don't know\"",
         "operationId": "CheckAnswer",
         "parameters": [
           {
@@ -276,16 +276,6 @@
                 }
               }
             }
-          },
-          "503": {
-            "description": "Service Unavailable",
-            "content": {
-              "application/problem+json": {
-                "schema": {
-                  "$ref": "#/components/schemas/ProblemDetails"
-                }
-              }
-            }
           }
         }
       }
@@ -295,7 +285,7 @@
         "tags": [
           "Exercises"
         ],
-        "summary": "\"Explain more\": Claude's explanation streamed as server-sent events ('start', text chunks, then 'done' or 'error'); the same mistake is explained once and replayed from the cache",
+        "summary": "\"Explain more\" (local runs only): details of a wrong answer streamed as server-sent events ('start', text chunks, then 'done' or 'error'); stored as the answer's review, which later requests replay",
         "operationId": "ExplainExercise",
         "parameters": [
           {
@@ -423,7 +413,9 @@
         "required": [
           "verdict",
           "answers",
-          "explanation"
+          "explanation",
+          "details",
+          "canExplain"
         ],
         "type": "object",
         "properties": {
@@ -441,6 +433,18 @@
             "items": {
               "$ref": "#/components/schemas/InlineSpan"
             }
+          },
+          "details": {
+            "type": [
+              "null",
+              "array"
+            ],
+            "items": {
+              "$ref": "#/components/schemas/InlineSpan"
+            }
+          },
+          "canExplain": {
+            "type": "boolean"
           }
         }
       },
@@ -1382,7 +1386,8 @@
           "correct",
           "almost",
           "wrong",
-          "skipped"
+          "skipped",
+          "pending"
         ]
       },
       "VersionResponse": {

@@ -13,4 +13,5 @@ export const Verdict = {
   almost: 'almost',
   wrong: 'wrong',
   skipped: 'skipped',
+  pending: 'pending',
 } as const;

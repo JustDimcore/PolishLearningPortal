@@ -98,6 +98,9 @@
     "resultWrong": "✕ Неверно",
     "resultAlmost": "≈ Почти верно",
     "resultSkipped": "Ответ показан",
+    "resultPending": "? На проверке",
+    "pendingNote": "Перевод отличается от образца, а проверить его сразу нельзя. Ответ сохранён — его проверят позже.",
+    "reference": "образец:",
     "statusCorrect": "верно",
     "statusWrong": "ошибка",
     "summaryTitle": "Сессия завершена",
@@ -120,7 +123,6 @@
     "translationLabel": "Перевод на польский",
     "claudeChecking": "Claude проверяет ответ… обычно 3–6 секунд",
     "cancel": "Отменить",
-    "claudeUnavailable": "Claude сейчас недоступен. Ответ не потерян: можно повторить проверку или нажать «Не знаю».",
     "retry": "Повторить",
     "explainMore": "Объясни подробнее",
     "explainTitle": "Подробнее · Claude",
@@ -134,6 +136,7 @@
     "toMistakes": "К моим ошибкам",
     "statusAlmost": "почти верно",
     "statusSkipped": "ответ показан",
+    "statusPending": "на проверке",
     "listToggleCurrent": "Задание {number} / {total}"
   },
   "mistakes": {

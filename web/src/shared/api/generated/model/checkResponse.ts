@@ -12,4 +12,7 @@ export interface CheckResponse {
   verdict: Verdict;
   answers: AnswerCheck[];
   explanation: InlineSpan[];
+  /** @nullable */
+  details: InlineSpan[] | null;
+  canExplain: boolean;
 }
