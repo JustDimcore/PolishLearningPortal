@@ -22,7 +22,7 @@ RUN dotnet publish src/Api/Api.csproj -c Release -o /app --no-restore -p:OpenApi
 # --- 3. Claude Code CLI: the official installer fetches the native binary of a pinned version ---
 # The image holds only the binary. Authentication comes at run time from CLAUDE_CODE_OAUTH_TOKEN
 # (a subscription token from `claude setup-token`); no token or API key is ever baked into the image.
-FROM ubuntu:24.04 AS claude
+FROM ubuntu:26.04 AS claude
 ARG CLAUDE_CODE_VERSION=2.1.280
 RUN apt-get update \
     && apt-get install -y --no-install-recommends ca-certificates curl \
